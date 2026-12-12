@@ -13,8 +13,10 @@ The `release` job in `.github/workflows/android.yml` runs on every pull request,
 - `app-release.aab`: upload to Google Play.
 
 If the signing secrets below exist, both are signed and uploaded as the artifact
-`noirly-gym-release`. If not, the job still builds and checks them, marks them unsigned and
-uploads `noirly-gym-release-unsigned` (an unsigned APK will not install).
+`noirly-gym-release`. If not, the job signs them with the React Native template's debug key and
+uploads `noirly-gym-release-test-signed`. That APK installs on any phone for testing, but Play
+won't accept the AAB. Android won't update an app signed with one key by an APK signed with
+another, so uninstall the test-signed app before installing the first properly signed build.
 
 `versionCode` is the workflow run number, so each CI build can be uploaded to Play.
 `versionName` comes from `version` in `package.json`.
@@ -61,7 +63,7 @@ scripts/check-release-manifest.sh
 ```
 
 Outputs land in `android/app/build/outputs/apk/release/` and `.../bundle/release/`. Without the
-variables the build is unsigned.
+variables the build is signed with the debug key, for testing only.
 
 ## Offline check
 

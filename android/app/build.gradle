@@ -117,9 +117,10 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            // Signed only when the release keystore is provided through environment variables
-            // (see docs/release.md). Without it the release build is left unsigned.
-            signingConfig releaseKeystore ? signingConfigs.release : null
+            // Signed with the release keystore from environment variables (see docs/release.md).
+            // Without it the build is signed with the debug key: it installs for testing,
+            // but Play won't accept it.
+            signingConfig releaseKeystore ? signingConfigs.release : signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
