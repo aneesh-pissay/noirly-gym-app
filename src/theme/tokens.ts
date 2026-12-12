@@ -4,8 +4,13 @@
  */
 export const ACCENT = '#C6F432';
 
-/** Neutral card behind workout-guide art (the art is shown unmodified). */
-export const ART_CARD = '#F4F4F2';
+/**
+ * Card behind workout-guide art, the same in both themes. Every workout-guide frame is white
+ * line art on a transparent background, so it needs a dark card to be visible; the art itself
+ * is shown unmodified.
+ */
+export const ART_CARD = '#1F231C';
+export const ART_CARD_BORDER = '#3A4033';
 
 export type ColorTokens = {
   background: string;

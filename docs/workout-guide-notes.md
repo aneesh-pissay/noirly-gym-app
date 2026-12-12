@@ -7,7 +7,7 @@ Read from the installed package (`@bryllim/workout-guide@1.0.0`): its `dist/inde
 - Code and docs: MIT, © 2026 Bryl Lim.
 - Artwork (`assets/`): CC BY-SA 4.0, © 2026 Bryl Lim. 76 first-pose frames are adaptations of Everkinetic artwork (CC BY-SA 4.0), rasterized on a transparent 512 × 512 canvas and recolored for monochrome display.
 - `package.json` declares `"license": "SEE LICENSE IN LICENSES.md"`.
-- Noirly Gym shows the frames unmodified on a light `#F4F4F2` card and credits them on About → Credits (`src/data/credits.ts`).
+- Noirly Gym shows the frames unmodified on a dark `#1F231C` card (every frame is white line art on a transparent background, so a light card hides it) and credits them on About → Credits (`src/data/credits.ts`).
 
 ## API
 

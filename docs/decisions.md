@@ -35,7 +35,7 @@ Choices made while building the MVP (Phases 0–4), with the reason for each.
 - **Floor and bench flags** come from `src/data/exercise-overrides.ts` (about 55 hand-checked exercises, mostly dumbbell and bench work) and then name rules in `src/domain/classify.ts`. Cases the rules can't settle are listed in `docs/floor-review.md`, which a test keeps current.
 - **"My gym"** shows an exercise only when **all** of its equipment is in the preset (default: Dumbbell + Bench) and, if "hide floor" is on, it isn't a floor exercise. Because workout-guide gives each exercise one equipment value, bodyweight moves are hidden by the default preset. That is a judgment call; see open questions in the PR.
 - **Catalog seeding** inserts only exercises that are missing and records `catalog.version` in MMKV, so it is idempotent and safe to rerun after a package upgrade.
-- **Exercise images** are loaded with a generated static `require` map (`src/data/wg-assets.generated.ts`) because Metro needs literal paths. They are shown unmodified on a `#F4F4F2` card.
+- **Exercise images** are loaded with a generated static `require` map (`src/data/wg-assets.generated.ts`) because Metro needs literal paths. They are shown unmodified on a dark `#1F231C` card in both themes. The spec asked for a light `#F4F4F2` card, but all 906 frames are white strokes on a transparent background, which disappear on a light card.
 
 ## UI
 

@@ -1,14 +1,14 @@
 /**
  * Shows an exercise's picture: the user's own media if they attached some,
  * otherwise the workout-guide frames animated 1 → 2 → 3 → 2 (every ~600 ms).
- * The workout-guide art is shown unmodified on a light neutral card.
+ * The workout-guide art (white line art) is shown unmodified on a dark card.
  */
 import React, { useEffect, useState } from 'react';
 import { Image, StyleSheet, View, type ViewStyle } from 'react-native';
 import Video from 'react-native-video';
 import { useTranslation } from 'react-i18next';
 import { WG_FRAMES } from '@/data/wg-assets.generated';
-import { ART_CARD } from '@/theme/tokens';
+import { ART_CARD, ART_CARD_BORDER } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
 import type { ExerciseRow } from '@/db/schema';
@@ -91,7 +91,7 @@ export function ExerciseArt({ exercise, size = 280, active = true, style }: Prop
   }
 
   return (
-    <View style={[box, { backgroundColor: ART_CARD }]}>
+    <View style={[box, styles.artCard]}>
       <Image
         source={frames[SEQUENCE[step]]}
         style={styles.frame}
@@ -105,5 +105,10 @@ export function ExerciseArt({ exercise, size = 280, active = true, style }: Prop
 
 const styles = StyleSheet.create({
   card: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden', gap: 8 },
+  artCard: {
+    backgroundColor: ART_CARD,
+    borderColor: ART_CARD_BORDER,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
   frame: { width: '100%', height: '100%' },
 });
