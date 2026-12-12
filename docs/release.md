@@ -18,6 +18,12 @@ uploads `noirly-gym-release-test-signed`. That APK installs on any phone for tes
 won't accept the AAB. Android won't update an app signed with one key by an APK signed with
 another, so uninstall the test-signed app before installing the first properly signed build.
 
+After the build passes, the `publish` job puts both files on a GitHub release tagged
+`v<version>-build.<run number>` (Releases on the repo page), named
+`noirly-gym-<version>-build<run number>.apk` and `.aab`. Test-signed builds are marked as
+prereleases. A build signed with the real key from a push to `main` is published as the latest
+release. Pull requests from forks don't publish.
+
 `versionCode` is the workflow run number, so each CI build can be uploaded to Play.
 `versionName` comes from `version` in `package.json`.
 

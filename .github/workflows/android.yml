@@ -116,3 +116,55 @@ jobs:
             android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
           retention-days: 30
+
+  publish:
+    # Puts the release APK and AAB on a GitHub release so they can be downloaded without
+    # signing in to Actions. Test-signed builds are prereleases; a build signed with the real
+    # keystore from main is a full release.
+    runs-on: ubuntu-latest
+    needs: release
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      GH_TOKEN: ${{ github.token }}
+      TARGET_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: package.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.HAS_KEYSTORE == 'true' && 'noirly-gym-release' || 'noirly-gym-release-test-signed' }}
+          path: dist
+      - name: Create the GitHub release
+        run: |
+          version=$(node -p "require('./package.json').version")
+          build=${{ github.run_number }}
+          tag="v${version}-build.${build}"
+          if [ "$HAS_KEYSTORE" = "true" ]; then signing="signed with the release key"; else signing="test-signed with the debug key"; fi
+          apk=$(find dist -name '*.apk' | head -n 1)
+          aab=$(find dist -name '*.aab' | head -n 1)
+          cp "$apk" "noirly-gym-${version}-build${build}.apk"
+          cp "$aab" "noirly-gym-${version}-build${build}.aab"
+          cat > notes.md <<NOTES
+          Noirly Gym ${version}, build ${build}, ${signing}.
+
+          Install on Android: download \`noirly-gym-${version}-build${build}.apk\` on the phone and open it.
+          The \`.aab\` file is for the Play Store.
+
+          Commit: ${TARGET_SHA}
+          NOTES
+          flags=(--prerelease)
+          if [ "$HAS_KEYSTORE" = "true" ] && [ "${{ github.ref }}" = "refs/heads/main" ] && [ "${{ github.event_name }}" = "push" ]; then flags=(--latest); fi
+          gh release create "$tag" \
+            "noirly-gym-${version}-build${build}.apk" \
+            "noirly-gym-${version}-build${build}.aab" \
+            --repo "${{ github.repository }}" \
+            --target "$TARGET_SHA" \
+            --title "Noirly Gym ${version} (build ${build})" \
+            --notes-file notes.md \
+            "${flags[@]}"
+          echo "::notice::Published ${tag}: https://github.com/${{ github.repository }}/releases/tag/${tag}"
