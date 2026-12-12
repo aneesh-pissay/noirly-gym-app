@@ -25,6 +25,47 @@ export const MUSCLE_REGIONS = [
 
 export type MuscleRegion = (typeof MUSCLE_REGIONS)[number];
 
+/** Muscle groups shown as filter chips; each covers one or more body-map regions. */
+export const MUSCLE_GROUPS: { id: string; regions: MuscleRegion[] }[] = [
+  { id: 'chest', regions: ['chest'] },
+  { id: 'back', regions: ['lats', 'upperBack', 'traps', 'lowerBack'] },
+  { id: 'shoulders', regions: ['frontDelts', 'sideDelts', 'rearDelts'] },
+  { id: 'biceps', regions: ['biceps'] },
+  { id: 'triceps', regions: ['triceps'] },
+  { id: 'forearms', regions: ['forearms'] },
+  { id: 'core', regions: ['abs', 'obliques'] },
+  { id: 'glutes', regions: ['glutes'] },
+  { id: 'quads', regions: ['quads'] },
+  { id: 'hamstrings', regions: ['hamstrings'] },
+  { id: 'calves', regions: ['calves'] },
+  { id: 'adductors', regions: ['adductors'] },
+];
+
+/** Common gym equipment first, then the rest alphabetically. */
+const EQUIPMENT_ORDER = [
+  'Barbell',
+  'Dumbbell',
+  'Bench',
+  'Machine',
+  'Cable',
+  'Kettlebell',
+  'Pull-up Bar',
+  'Plate',
+  'Resistance Band',
+  'Stability Ball',
+  'Box',
+  'Bodyweight',
+  'Cardio',
+];
+
+export function sortEquipment(list: string[]): string[] {
+  const rank = (q: string) => {
+    const i = EQUIPMENT_ORDER.indexOf(q);
+    return i === -1 ? EQUIPMENT_ORDER.length : i;
+  };
+  return [...list].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+}
+
 export function isMuscleRegion(value: string): value is MuscleRegion {
   return (MUSCLE_REGIONS as readonly string[]).includes(value);
 }

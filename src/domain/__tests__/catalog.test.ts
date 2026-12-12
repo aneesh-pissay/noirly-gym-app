@@ -1,12 +1,10 @@
 import { exercises as wgExercises } from '@bryllim/workout-guide';
 import { buildCatalog } from '../catalog';
-import { STARTER_ROUTINES } from '../starterRoutines';
-import { DEFAULT_MY_GYM, fitsMyGym, matchesFilter } from '../myGym';
-import { mapWgMuscles, UNMAPPED_WG_MUSCLES } from '../muscles';
+import { DEFAULT_MY_GYM, matchesFilter } from '../myGym';
+import { MUSCLE_GROUPS, mapWgMuscles, sortEquipment, UNMAPPED_WG_MUSCLES } from '../muscles';
 import { WG_FRAMES } from '@/data/wg-assets.generated';
 
 const catalog = buildCatalog();
-const bySlug = new Map(catalog.map(e => [e.slug, e]));
 
 describe('catalog', () => {
   it('turns every workout-guide exercise into a row with three frames', () => {
@@ -33,20 +31,6 @@ describe('catalog', () => {
   });
 });
 
-describe('starter routines', () => {
-  it('only use catalog exercises that fit the default My gym preset and are not on the floor', () => {
-    for (const routine of STARTER_ROUTINES) {
-      expect(routine.items.length).toBeGreaterThan(0);
-      for (const item of routine.items) {
-        const e = bySlug.get(item.slug);
-        expect(e).toBeDefined();
-        expect(e!.isFloor).toBe(false);
-        expect(fitsMyGym(e!, DEFAULT_MY_GYM)).toBe(true);
-      }
-    }
-  });
-});
-
 describe('library filter', () => {
   const base = {
     query: '',
@@ -55,8 +39,15 @@ describe('library filter', () => {
     myGym: { ...DEFAULT_MY_GYM, enabled: false },
   };
 
-  it('My gym hides machines, barbells and floor work', () => {
-    const shown = catalog.filter(e => matchesFilter(e, { ...base, myGym: DEFAULT_MY_GYM }));
+  it('shows the whole catalog with no filter and My gym off by default', () => {
+    expect(catalog.filter(e => matchesFilter(e, { ...base, myGym: DEFAULT_MY_GYM }))).toHaveLength(
+      catalog.length,
+    );
+  });
+
+  it('a dumbbell-and-bench My gym hides machines, barbells and floor work', () => {
+    const myGym = { enabled: true, equipment: ['Dumbbell', 'Bench'], hideFloor: true };
+    const shown = catalog.filter(e => matchesFilter(e, { ...base, myGym }));
     expect(shown.length).toBeGreaterThan(20);
     expect(shown.every(e => !e.isFloor)).toBe(true);
     expect(shown.every(e => e.equipment.every(eq => ['Dumbbell', 'Bench'].includes(eq)))).toBe(
@@ -67,6 +58,35 @@ describe('library filter', () => {
   it('searches names without caring about case or punctuation', () => {
     const shown = catalog.filter(e => matchesFilter(e, { ...base, query: 'GOBLET squat' }));
     expect(shown.map(e => e.slug)).toContain('goblet-squat');
+  });
+
+  it('matches any selected muscle group and any selected equipment, and both together', () => {
+    const back = MUSCLE_GROUPS.find(g => g.id === 'back')!.regions;
+    const regions = ['chest' as const, ...back];
+    const hits = (e: (typeof catalog)[number]) =>
+      regions.some(r => e.primaryMuscles.includes(r) || e.secondaryMuscles.includes(r));
+    const muscle = catalog.filter(e => matchesFilter(e, { ...base, regions }));
+    expect(muscle.some(e => e.primaryMuscles.includes('chest'))).toBe(true);
+    expect(muscle.some(e => e.primaryMuscles.includes('lats'))).toBe(true);
+    expect(muscle.every(hits)).toBe(true);
+
+    const equipment = ['Barbell', 'Bench'];
+    const gear = catalog.filter(e => matchesFilter(e, { ...base, equipment }));
+    expect(gear.some(e => e.equipment.includes('Barbell'))).toBe(true);
+    expect(gear.some(e => e.equipment.includes('Bench'))).toBe(true);
+
+    const both = catalog.filter(e => matchesFilter(e, { ...base, regions, equipment }));
+    expect(both.length).toBeGreaterThan(0);
+    expect(both.every(e => hits(e) && e.equipment.some(q => equipment.includes(q)))).toBe(true);
+  });
+
+  it('lists common gym equipment first', () => {
+    expect(sortEquipment(['Towel', 'Bench', 'Barbell', 'Chair'])).toEqual([
+      'Barbell',
+      'Bench',
+      'Chair',
+      'Towel',
+    ]);
   });
 
   it('filters by body-map region', () => {

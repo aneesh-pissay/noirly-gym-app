@@ -1,8 +1,13 @@
 import { exercises } from '@bryllim/workout-guide';
 import { classifyExercise } from '../classify';
-import { fitsMyGym, DEFAULT_MY_GYM, matchesFilter } from '../myGym';
+import { fitsMyGym, DEFAULT_MY_GYM, matchesFilter, type MyGymPreset } from '../myGym';
+
+const DUMBBELL_GYM: MyGymPreset = {
+  enabled: true,
+  equipment: ['Dumbbell', 'Bench'],
+  hideFloor: true,
+};
 import { buildCatalog } from '../catalog';
-import { STARTER_ROUTINES } from '../starterRoutines';
 
 describe('classifyExercise', () => {
   it('uses overrides first', () => {
@@ -33,22 +38,15 @@ describe('catalog and My gym', () => {
     expect(catalog).toHaveLength(exercises.length);
   });
 
-  it('shows dumbbell work and hides floor work by default', () => {
-    const shown = catalog.filter(e => fitsMyGym(e, DEFAULT_MY_GYM));
+  it('shows every exercise by default', () => {
+    expect(catalog.every(e => fitsMyGym(e, DEFAULT_MY_GYM))).toBe(true);
+  });
+
+  it('a dumbbell-and-bench gym shows dumbbell work and hides floor work', () => {
+    const shown = catalog.filter(e => fitsMyGym(e, DUMBBELL_GYM));
     expect(shown.length).toBeGreaterThan(20);
     expect(shown.every(e => !e.isFloor)).toBe(true);
     expect(shown.every(e => e.equipment.every(q => ['Dumbbell', 'Bench'].includes(q)))).toBe(true);
-  });
-
-  it('builds starter routines only from My gym exercises', () => {
-    const bySlug = new Map(catalog.map(e => [e.slug, e]));
-    for (const r of STARTER_ROUTINES) {
-      for (const item of r.items) {
-        const e = bySlug.get(item.slug);
-        expect(e).toBeDefined();
-        expect(fitsMyGym(e!, DEFAULT_MY_GYM)).toBe(true);
-      }
-    }
   });
 
   it('filters by search, region and equipment', () => {

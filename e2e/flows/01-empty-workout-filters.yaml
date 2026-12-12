@@ -1,21 +1,37 @@
-# Flow 1: start the Push starter routine, log two sets, use the rest timer,
-# finish, and find the workout in history.
+# Flow 1: start an empty workout, find Dumbbell Bench Press with the Chest and Dumbbell
+# filters, log two sets, use the rest timer, finish, and find the workout in history.
 appId: com.noirly.gym
 ---
 - launchApp:
     clearState: true
 - extendedWaitUntil:
     visible:
-      id: start-routine-Push
+      id: start-empty
     timeout: 20000
 - tapOn:
-    id: start-routine-Push
+    id: start-empty
 # Android 13+ asks for notification permission on the first workout.
 - runFlow:
     when:
       visible: Allow
     commands:
       - tapOn: Allow
+- tapOn:
+    id: session-add-exercise
+- tapOn:
+    id: toggle-filters
+- tapOn:
+    id: filter-muscle-chest
+- tapOn:
+    id: filter-equipment-Dumbbell
+- tapOn:
+    id: exercise-search
+- inputText: 'dumbbell bench press'
+- hideKeyboard
+- tapOn:
+    id: exercise-item-dumbbell-bench-press
+- tapOn:
+    id: picker-confirm
 - extendedWaitUntil:
     visible:
       id: set-dumbbell-bench-press-0-weight
@@ -61,4 +77,4 @@ appId: com.noirly.gym
     id: open-history
 - assertVisible:
     id: history-0
-- assertVisible: Push
+- assertVisible: Workout

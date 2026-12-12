@@ -19,12 +19,6 @@
   "boot": {
     "error": "Noirly Gym couldn't open its database: {{error}}"
   },
-  "starter": {
-    "push": "Push",
-    "pull": "Pull",
-    "legs": "Legs",
-    "fullBody": "Full Body"
-  },
   "units": {
     "kgValue": "{{value}} kg",
     "lbValue": "{{value}} lb",
@@ -123,15 +117,21 @@
   },
   "library": {
     "search": "Search exercises",
-    "showBodyMap": "Filter by muscle",
-    "hideBodyMap": "Hide muscle filter",
+    "hideBodyMap": "Hide body map",
     "tapMuscles": "Tap muscles to filter the list.",
     "myGym": "My gym",
     "count_one": "{{count}} exercise",
     "count_other": "{{count}} exercises",
     "addCustom": "Create custom exercise",
     "emptyTitle": "No exercises match",
-    "emptyBody": "Try clearing a filter or turning off My gym."
+    "emptyBody": "Try removing a filter.",
+    "filters": "Filters",
+    "filtersCount": "Filters ({{count}})",
+    "muscleSection": "Muscle",
+    "equipmentSection": "Equipment",
+    "clearAll": "Clear all",
+    "bodyMap": "Pick on body map",
+    "removeFilter": "Remove {{name}} filter"
   },
   "picker": {
     "title": "Add exercises",
@@ -427,5 +427,19 @@
     "openSourceHint": "Tap a package to read its license.",
     "packageLabel": "{{name}} version {{version}}, {{license}} license",
     "noText": "No license file ships with this package. It is published under {{license}}."
+  },
+  "muscleGroups": {
+    "chest": "Chest",
+    "back": "Back",
+    "shoulders": "Shoulders",
+    "biceps": "Biceps",
+    "triceps": "Triceps",
+    "forearms": "Forearms",
+    "core": "Core",
+    "glutes": "Glutes",
+    "quads": "Quads",
+    "hamstrings": "Hamstrings",
+    "calves": "Calves",
+    "adductors": "Adductors"
   }
 }

@@ -73,3 +73,19 @@ SVG icons, tabular figures, accessible chart text) as the checklist.
   now matched to the graphite ramp.
 - **Launcher icon:** a Fraunces "N" on graphite with a gold chalk mark (preview in
   `docs/icon-preview.png`).
+
+## No built-in defaults (Dec 2026)
+
+At Aneesh's request the app ships with no starter routines and with My gym off. Earlier builds
+seeded Push, Pull, Legs and Full Body on first launch and turned My gym on (dumbbell and bench
+only, no floor work), which hid most of the library. On upgrade the app deletes routines still
+marked as starters once (past sessions keep their history) and drops the old My gym preset if it
+was never changed. My gym stays available in Settings for anyone who wants it.
+
+## Exercise filters
+
+Search and Add exercise share one Filters panel: multi-select muscle groups (chest, back,
+shoulders, biceps, triceps, forearms, core, glutes, quads, hamstrings, calves, adductors; each
+maps to body-map regions, and the body map is still there for finer picks) and multi-select
+equipment, common gym equipment first. Within muscle or equipment any selection matches; across
+the two, both must match. Active filters show as removable chips when the panel is closed.

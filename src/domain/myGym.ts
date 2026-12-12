@@ -8,11 +8,28 @@ export type MyGymPreset = {
   hideFloor: boolean;
 };
 
+/** My gym starts off: every exercise shows until you choose your equipment in Settings. */
 export const DEFAULT_MY_GYM: MyGymPreset = {
+  enabled: false,
+  equipment: [],
+  hideFloor: false,
+};
+
+/** The preset earlier builds shipped as the default; only used to clear it on upgrade. */
+export const LEGACY_DEFAULT_MY_GYM: MyGymPreset = {
   enabled: true,
   equipment: ['Dumbbell', 'Bench'],
   hideFloor: true,
 };
+
+export function sameMyGym(a: MyGymPreset, b: MyGymPreset): boolean {
+  return (
+    a.enabled === b.enabled &&
+    a.hideFloor === b.hideFloor &&
+    a.equipment.length === b.equipment.length &&
+    a.equipment.every(q => b.equipment.includes(q))
+  );
+}
 
 export type FilterableExercise = {
   equipment: string[];

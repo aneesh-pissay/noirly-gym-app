@@ -1,7 +1,8 @@
 import { setupTestDb } from '../../../test/sqljsExecutor';
 import { buildCatalog } from '@/domain/catalog';
 import { seedCatalog, wgExerciseId } from '../seed/seedCatalog';
-import { seedStarterRoutines } from '../seed/seedRoutines';
+import { removeStarterRoutinesOnce } from '../seed/seedRoutines';
+import { kv } from '@/storage/kv';
 import * as exercisesRepo from '../repos/exercises';
 import * as routinesRepo from '../repos/routines';
 import * as sessionsRepo from '../repos/sessions';
@@ -72,11 +73,20 @@ describe('custom exercises', () => {
 });
 
 describe('routines', () => {
-  it('seeds the four starter routines from the catalog', async () => {
-    await seedStarterRoutines();
-    const list = await routinesRepo.listRoutines();
-    expect(list.map(r => r.name)).toEqual(['Push', 'Pull', 'Legs', 'Full Body']);
-    expect(list.every(r => r.isStarter && r.itemCount >= 5)).toBe(true);
+  it('removes starter routines from earlier builds once and keeps your own', async () => {
+    kv.set('starterRoutines.removed', false);
+    const item = { exerciseId: CURL, targetSets: 3, repMin: 8, repMax: 12, restSec: 60 };
+    await routinesRepo.createRoutine({ name: 'Push', items: [item] }, { isStarter: true });
+    const mine = await routinesRepo.createRoutine({ name: 'Mine', items: [item] });
+    await removeStarterRoutinesOnce();
+    let list = await routinesRepo.listRoutines();
+    expect(list.map(r => r.id)).toEqual([mine]);
+    await routinesRepo.createRoutine({ name: 'Later', items: [item] }, { isStarter: true });
+    await removeStarterRoutinesOnce();
+    list = await routinesRepo.listRoutines();
+    expect(list).toHaveLength(2);
+    await routinesRepo.deleteRoutine(mine);
+    await routinesRepo.deleteStarterRoutines();
   });
 
   it('creates, updates, duplicates, reorders and deletes', async () => {

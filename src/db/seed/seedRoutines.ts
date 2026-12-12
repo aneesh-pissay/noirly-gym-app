@@ -1,40 +1,16 @@
-import i18n from '@/i18n';
-import { STARTER_ROUTINES } from '@/domain/starterRoutines';
 import { kv } from '@/storage/kv';
-import { getExerciseBySlug } from '../repos/exercises';
-import { createRoutine } from '../repos/routines';
+import { deleteStarterRoutines } from '../repos/routines';
 
-const FLAG = 'starterRoutines.seeded';
+const FLAG = 'starterRoutines.removed';
 
-export async function seedStarterRoutines(): Promise<string[]> {
-  const ids: string[] = [];
-  for (const routine of STARTER_ROUTINES) {
-    const items = [];
-    for (const item of routine.items) {
-      const ex = await getExerciseBySlug(item.slug);
-      if (!ex) {
-        continue;
-      }
-      items.push({
-        exerciseId: ex.id,
-        targetSets: item.sets,
-        repMin: item.repMin,
-        repMax: item.repMax,
-        restSec: item.restSec,
-        supersetGroup: item.supersetGroup ?? null,
-      });
-    }
-    ids.push(
-      await createRoutine({ name: i18n.t(`starter.${routine.key}`), items }, { isStarter: true }),
-    );
-  }
-  return ids;
-}
-
-export async function seedStarterRoutinesIfNeeded(): Promise<void> {
+/**
+ * The app no longer ships starter routines. Earlier builds seeded four on first launch; remove
+ * them once so every routine on the Workout tab is one you made.
+ */
+export async function removeStarterRoutinesOnce(): Promise<void> {
   if (kv.getBoolean(FLAG)) {
     return;
   }
-  await seedStarterRoutines();
+  await deleteStarterRoutines();
   kv.set(FLAG, true);
 }

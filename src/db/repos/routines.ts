@@ -143,6 +143,11 @@ export async function duplicateRoutine(id: string, copyName: string): Promise<st
   return createRoutine({ name: copyName, notes: r.notes, items: r.items });
 }
 
+/** Deletes the starter routines earlier builds added on first launch. Past sessions stay. */
+export async function deleteStarterRoutines(): Promise<void> {
+  await getDb().delete(routines).where(eq(routines.isStarter, true));
+}
+
 export async function deleteRoutine(id: string): Promise<void> {
   await getDb().delete(routines).where(eq(routines.id, id));
 }

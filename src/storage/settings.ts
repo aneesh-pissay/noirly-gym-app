@@ -1,7 +1,7 @@
 import { create } from 'zustand';
-import { DEFAULT_MY_GYM, type MyGymPreset } from '@/domain/myGym';
+import { DEFAULT_MY_GYM, LEGACY_DEFAULT_MY_GYM, sameMyGym, type MyGymPreset } from '@/domain/myGym';
 import type { WeightUnit } from '@/domain/units';
-import { getJson, setJson } from './kv';
+import { getJson, kv, setJson } from './kv';
 
 export type ThemePreference = 'system' | 'dark' | 'light';
 
@@ -30,9 +30,22 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 const KEY = 'settings.v1';
+const DEFAULTS_CLEARED = 'settings.oldDefaultsCleared';
 
 function load(): Settings {
   const stored = getJson<Partial<Settings>>(KEY, {});
+  // Earlier builds turned My gym on by default (dumbbell and bench, no floor work). Drop that
+  // preset once if it was never changed, so existing installs show every exercise too.
+  if (!kv.getBoolean(DEFAULTS_CLEARED)) {
+    if (
+      stored.myGym &&
+      sameMyGym({ ...LEGACY_DEFAULT_MY_GYM, ...stored.myGym }, LEGACY_DEFAULT_MY_GYM)
+    ) {
+      delete stored.myGym;
+      setJson(KEY, stored);
+    }
+    kv.set(DEFAULTS_CLEARED, true);
+  }
   return {
     ...DEFAULT_SETTINGS,
     ...stored,

@@ -31,7 +31,8 @@ export type IconName =
   | 'settings'
   | 'info'
   | 'image'
-  | 'link';
+  | 'link'
+  | 'filter';
 
 type Props = { name: IconName; size?: number; color: string; strokeWidth?: number };
 
@@ -53,6 +54,12 @@ export function Icon({ name, size = 22, color, strokeWidth = 1.75 }: Props) {
         return <Path d="M8 7v10M16 7v10M8 12h8" {...p} />;
       case 'check':
         return <Path d="M5 12.5l4.5 4.5L19 7.5" {...p} />;
+      case 'filter':
+        return (
+          <>
+            <Path d="M4 7h16M7 12h10M10 17h4" {...p} />
+          </>
+        );
       case 'close':
         return <Path d="M6 6l12 12M18 6L6 18" {...p} />;
       case 'chevronRight':
