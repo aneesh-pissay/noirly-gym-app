@@ -1,6 +1,6 @@
 /**
  * Applies the bundled Drizzle migrations (src/db/migrations/migrations.js).
- * Tracks applied migrations in __replog_migrations by journal index.
+ * Tracks applied migrations in __app_migrations by journal index.
  */
 import type { SqlExecutor } from './executor';
 
@@ -14,10 +14,10 @@ export async function runMigrations(
   bundle: MigrationBundle,
 ): Promise<{ applied: string[] }> {
   await executor.run(
-    'CREATE TABLE IF NOT EXISTS __replog_migrations (idx INTEGER PRIMARY KEY, tag TEXT NOT NULL, applied_at INTEGER NOT NULL)',
+    'CREATE TABLE IF NOT EXISTS __app_migrations (idx INTEGER PRIMARY KEY, tag TEXT NOT NULL, applied_at INTEGER NOT NULL)',
   );
   const done = new Set(
-    (await executor.query('SELECT idx FROM __replog_migrations')).map(r => Number(r[0])),
+    (await executor.query('SELECT idx FROM __app_migrations')).map(r => Number(r[0])),
   );
   const applied: string[] = [];
   const entries = [...bundle.journal.entries].sort((a, b) => a.idx - b.idx);
@@ -39,10 +39,11 @@ export async function runMigrations(
       for (const statement of statements) {
         await executor.run(statement);
       }
-      await executor.run(
-        'INSERT INTO __replog_migrations (idx, tag, applied_at) VALUES (?, ?, ?)',
-        [entry.idx, entry.tag, Date.now()],
-      );
+      await executor.run('INSERT INTO __app_migrations (idx, tag, applied_at) VALUES (?, ?, ?)', [
+        entry.idx,
+        entry.tag,
+        Date.now(),
+      ]);
       await executor.run('COMMIT');
     } catch (e) {
       await executor.run('ROLLBACK');

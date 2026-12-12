@@ -60,6 +60,15 @@ react {
 def enableProguardInReleaseBuilds = false
 
 /**
+ * Release signing comes only from environment variables and is never committed:
+ * NOIRLY_GYM_KEYSTORE_FILE, NOIRLY_GYM_KEYSTORE_PASSWORD, NOIRLY_GYM_KEY_ALIAS, NOIRLY_GYM_KEY_PASSWORD.
+ */
+def releaseKeystore = System.getenv("NOIRLY_GYM_KEYSTORE_FILE")
+
+/** versionName follows package.json so the About screen and the store listing agree. */
+def appVersionName = new groovy.json.JsonSlurper().parse(file("../../package.json")).version
+
+/**
  * The preferred build flavor of JavaScriptCore (JSC)
  *
  * For example, to use the international variant, you can use:
@@ -77,13 +86,14 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.replog"
+    namespace "com.noirly.gym"
     defaultConfig {
-        applicationId "com.replog"
+        applicationId "com.noirly.gym"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // Play needs a higher versionCode for every upload; CI passes the run number.
+        versionCode((System.getenv("NOIRLY_GYM_VERSION_CODE") ?: "1").toInteger())
+        versionName appVersionName
     }
     signingConfigs {
         debug {
@@ -93,12 +103,12 @@ android {
             keyPassword 'android'
         }
         // Release signing comes from environment variables; the keystore is never committed.
-        if (System.getenv('REPLOG_KEYSTORE_FILE')) {
+        if (releaseKeystore) {
             release {
-                storeFile file(System.getenv('REPLOG_KEYSTORE_FILE'))
-                storePassword System.getenv('REPLOG_KEYSTORE_PASSWORD')
-                keyAlias System.getenv('REPLOG_KEY_ALIAS')
-                keyPassword System.getenv('REPLOG_KEY_PASSWORD')
+                storeFile file(releaseKeystore)
+                storePassword System.getenv("NOIRLY_GYM_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("NOIRLY_GYM_KEY_ALIAS")
+                keyPassword System.getenv("NOIRLY_GYM_KEY_PASSWORD")
             }
         }
     }
@@ -107,8 +117,9 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            // Uses REPLOG_KEYSTORE_* when set, otherwise the debug key (local testing only).
-            signingConfig System.getenv('REPLOG_KEYSTORE_FILE') ? signingConfigs.release : signingConfigs.debug
+            // Signed only when the release keystore is provided through environment variables
+            // (see docs/release.md). Without it the release build is left unsigned.
+            signingConfig releaseKeystore ? signingConfigs.release : null
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }

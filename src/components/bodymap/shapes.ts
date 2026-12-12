@@ -1,5 +1,5 @@
 /**
- * Original stylised human figure for RepLog, drawn on a 200 × 400 grid per view.
+ * Original stylised human figure for Noirly Gym, drawn on a 200 × 400 grid per view.
  * Each region is defined once for the figure's right-hand side of the page's left
  * half (x < 100) and mirrored, so both sides stay symmetrical.
  */

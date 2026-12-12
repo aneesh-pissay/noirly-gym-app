@@ -1,4 +1,4 @@
-# RepLog
+# Noirly Gym
 
 A free, offline gym log for Android. No account, no ads, no analytics, no network.
 
@@ -19,6 +19,11 @@ npm run typecheck      # tsc --noEmit
 npm test               # Jest: domain logic, repositories on sql.js, components
 npm run e2e            # Maestro flows in e2e/flows (needs a running app)
 ```
+
+## Release builds
+
+CI builds a release APK and a Play Store bundle on every run. Signing setup, the offline
+permission check and the iOS to-do list are in [docs/release.md](docs/release.md).
 
 ## Useful scripts
 

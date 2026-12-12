@@ -47,7 +47,72 @@ jobs:
         run: ./gradlew assembleDebug -PreactNativeArchitectures=arm64-v8a --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: replog-debug-apk
+          name: noirly-gym-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
+  # Production build: release APK and Play Store bundle (AAB), all CPU architectures.
+  # Signed when the four ANDROID_* secrets exist (see docs/release.md); unsigned otherwise.
+  release:
+    runs-on: ubuntu-latest
+    needs: checks
+    timeout-minutes: 75
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      NOIRLY_GYM_VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+
+      - name: Restore the release keystore from secrets
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+          echo "NOIRLY_GYM_KEYSTORE_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+
+      - name: Note that signing is skipped
+        if: env.HAS_KEYSTORE != 'true'
+        run: |
+          echo "::notice::No ANDROID_KEYSTORE_BASE64 secret, so the release APK and AAB are unsigned. See docs/release.md."
+
+      - name: Build release APK and AAB
+        working-directory: android
+        env:
+          NOIRLY_GYM_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          NOIRLY_GYM_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          NOIRLY_GYM_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease bundleRelease --no-daemon
+
+      - name: Check the release build has no network permissions
+        run: scripts/check-release-manifest.sh
+
+      - name: Verify the APK signature
+        if: env.HAS_KEYSTORE == 'true'
+        run: |
+          apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort | tail -n 1)
+          "$apksigner" verify --print-certs android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Remove the keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.keystore"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.HAS_KEYSTORE == 'true' && 'noirly-gym-release' || 'noirly-gym-release-unsigned' }}
+          path: |
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 30

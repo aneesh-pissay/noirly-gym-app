@@ -1,6 +1,6 @@
 # Flow 1: start the Push starter routine, log two sets, use the rest timer,
 # finish, and find the workout in history.
-appId: com.replog
+appId: com.noirly.gym
 ---
 - launchApp:
     clearState: true

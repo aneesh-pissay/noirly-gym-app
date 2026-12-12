@@ -1,7 +1,7 @@
 # Flow 2: create a custom exercise with a photo from the gallery.
 # The photo picker is the system's, so the thumbnail id may differ between
 # Android versions; this targets the Android 13+ photo picker.
-appId: com.replog
+appId: com.noirly.gym
 ---
 - addMedia:
     - ../assets/sample-exercise.png

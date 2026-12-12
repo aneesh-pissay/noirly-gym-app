@@ -1,5 +1,5 @@
 /**
- * RepLog database schema (Drizzle, SQLite).
+ * Noirly Gym database schema (Drizzle, SQLite).
  *
  * Conventions:
  * - ids are text (see src/db/id.ts)
@@ -92,7 +92,7 @@ export const sessions = sqliteTable(
   t => [index('sessions_started_idx').on(t.startedAt)],
 );
 
-/** Ordered exercise slots inside a session (RepLog addition, see docs/decisions.md). */
+/** Ordered exercise slots inside a session (app addition, see docs/decisions.md). */
 export const sessionExercises = sqliteTable(
   'session_exercises',
   {

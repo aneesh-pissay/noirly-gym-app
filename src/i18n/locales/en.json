@@ -17,7 +17,7 @@
     "errorBody": "Your changes weren't saved. Please try again."
   },
   "boot": {
-    "error": "RepLog couldn't open its database: {{error}}"
+    "error": "Noirly Gym couldn't open its database: {{error}}"
   },
   "starter": {
     "push": "Push",
@@ -403,9 +403,9 @@
     "restDefault": "Default rest",
     "checkReminders": "Check rest alerts",
     "notificationsOff": "Notifications are off",
-    "notificationsOffBody": "Turn on notifications for RepLog in your phone settings to get an alert when rest is over.",
+    "notificationsOffBody": "Turn on notifications for Noirly Gym in your phone settings to get an alert when rest is over.",
     "exactOff": "Alerts may be late",
-    "exactOffBody": "Allow RepLog to set alarms and reminders so the rest alert arrives on time.",
+    "exactOffBody": "Allow Noirly Gym to set alarms and reminders so the rest alert arrives on time.",
     "openSettings": "Open settings",
     "remindersOk": "Rest alerts are set up.",
     "myGymHint": "My gym shows only exercises you can do with the equipment below.",

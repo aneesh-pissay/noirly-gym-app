@@ -1,5 +1,5 @@
 /**
- * RepLog — offline gym log.
+ * Noirly Gym — offline gym log.
  */
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, StatusBar, View } from 'react-native';

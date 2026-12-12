@@ -1,5 +1,5 @@
 /**
- * Turns the workout-guide catalog into RepLog exercise rows.
+ * Turns the workout-guide catalog into Noirly Gym exercise rows.
  */
 import { exercises as wgExercises, type Exercise as WgExercise } from '@bryllim/workout-guide';
 import { classifyExercise, type BenchType } from './classify';

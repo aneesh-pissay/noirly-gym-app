@@ -1,5 +1,5 @@
 /**
- * RepLog's muscle taxonomy and the mapping from workout-guide muscle labels.
+ * Noirly Gym's muscle taxonomy and the mapping from workout-guide muscle labels.
  */
 
 export const MUSCLE_REGIONS = [
@@ -30,7 +30,7 @@ export function isMuscleRegion(value: string): value is MuscleRegion {
 }
 
 /**
- * workout-guide muscle label → RepLog regions.
+ * workout-guide muscle label → Noirly Gym regions.
  * Labels mapped to an empty array are deliberately not muscles (see UNMAPPED_WG_MUSCLES).
  */
 export const WG_MUSCLE_MAP: Record<string, MuscleRegion[]> = {

@@ -1,4 +1,4 @@
-const offlineMessage = 'RepLog is fully offline: no network APIs are allowed in app code.';
+const offlineMessage = 'Noirly Gym is fully offline: no network APIs are allowed in app code.';
 
 module.exports = {
   root: true,

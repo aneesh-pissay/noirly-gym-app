@@ -1,4 +1,4 @@
-package com.replog
+package com.noirly.gym
 
 import android.app.Application
 import com.facebook.react.PackageList

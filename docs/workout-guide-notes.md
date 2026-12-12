@@ -7,7 +7,7 @@ Read from the installed package (`@bryllim/workout-guide@1.0.0`): its `dist/inde
 - Code and docs: MIT, © 2026 Bryl Lim.
 - Artwork (`assets/`): CC BY-SA 4.0, © 2026 Bryl Lim. 76 first-pose frames are adaptations of Everkinetic artwork (CC BY-SA 4.0), rasterized on a transparent 512 × 512 canvas and recolored for monochrome display.
 - `package.json` declares `"license": "SEE LICENSE IN LICENSES.md"`.
-- RepLog shows the frames unmodified on a light `#F4F4F2` card and credits them on About → Credits (`src/data/credits.ts`).
+- Noirly Gym shows the frames unmodified on a light `#F4F4F2` card and credits them on About → Credits (`src/data/credits.ts`).
 
 ## API
 
@@ -20,7 +20,7 @@ declare function getAssetUrl(
   idOrSlug: string,
   frameIndex: 1 | 2 | 3,
   options?: { baseUrl?: string; version?: string },
-): string | null; // a CDN URL; RepLog never uses it (offline)
+): string | null; // a CDN URL; Noirly Gym never uses it (offline)
 
 type ExerciseSearchFilters = {
   equipment?: string | readonly string[];
@@ -63,7 +63,7 @@ type ExerciseFrame = {
 };
 ```
 
-There are no written instructions or cues in the package. RepLog shows "No written steps yet" for catalog exercises; custom exercises can have their own steps.
+There are no written instructions or cues in the package. Noirly Gym shows "No written steps yet" for catalog exercises; custom exercises can have their own steps.
 
 ## Loading the images in React Native
 
@@ -163,9 +163,9 @@ Metro needs static `require` strings, so `scripts/gen-wg-assets.mjs` writes `src
 
 isStretch true: 14. Exercises with an Everkinetic-derived frame: 76.
 
-## Mapping to RepLog's muscle regions
+## Mapping to Noirly Gym's muscle regions
 
-RepLog uses 18 regions (`src/domain/muscles.ts`): chest, front delts, side delts, rear delts, traps, lats, upper back, lower back, biceps, triceps, forearms, abs, obliques, glutes, quads, hamstrings, calves, adductors.
+Noirly Gym uses 18 regions (`src/domain/muscles.ts`): chest, front delts, side delts, rear delts, traps, lats, upper back, lower back, biceps, triceps, forearms, abs, obliques, glutes, quads, hamstrings, calves, adductors.
 
 Broad labels map to several regions: Shoulders → front + side delts, Upper Back → upper back + traps, Back → lats + upper back, Posterior Chain → glutes + hamstrings + lower back, Core → abs + obliques, Legs → quads + hamstrings + glutes, Hips → glutes + adductors, Grip → forearms, Groin → adductors.
 
