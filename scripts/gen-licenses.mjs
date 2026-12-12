@@ -71,7 +71,10 @@ for (const [name, file, url] of FONTS) {
     name: `${name} (font)`,
     version: '',
     license: 'OFL-1.1',
-    author: text.split('\n')[0].replace(/^Copyright \d{4} /, '').replace(/ \(.*\)$/, ''),
+    author: text
+      .split('\n')[0]
+      .replace(/^Copyright \d{4} /, '')
+      .replace(/ \(.*\)$/, ''),
     url,
     text,
   });
