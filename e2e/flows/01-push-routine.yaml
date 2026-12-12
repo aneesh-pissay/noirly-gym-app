@@ -1,0 +1,64 @@
+# Flow 1: start the Push starter routine, log two sets, use the rest timer,
+# finish, and find the workout in history.
+appId: com.replog
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: start-routine-Push
+    timeout: 20000
+- tapOn:
+    id: start-routine-Push
+# Android 13+ asks for notification permission on the first workout.
+- runFlow:
+    when:
+      visible: Allow
+    commands:
+      - tapOn: Allow
+- extendedWaitUntil:
+    visible:
+      id: set-dumbbell-bench-press-0-weight
+    timeout: 10000
+- tapOn:
+    id: set-dumbbell-bench-press-0-weight
+- eraseText
+- inputText: '20'
+- tapOn:
+    id: set-dumbbell-bench-press-0-reps
+- eraseText
+- inputText: '10'
+- hideKeyboard
+- tapOn:
+    id: set-dumbbell-bench-press-0-done
+- assertVisible:
+    id: rest-timer
+- tapOn:
+    id: rest-plus
+- tapOn:
+    id: rest-skip
+- assertNotVisible:
+    id: rest-timer
+- tapOn:
+    id: set-dumbbell-bench-press-1-weight
+- eraseText
+- inputText: '22.5'
+- tapOn:
+    id: set-dumbbell-bench-press-1-reps
+- eraseText
+- inputText: '8'
+- hideKeyboard
+- tapOn:
+    id: set-dumbbell-bench-press-1-done
+- tapOn:
+    id: finish-session
+- tapOn: Finish
+- assertVisible: Nice work!
+- tapOn:
+    id: summary-done
+- tapOn: Progress
+- tapOn:
+    id: open-history
+- assertVisible:
+    id: history-0
+- assertVisible: Push

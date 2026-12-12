@@ -1,0 +1,186 @@
+import React from 'react';
+import {
+  DarkTheme,
+  DefaultTheme,
+  NavigationContainer,
+  type Theme as NavTheme,
+} from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useTranslation } from 'react-i18next';
+import { useTheme } from '@/theme/ThemeProvider';
+import { Icon, type IconName } from '@/components/ui';
+import type { RootStackParamList, TabParamList } from './types';
+import { WorkoutHomeScreen } from '@/screens/workout/WorkoutHomeScreen';
+import { RoutineEditScreen } from '@/screens/workout/RoutineEditScreen';
+import { LiveSessionScreen } from '@/screens/workout/LiveSessionScreen';
+import { SessionSummaryScreen } from '@/screens/workout/SessionSummaryScreen';
+import { ExercisePickerScreen } from '@/screens/workout/ExercisePickerScreen';
+import { LibraryScreen } from '@/screens/exercises/LibraryScreen';
+import { ExerciseDetailScreen } from '@/screens/exercises/ExerciseDetailScreen';
+import { CustomExerciseScreen } from '@/screens/exercises/CustomExerciseScreen';
+import { ProgressHomeScreen } from '@/screens/progress/ProgressHomeScreen';
+import { HistoryScreen } from '@/screens/progress/HistoryScreen';
+import { SessionDetailScreen } from '@/screens/progress/SessionDetailScreen';
+import { ExerciseProgressScreen } from '@/screens/progress/ExerciseProgressScreen';
+import { PrBoardScreen } from '@/screens/progress/PrBoardScreen';
+import { MuscleVolumeScreen } from '@/screens/progress/MuscleVolumeScreen';
+import { BodyWeightScreen } from '@/screens/progress/BodyWeightScreen';
+import { MoreScreen } from '@/screens/more/MoreScreen';
+import { SettingsScreen } from '@/screens/more/SettingsScreen';
+import { JournalScreen } from '@/screens/more/JournalScreen';
+import { JournalEditScreen } from '@/screens/more/JournalEditScreen';
+import { AboutScreen } from '@/screens/more/AboutScreen';
+import { CreditsScreen } from '@/screens/more/CreditsScreen';
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+const Tab = createBottomTabNavigator<TabParamList>();
+
+const TAB_ICONS: Record<keyof TabParamList, IconName> = {
+  Workout: 'dumbbell',
+  Exercises: 'list',
+  Progress: 'chart',
+  More: 'more',
+};
+
+function Tabs() {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  return (
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        headerStyle: { backgroundColor: colors.background },
+        headerTintColor: colors.text,
+        headerShadowVisible: false,
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          minHeight: 60,
+        },
+        tabBarActiveTintColor: colors.accentText,
+        tabBarInactiveTintColor: colors.textFaint,
+        tabBarIcon: ({ color }) => <Icon name={TAB_ICONS[route.name]} color={color} />,
+        tabBarLabel: t(`tabs.${route.name.toLowerCase()}`),
+        tabBarButtonTestID: `tab-${route.name.toLowerCase()}`,
+        title: t(`tabs.${route.name.toLowerCase()}`),
+      })}
+    >
+      <Tab.Screen name="Workout" component={WorkoutHomeScreen} />
+      <Tab.Screen name="Exercises" component={LibraryScreen} />
+      <Tab.Screen name="Progress" component={ProgressHomeScreen} />
+      <Tab.Screen name="More" component={MoreScreen} />
+    </Tab.Navigator>
+  );
+}
+
+export function RootNavigator() {
+  const theme = useTheme();
+  const { t } = useTranslation();
+  const base = theme.dark ? DarkTheme : DefaultTheme;
+  const navTheme: NavTheme = {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: theme.colors.accentText,
+      background: theme.colors.background,
+      card: theme.colors.background,
+      text: theme.colors.text,
+      border: theme.colors.border,
+    },
+  };
+  return (
+    <NavigationContainer theme={navTheme}>
+      <Stack.Navigator
+        screenOptions={{
+          headerStyle: { backgroundColor: theme.colors.background },
+          headerTintColor: theme.colors.text,
+          headerShadowVisible: false,
+          contentStyle: { backgroundColor: theme.colors.background },
+        }}
+      >
+        <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
+        <Stack.Screen
+          name="ExerciseDetail"
+          component={ExerciseDetailScreen}
+          options={{ title: '' }}
+        />
+        <Stack.Screen
+          name="CustomExercise"
+          component={CustomExerciseScreen}
+          options={{ title: t('custom.title') }}
+        />
+        <Stack.Screen
+          name="ExercisePicker"
+          component={ExercisePickerScreen}
+          options={{ title: t('picker.title'), presentation: 'modal' }}
+        />
+        <Stack.Screen
+          name="RoutineEdit"
+          component={RoutineEditScreen}
+          options={{ title: t('routine.editTitle') }}
+        />
+        <Stack.Screen
+          name="LiveSession"
+          component={LiveSessionScreen}
+          options={{ title: t('session.title') }}
+        />
+        <Stack.Screen
+          name="SessionSummary"
+          component={SessionSummaryScreen}
+          options={{ title: t('summary.title'), headerBackVisible: false, gestureEnabled: false }}
+        />
+        <Stack.Screen
+          name="History"
+          component={HistoryScreen}
+          options={{ title: t('history.title') }}
+        />
+        <Stack.Screen
+          name="SessionDetail"
+          component={SessionDetailScreen}
+          options={{ title: t('sessionDetail.title') }}
+        />
+        <Stack.Screen
+          name="ExerciseProgress"
+          component={ExerciseProgressScreen}
+          options={{ title: '' }}
+        />
+        <Stack.Screen
+          name="PrBoard"
+          component={PrBoardScreen}
+          options={{ title: t('prBoard.title') }}
+        />
+        <Stack.Screen
+          name="MuscleVolume"
+          component={MuscleVolumeScreen}
+          options={{ title: t('muscleVolume.title') }}
+        />
+        <Stack.Screen
+          name="BodyWeight"
+          component={BodyWeightScreen}
+          options={{ title: t('bodyWeight.title') }}
+        />
+        <Stack.Screen
+          name="Journal"
+          component={JournalScreen}
+          options={{ title: t('journal.title') }}
+        />
+        <Stack.Screen
+          name="JournalEdit"
+          component={JournalEditScreen}
+          options={{ title: t('journal.entry') }}
+        />
+        <Stack.Screen
+          name="Settings"
+          component={SettingsScreen}
+          options={{ title: t('settings.title') }}
+        />
+        <Stack.Screen name="About" component={AboutScreen} options={{ title: t('about.title') }} />
+        <Stack.Screen
+          name="Credits"
+          component={CreditsScreen}
+          options={{ title: t('credits.title') }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}

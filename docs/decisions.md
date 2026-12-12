@@ -1,0 +1,51 @@
+# Decisions
+
+Choices made while building the MVP (Phases 0–4), with the reason for each.
+
+## Stack and libraries
+
+- **React Native 0.89 CLI, bare, TypeScript, New Architecture, Hermes.** As specified. Android first; iOS builds are not set up or tested.
+- **SQLite through op-sqlite 19 + Drizzle ORM (sqlite-proxy driver).** Drizzle's own `drizzle-orm/op-sqlite` driver calls op-sqlite methods that no longer exist in op-sqlite 19 (`executeAsync`, `executeRawAsync`, sync `rows._array`) and silently returns no rows. RepLog wraps op-sqlite in a small `SqlExecutor` (`src/db/opsqliteExecutor.ts`) and hands it to Drizzle's `sqlite-proxy` driver. The same interface runs on sql.js in Jest, so repository tests use real SQL.
+- **Migrations:** generated with `drizzle-kit generate` (`driver: 'expo'` output, SQL inlined by `babel-plugin-inline-import`) and applied by a small migrator that records applied files in `__replog_migrations`.
+- **Notifications: `react-native-notify-kit` (Apache-2.0) instead of `@notifee/react-native`.** Notifee was archived in April 2026 and its last release is from December 2024. notify-kit is a maintained fork with the same API. Its README lists builds verified up to React Native 0.88.1, so 0.89 is not yet confirmed by its authors; the debug APK build in CI is the check.
+- **Rest alerts** use an exact alarm when the phone allows it and an inexact "allow while idle" alarm otherwise (Android 14+ makes exact alarms opt-in). Settings has a "Check rest alerts" button that asks for both permissions.
+- **MMKV v4** (`createMMKV`, Nitro modules) for settings, the catalog version flag and the running rest timer. It ships its own Jest mock.
+- **No gesture-handler or reanimated.** Nothing in Phases 0–4 needs them, so they were left out to keep the native surface small. Reordering uses up/down buttons, which are also easier with a screen reader.
+- **Charts: react-native-gifted-charts** (MIT) on react-native-svg. Each chart also has a spoken summary (first, latest and best value).
+- **Forms: react-hook-form + zod 4** for the custom exercise form; other forms are small enough for local state.
+
+## Data model
+
+- **Extra `session_exercises` table.** The spec's `set_logs` table has no place for per-workout exercise order, rest time, rep target or superset grouping. `session_exercises` holds those slots; each set row points at its slot.
+- **Planned sets.** When a workout starts, every set is created up front with `completed_at = null`, pre-filled from the last time the exercise was done. Ticking a set stamps `completed_at`. Finishing a workout deletes unticked sets and empty slots.
+- **IDs** are text (time + counter + random). Catalog exercises use `wg:<workout-guide id>`; custom ones use `custom:<id>`. Weights are always stored in kg; the unit setting only changes display and input.
+- **Crash safety.** The workout lives in SQLite from the first tap and the rest timer's end time is in MMKV, so an app kill loses nothing. The Workout tab shows a resume card for any unfinished workout.
+
+## Records (PRs)
+
+- **e1RM** uses Epley: `w × (1 + reps / 30)`, and exactly `w` for a single rep.
+- **Rep records** count when the weight beats the best weight lifted for **at least** that many reps. So 20 kg × 9 after 20 kg × 10 is not a record, but 26 kg × 1 after 20 kg × 12 is.
+- Warm-up sets and sets with no weight or reps never count.
+- Editing or deleting a past set re-scores records for that exercise in time order.
+
+## Catalog and muscles
+
+- **18 muscle regions** (`src/domain/muscles.ts`). Broad workout-guide labels map to several regions; `Mobility` and `Cardio` map to none. See `docs/workout-guide-notes.md`.
+- **Volume credit:** a working set gives 1 set to each primary region and 0.5 to each secondary region.
+- **Floor and bench flags** come from `src/data/exercise-overrides.ts` (about 55 hand-checked exercises, mostly dumbbell and bench work) and then name rules in `src/domain/classify.ts`. Cases the rules can't settle are listed in `docs/floor-review.md`, which a test keeps current.
+- **"My gym"** shows an exercise only when **all** of its equipment is in the preset (default: Dumbbell + Bench) and, if "hide floor" is on, it isn't a floor exercise. Because workout-guide gives each exercise one equipment value, bodyweight moves are hidden by the default preset. That is a judgment call; see open questions in the PR.
+- **Catalog seeding** inserts only exercises that are missing and records `catalog.version` in MMKV, so it is idempotent and safe to rerun after a package upgrade.
+- **Exercise images** are loaded with a generated static `require` map (`src/data/wg-assets.generated.ts`) because Metro needs literal paths. They are shown unmodified on a `#F4F4F2` card.
+
+## UI
+
+- **Theme:** dark by default, light and "match phone" in Settings. Tokens in `src/theme/tokens.ts`; accent `#C6F432`. In light mode accent-coloured text uses a darker green (`#4D6B00`) so it stays readable.
+- **Tap targets** are at least 48 dp; text scales with the system font size (capped at 1.8× in dense rows).
+- **Strings:** every UI string goes through `t()`; `scripts/check-i18n.mjs` (run by `npm run lint`) fails on a missing English key. Legal attribution text on the Credits screen is kept verbatim in `src/data/credits.ts` and is not translated.
+- **The body map** is an original drawing (`src/components/bodymap/shapes.ts`), front and back, built from mirrored polygons.
+
+## Licenses and offline
+
+- **Credits** lists the workout-guide and Everkinetic attribution plus every runtime package, generated by `scripts/gen-licenses.mjs` from the dependency tree in `package.json` on every install. It includes each package's license text and fails the install if a GPL-family license appears.
+- **Offline:** ESLint forbids `fetch`, `XMLHttpRequest`, `WebSocket` and `EventSource` in app code, and the release manifest removes the `INTERNET` permission (debug keeps it for Metro).
+- **Signing:** release builds read `REPLOG_KEYSTORE_FILE`, `REPLOG_KEYSTORE_PASSWORD`, `REPLOG_KEY_ALIAS` and `REPLOG_KEY_PASSWORD`; without them they fall back to the debug key for local testing. No keystore is committed.

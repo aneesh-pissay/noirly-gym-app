@@ -1,0 +1,6 @@
+node_modules/
+android/
+ios/
+src/db/migrations/
+src/data/*.generated.*
+docs/floor-review.md
