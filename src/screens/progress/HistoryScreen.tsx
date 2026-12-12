@@ -93,18 +93,12 @@ export function HistoryScreen({ navigation }: RootScreenProps<'History'>) {
                       borderRadius: radius.pill,
                       alignItems: 'center',
                       justifyContent: 'center',
-                      backgroundColor: count ? colors.accent : 'transparent',
-                      borderWidth: selected ? 2 : 0,
-                      borderColor: colors.text,
+                      backgroundColor: count ? colors.surfaceTrack : 'transparent',
+                      borderWidth: selected ? 1.5 : 0,
+                      borderColor: colors.accent,
                     }}
                   >
-                    <AppText
-                      variant="caption"
-                      style={{
-                        color: count ? colors.onAccent : colors.text,
-                        fontWeight: count ? '700' : '400',
-                      }}
-                    >
+                    <AppText variant="meta" tone={count ? 'default' : 'faint'}>
                       {dayNum}
                     </AppText>
                   </View>

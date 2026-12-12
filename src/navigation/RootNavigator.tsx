@@ -1,4 +1,5 @@
 import React from 'react';
+import { StyleSheet, View } from 'react-native';
 import {
   DarkTheme,
   DefaultTheme,
@@ -9,7 +10,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme/ThemeProvider';
-import { Icon, type IconName } from '@/components/ui';
+import { AppText, Icon, type IconName } from '@/components/ui';
+import { fonts } from '@/theme/tokens';
 import type { RootStackParamList, TabParamList } from './types';
 import { WorkoutHomeScreen } from '@/screens/workout/WorkoutHomeScreen';
 import { RoutineEditScreen } from '@/screens/workout/RoutineEditScreen';
@@ -43,24 +45,47 @@ const TAB_ICONS: Record<keyof TabParamList, IconName> = {
   More: 'more',
 };
 
+/** Tab label with the Noirly "chalk mark": a short gold underline under the active tab. */
+function TabLabel({ label, focused, color }: { label: string; focused: boolean; color: string }) {
+  const { colors } = useTheme();
+  return (
+    <View style={styles.tabLabel}>
+      <AppText variant="meta" style={{ color }} numberOfLines={1}>
+        {label}
+      </AppText>
+      <View style={[styles.chalk, { backgroundColor: focused ? colors.accent : 'transparent' }]} />
+    </View>
+  );
+}
+
 function Tabs() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, typography } = useTheme();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerStyle: { backgroundColor: colors.background },
         headerTintColor: colors.text,
         headerShadowVisible: false,
-        tabBarStyle: {
-          backgroundColor: colors.surface,
-          borderTopColor: colors.border,
-          minHeight: 60,
+        headerTitleAlign: 'left',
+        headerTitleStyle: {
+          fontFamily: typography.title.fontFamily,
+          fontSize: typography.title.fontSize,
         },
-        tabBarActiveTintColor: colors.accentText,
+        tabBarStyle: {
+          backgroundColor: colors.backgroundDeep,
+          borderTopColor: colors.border,
+          borderTopWidth: StyleSheet.hairlineWidth,
+          minHeight: 64,
+          paddingTop: 6,
+        },
+        tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.textFaint,
         tabBarIcon: ({ color }) => <Icon name={TAB_ICONS[route.name]} color={color} />,
-        tabBarLabel: t(`tabs.${route.name.toLowerCase()}`),
+        tabBarLabel: ({ focused, color }) => (
+          <TabLabel label={t(`tabs.${route.name.toLowerCase()}`)} focused={focused} color={color} />
+        ),
+        tabBarAccessibilityLabel: t(`tabs.${route.name.toLowerCase()}`),
         tabBarButtonTestID: `tab-${route.name.toLowerCase()}`,
         title: t(`tabs.${route.name.toLowerCase()}`),
       })}
@@ -79,11 +104,18 @@ export function RootNavigator() {
   const base = theme.dark ? DarkTheme : DefaultTheme;
   const navTheme: NavTheme = {
     ...base,
+    fonts: {
+      regular: { fontFamily: fonts.sans, fontWeight: 'normal' },
+      medium: { fontFamily: fonts.sansMedium, fontWeight: 'normal' },
+      bold: { fontFamily: fonts.sansMedium, fontWeight: 'normal' },
+      heavy: { fontFamily: fonts.displayMedium, fontWeight: 'normal' },
+    },
     colors: {
       ...base.colors,
       primary: theme.colors.accentText,
       background: theme.colors.background,
       card: theme.colors.background,
+      notification: theme.colors.accent,
       text: theme.colors.text,
       border: theme.colors.border,
     },
@@ -95,6 +127,10 @@ export function RootNavigator() {
           headerStyle: { backgroundColor: theme.colors.background },
           headerTintColor: theme.colors.text,
           headerShadowVisible: false,
+          headerTitleStyle: {
+            fontFamily: theme.typography.heading.fontFamily,
+            fontSize: theme.typography.heading.fontSize,
+          },
           contentStyle: { backgroundColor: theme.colors.background },
         }}
       >
@@ -184,3 +220,8 @@ export function RootNavigator() {
     </NavigationContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  tabLabel: { alignItems: 'center', gap: 4, marginTop: 2 },
+  chalk: { width: 16, height: 2, borderRadius: 1 },
+});

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useRestTimer } from '@/state/restTimer';
@@ -34,8 +34,8 @@ export function RestTimerBar({ sessionId }: { sessionId: string }) {
     <View
       testID="rest-timer"
       style={{
-        backgroundColor: colors.surfaceRaised,
-        borderTopWidth: 1,
+        backgroundColor: colors.backgroundDeep,
+        borderTopWidth: StyleSheet.hairlineWidth,
         borderTopColor: colors.border,
         padding: spacing.md,
         gap: spacing.sm,
@@ -43,13 +43,13 @@ export function RestTimerBar({ sessionId }: { sessionId: string }) {
     >
       <View
         style={{
-          height: 6,
+          height: 4,
           borderRadius: radius.pill,
-          backgroundColor: colors.border,
+          backgroundColor: colors.surfaceTrack,
           overflow: 'hidden',
         }}
       >
-        <View style={{ width: `${progress * 100}%`, height: 6, backgroundColor: colors.accent }} />
+        <View style={{ width: `${progress * 100}%`, height: 4, backgroundColor: colors.accent }} />
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
         <View
@@ -61,7 +61,7 @@ export function RestTimerBar({ sessionId }: { sessionId: string }) {
           <AppText variant="caption" tone="muted">
             {t('rest.label')}
           </AppText>
-          <AppText variant="display" testID="rest-remaining">
+          <AppText variant="number" style={styles.clock} testID="rest-remaining">
             {formatClock(remaining)}
           </AppText>
         </View>
@@ -79,8 +79,12 @@ export function RestTimerBar({ sessionId }: { sessionId: string }) {
           onPress={() => adjust(15)}
           testID="rest-plus"
         />
-        <Button kind="primary" compact label={t('rest.skip')} onPress={skip} testID="rest-skip" />
+        <Button kind="secondary" compact label={t('rest.skip')} onPress={skip} testID="rest-skip" />
       </View>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  clock: { fontSize: 34, lineHeight: 40, letterSpacing: -1 },
+});

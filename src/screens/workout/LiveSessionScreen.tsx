@@ -26,7 +26,7 @@ import { formatClock, formatWeight } from '@/i18n/format';
 import type { RootScreenProps } from '@/navigation/types';
 import { SetRow, type SetValues } from '@/components/session/SetRow';
 import { RestTimerBar } from '@/components/session/RestTimerBar';
-import { AppText, Button, Card, IconButton, Screen } from '@/components/ui';
+import { AppText, Button, Card, Icon, IconButton, Screen } from '@/components/ui';
 import type { SetLogRow } from '@/db/schema';
 
 export function LiveSessionScreen({ navigation, route }: RootScreenProps<'LiveSession'>) {
@@ -239,25 +239,33 @@ export function LiveSessionScreen({ navigation, route }: RootScreenProps<'LiveSe
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <Screen>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View
+          style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}
+        >
           <AppText
-            tone="muted"
+            variant="number"
+            style={{ fontSize: 28, lineHeight: 34 }}
             accessibilityLabel={t('session.elapsed', {
               time: formatClock((now - detail.startedAt) / 1000),
             })}
           >
             {formatClock((now - detail.startedAt) / 1000)}
           </AppText>
-          <AppText tone="muted">{t('session.setsDone', { count: totalDone })}</AppText>
+          <AppText variant="meta" tone="muted">
+            {t('session.setsDone', { count: totalDone })}
+          </AppText>
         </View>
         {prBanner ? (
           <Card
-            style={{ backgroundColor: colors.accent, borderColor: colors.accent }}
+            style={{ backgroundColor: colors.accentSoft, borderColor: colors.accent }}
             testID="pr-banner"
           >
-            <AppText variant="bodyStrong" tone="onAccent" accessibilityLiveRegion="assertive">
-              {prBanner}
-            </AppText>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+              <Icon name="trophy" color={colors.accentText} size={20} />
+              <AppText variant="bodyStrong" style={{ flex: 1 }} accessibilityLiveRegion="assertive">
+                {prBanner}
+              </AppText>
+            </View>
           </Card>
         ) : null}
         {detail.slots.length === 0 ? (
@@ -315,21 +323,21 @@ export function LiveSessionScreen({ navigation, route }: RootScreenProps<'LiveSe
                   marginTop: spacing.sm,
                 }}
               >
-                <AppText variant="label" tone="faint" style={{ width: 40, textAlign: 'center' }}>
+                <AppText variant="meta" tone="faint" style={{ width: 40, textAlign: 'center' }}>
                   {t('set.colSet')}
                 </AppText>
-                <AppText variant="label" tone="faint" style={{ width: 64 }}>
+                <AppText variant="meta" tone="faint" style={{ width: 64 }}>
                   {t('set.colPrevious')}
                 </AppText>
                 {showWeight ? (
-                  <AppText variant="label" tone="faint" style={{ flex: 1, textAlign: 'center' }}>
-                    {t(`units.${unit}`).toUpperCase()}
+                  <AppText variant="meta" tone="faint" style={{ flex: 1, textAlign: 'center' }}>
+                    {t(`units.${unit}`)}
                   </AppText>
                 ) : null}
-                <AppText variant="label" tone="faint" style={{ flex: 1, textAlign: 'center' }}>
+                <AppText variant="meta" tone="faint" style={{ flex: 1, textAlign: 'center' }}>
                   {t('set.colReps')}
                 </AppText>
-                <AppText variant="label" tone="faint" style={{ flex: 0.7, textAlign: 'center' }}>
+                <AppText variant="meta" tone="faint" style={{ flex: 0.7, textAlign: 'center' }}>
                   {t('set.colRpe')}
                 </AppText>
                 <View style={{ width: 48 }} />

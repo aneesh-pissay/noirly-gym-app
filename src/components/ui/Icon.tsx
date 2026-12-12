@@ -35,7 +35,7 @@ export type IconName =
 
 type Props = { name: IconName; size?: number; color: string; strokeWidth?: number };
 
-export function Icon({ name, size = 22, color, strokeWidth = 2 }: Props) {
+export function Icon({ name, size = 22, color, strokeWidth = 1.75 }: Props) {
   const p = {
     stroke: color,
     strokeWidth,

@@ -24,7 +24,7 @@ export function Screen({
     <ScrollView
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={[
-        { padding: spacing.lg, gap: spacing.lg, paddingBottom: 48 },
+        { padding: spacing.lg, gap: spacing.lg, paddingBottom: spacing.xxl * 2 },
         contentStyle,
       ]}
       {...rest}
@@ -75,7 +75,10 @@ export function Card({
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel}
         onPress={onPress}
-        style={({ pressed }) => [...base, { opacity: pressed ? 0.85 : 1 }]}
+        style={({ pressed }) => [
+          ...base,
+          pressed && { backgroundColor: colors.surfaceRaised, borderColor: colors.borderStrong },
+        ]}
       >
         {children}
       </Pressable>
@@ -92,7 +95,7 @@ export function SectionHeader({ title, action }: { title: string; action?: React
   return (
     <View style={styles.sectionHeader}>
       <AppText variant="label" tone="muted" accessibilityRole="header">
-        {title.toUpperCase()}
+        {title}
       </AppText>
       {action}
     </View>
@@ -114,7 +117,7 @@ export function ListRow({
   right?: React.ReactNode;
   testID?: string;
 }) {
-  const { colors, spacing } = useTheme();
+  const { colors, spacing, radius } = useTheme();
   return (
     <Pressable
       testID={testID}
@@ -124,7 +127,13 @@ export function ListRow({
       accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}
       style={({ pressed }) => [
         styles.row,
-        { paddingVertical: spacing.md, opacity: pressed ? 0.7 : 1 },
+        {
+          paddingVertical: spacing.md,
+          paddingHorizontal: spacing.sm,
+          marginHorizontal: -spacing.sm,
+          borderRadius: radius.md,
+          backgroundColor: pressed ? colors.surfaceRaised : 'transparent',
+        },
       ]}
     >
       {icon ? <Icon name={icon} color={colors.textMuted} /> : null}
@@ -157,7 +166,7 @@ export function EmptyState({
 }) {
   return (
     <View style={styles.empty}>
-      <AppText variant="heading" center>
+      <AppText variant="title" center>
         {title}
       </AppText>
       {body ? (
@@ -170,14 +179,38 @@ export function EmptyState({
   );
 }
 
+/** Stat tile: a big Fraunces figure over a muted sentence-case label. */
 export function Stat({ label, value }: { label: string; value: string }) {
+  const { colors, radius, spacing } = useTheme();
   return (
-    <View style={{ flex: 1, minWidth: 90 }} accessible accessibilityLabel={`${label}: ${value}`}>
-      <AppText variant="number">{value}</AppText>
+    <View
+      style={{
+        flex: 1,
+        minWidth: 0,
+        gap: spacing.xs,
+        padding: spacing.md,
+        borderRadius: radius.md,
+        backgroundColor: colors.surfaceRaised,
+      }}
+      accessible
+      accessibilityLabel={`${label}: ${value}`}
+    >
+      <AppText variant="stat" numberOfLines={1} adjustsFontSizeToFit>
+        {value}
+      </AppText>
       <AppText variant="caption" tone="muted">
         {label}
       </AppText>
     </View>
+  );
+}
+
+/** Small sentence-case line above a page title. */
+export function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <AppText variant="meta" tone="faint">
+      {children}
+    </AppText>
   );
 }
 
@@ -189,5 +222,5 @@ const styles = StyleSheet.create({
     minHeight: 32,
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 },
-  empty: { alignItems: 'center', gap: 12, paddingVertical: 40, paddingHorizontal: 16 },
+  empty: { alignItems: 'center', gap: 12, paddingVertical: 48, paddingHorizontal: 24 },
 });

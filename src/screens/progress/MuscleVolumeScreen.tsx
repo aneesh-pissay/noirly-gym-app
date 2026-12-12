@@ -3,6 +3,7 @@ import { useWindowDimensions, View } from 'react-native';
 import { BarChart } from 'react-native-gifted-charts';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme/ThemeProvider';
+import { fonts } from '@/theme/tokens';
 import { useFocusData } from '@/hooks/useAsync';
 import { muscleVolumeSince } from '@/db/repos/stats';
 import { DAY_MS } from '@/domain/dates';
@@ -56,8 +57,8 @@ export function MuscleVolumeScreen() {
             yAxisColor={colors.border}
             xAxisColor={colors.border}
             rulesColor={colors.border}
-            yAxisTextStyle={{ color: colors.textMuted, fontSize: 10 }}
-            xAxisLabelTextStyle={{ color: colors.textMuted, fontSize: 10 }}
+            yAxisTextStyle={{ color: colors.textMuted, fontSize: 10, fontFamily: fonts.mono }}
+            xAxisLabelTextStyle={{ color: colors.textMuted, fontSize: 10, fontFamily: fonts.mono }}
             shiftX={-10}
             disableScroll
           />

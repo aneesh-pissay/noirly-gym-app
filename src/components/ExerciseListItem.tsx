@@ -29,7 +29,8 @@ function ExerciseListItemInner({ exercise, onPress, selected, selectable }: Prop
       testID={`exercise-item-${exercise.slug ?? exercise.id}`}
       style={({ pressed }) => [
         styles.row,
-        { paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, opacity: pressed ? 0.7 : 1 },
+        { paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
+        pressed && { backgroundColor: colors.surface },
         selected && { backgroundColor: colors.surfaceRaised },
       ]}
     >
@@ -47,12 +48,12 @@ function ExerciseListItemInner({ exercise, onPress, selected, selectable }: Prop
           style={[
             styles.check,
             {
-              borderColor: selected ? colors.accent : colors.border,
-              backgroundColor: selected ? colors.accent : 'transparent',
+              borderColor: selected ? colors.text : colors.borderStrong,
+              backgroundColor: selected ? colors.text : 'transparent',
             },
           ]}
         >
-          {selected ? <Icon name="check" color={colors.onAccent} size={18} /> : null}
+          {selected ? <Icon name="check" color={colors.background} size={18} /> : null}
         </View>
       ) : null}
     </Pressable>
@@ -67,7 +68,7 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    borderWidth: 2,
+    borderWidth: 1.5,
     alignItems: 'center',
     justifyContent: 'center',
   },

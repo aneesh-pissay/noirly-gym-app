@@ -8,6 +8,8 @@ type Tone = 'default' | 'muted' | 'faint' | 'accent' | 'danger' | 'onAccent' | '
 
 export type AppTextProps = TextProps & { variant?: Variant; tone?: Tone; center?: boolean };
 
+const TABULAR: Variant[] = ['number', 'meta', 'stat'];
+
 /** Text that follows the theme and supports dynamic type (font scaling stays on). */
 export function AppText({
   variant = 'body',
@@ -30,7 +32,13 @@ export function AppText({
     <Text
       maxFontSizeMultiplier={1.8}
       {...rest}
-      style={[theme.typography[variant], { color }, center && { textAlign: 'center' }, style]}
+      style={[
+        theme.typography[variant],
+        { color },
+        TABULAR.includes(variant) && { fontVariant: ['tabular-nums'] },
+        center && { textAlign: 'center' },
+        style,
+      ]}
     />
   );
 }

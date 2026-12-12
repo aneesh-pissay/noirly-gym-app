@@ -73,11 +73,14 @@ export function SetRow({
   };
 
   const input = [
-    typography.bodyStrong,
+    typography.number,
+    { fontSize: 17, fontVariant: ['tabular-nums' as const] },
     styles.input,
     {
       color: colors.text,
       backgroundColor: done ? 'transparent' : colors.surfaceRaised,
+      borderColor: done ? 'transparent' : colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
       borderRadius: radius.sm,
     },
   ];
@@ -86,10 +89,7 @@ export function SetRow({
   return (
     <View
       testID={testID}
-      style={[
-        styles.row,
-        done && { backgroundColor: colors.surfaceRaised, borderRadius: radius.md },
-      ]}
+      style={[styles.row, done && { backgroundColor: colors.surface, borderRadius: radius.md }]}
     >
       <Pressable
         onPress={cycleType}
@@ -99,11 +99,15 @@ export function SetRow({
         accessibilityHint={t('set.typeHint')}
         style={styles.type}
       >
-        <AppText variant="bodyStrong" tone={set.type === 'normal' ? 'default' : 'accent'}>
+        <AppText
+          variant="number"
+          style={{ fontSize: 16 }}
+          tone={set.type === 'normal' ? 'default' : 'muted'}
+        >
           {typeLabel}
         </AppText>
       </Pressable>
-      <AppText variant="caption" tone="faint" style={styles.prev} numberOfLines={1}>
+      <AppText variant="meta" tone="faint" style={styles.prev} numberOfLines={1}>
         {previous ?? '–'}
       </AppText>
       {showWeight ? (
@@ -154,10 +158,15 @@ export function SetRow({
         accessibilityLabel={t('set.doneLabel', { label })}
         style={[
           styles.check,
-          { borderRadius: radius.md, backgroundColor: done ? colors.accent : colors.surfaceRaised },
+          {
+            borderRadius: radius.md,
+            backgroundColor: done ? colors.text : colors.surfaceRaised,
+            borderColor: done ? colors.text : colors.borderStrong,
+            borderWidth: StyleSheet.hairlineWidth,
+          },
         ]}
       >
-        <Icon name="check" color={done ? colors.onAccent : colors.textMuted} />
+        <Icon name="check" color={done ? colors.background : colors.textMuted} />
       </Pressable>
       {set.isPr ? (
         <View

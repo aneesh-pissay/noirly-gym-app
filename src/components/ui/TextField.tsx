@@ -11,7 +11,7 @@ export function TextField({ label, error, style, multiline, ...rest }: Props) {
     <View style={{ gap: 6 }}>
       {label ? (
         <AppText variant="label" tone="muted">
-          {label.toUpperCase()}
+          {label}
         </AppText>
       ) : null}
       <TextInput
@@ -27,7 +27,7 @@ export function TextField({ label, error, style, multiline, ...rest }: Props) {
             color: colors.text,
             backgroundColor: colors.surfaceRaised,
             borderRadius: radius.md,
-            borderColor: error ? colors.danger : colors.border,
+            borderColor: error ? colors.danger : colors.borderStrong,
             minHeight: multiline ? 120 : 48,
             textAlignVertical: multiline ? 'top' : 'center',
           },
@@ -44,5 +44,5 @@ export function TextField({ label, error, style, multiline, ...rest }: Props) {
 }
 
 const styles = StyleSheet.create({
-  input: { paddingHorizontal: 14, paddingVertical: 10, borderWidth: 1 },
+  input: { paddingHorizontal: 14, paddingVertical: 10, borderWidth: StyleSheet.hairlineWidth },
 });

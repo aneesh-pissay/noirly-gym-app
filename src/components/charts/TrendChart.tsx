@@ -3,6 +3,7 @@ import { useWindowDimensions, View } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme/ThemeProvider';
+import { fonts } from '@/theme/tokens';
 import { AppText } from '@/components/ui';
 
 export type TrendPoint = { value: number; label: string };
@@ -65,8 +66,8 @@ export function TrendChart({ points, format, height = 180, inset = 64, testID }:
         yAxisColor={colors.border}
         xAxisColor={colors.border}
         rulesColor={colors.border}
-        yAxisTextStyle={{ color: colors.textMuted, fontSize: 11 }}
-        xAxisLabelTextStyle={{ color: colors.textMuted, fontSize: 10 }}
+        yAxisTextStyle={{ color: colors.textMuted, fontSize: 11, fontFamily: fonts.mono }}
+        xAxisLabelTextStyle={{ color: colors.textMuted, fontSize: 10, fontFamily: fonts.mono }}
         formatYLabel={label => format(Number(label))}
         yAxisLabelWidth={52}
         disableScroll={points.length * spacing < chartWidth}

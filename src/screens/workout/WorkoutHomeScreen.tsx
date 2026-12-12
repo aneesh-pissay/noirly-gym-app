@@ -125,7 +125,10 @@ export function WorkoutHomeScreen() {
   return (
     <Screen>
       {active ? (
-        <Card style={{ borderColor: colors.accent, borderWidth: 1 }} testID="resume-card">
+        <Card
+          style={{ borderColor: colors.accent, backgroundColor: colors.accentSoft }}
+          testID="resume-card"
+        >
           <AppText variant="heading">{t('workout.resumeTitle')}</AppText>
           <AppText tone="muted">
             {t('workout.resumeBody', {
@@ -192,6 +195,7 @@ export function WorkoutHomeScreen() {
             }}
           >
             <Button
+              kind="secondary"
               label={t('routine.start')}
               icon="play"
               onPress={() => begin(r)}

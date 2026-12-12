@@ -59,6 +59,24 @@ while (queue.length) {
   }
 }
 
+// Bundled fonts (SIL Open Font License 1.1), listed with their license text from assets/fonts.
+const FONTS = [
+  ['Fraunces', 'OFL-fraunces.txt', 'https://github.com/undercasetype/Fraunces'],
+  ['Hanken Grotesk', 'OFL-hankengrotesk.txt', 'https://github.com/marcologous/hanken-grotesk'],
+  ['JetBrains Mono', 'OFL-jetbrainsmono.txt', 'https://github.com/JetBrains/JetBrainsMono'],
+];
+for (const [name, file, url] of FONTS) {
+  const text = readFileSync(path.join(root, 'assets/fonts', file), 'utf8');
+  seen.set(`font:${name}`, {
+    name: `${name} (font)`,
+    version: '',
+    license: 'OFL-1.1',
+    author: text.split('\n')[0].replace(/^Copyright \d{4} /, '').replace(/ \(.*\)$/, ''),
+    url,
+    text,
+  });
+}
+
 const entries = [...seen.values()].sort(
   (a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version),
 );

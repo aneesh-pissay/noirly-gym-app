@@ -50,3 +50,26 @@ Choices made while building the MVP (Phases 0–4), with the reason for each.
 - **Offline:** ESLint forbids `fetch`, `XMLHttpRequest`, `WebSocket` and `EventSource` in app code, and the release manifest removes the `INTERNET` permission (debug keeps it for Metro).
 - **Signing:** release builds read `NOIRLY_GYM_KEYSTORE_FILE`, `NOIRLY_GYM_KEYSTORE_PASSWORD`, `NOIRLY_GYM_KEY_ALIAS` and `NOIRLY_GYM_KEY_PASSWORD`; without them the release APK and AAB are signed with the template's debug key, so they install for testing but Play rejects them. No keystore is committed. See `docs/release.md`.
 - **Name and ids:** the app is called Noirly Gym (renamed from the working name RepLog before any release). Android `applicationId`/`namespace` and the iOS bundle id are `com.noirly.gym`. The iOS Xcode project and target are still named `RepLog` internally; renaming them is left for the iOS release work.
+
+## Design: Noirly gold system (Dec 2026)
+
+The app follows the Noirly design system used by Noirly Tutor and `@noirly-dev/ui`, with the
+UI/UX Pro Max skill's mobile rules (dark OLED-friendly surfaces, 48dp targets, 4.5:1 contrast,
+SVG icons, tabular figures, accessible chart text) as the checklist.
+
+- **Colour:** one graphite ramp (`#141415` page, `#19191B` card, `#232325` raised, `#2B2B2E`
+  track) and the gold palette (`#FFE66D` on dark, `#7A5E00` on light). Gold marks where you are:
+  the one primary button per view, the current exercise in a live session, the selected history
+  day, the rest timer's progress and the active tab's 16×2 "chalk mark". Completed sets, selected
+  chips and selected exercises are neutral (text-coloured fill or raised surface with a check).
+- **Type:** Fraunces 72pt (page titles, stat figures), Hanken Grotesk (everything read or
+  pressed), JetBrains Mono (weights, reps, clocks, meta). Static Regular and Medium faces only,
+  bundled from Google Fonts under the SIL Open Font License 1.1 (`assets/fonts`, licence texts
+  alongside and listed on the Credits screen). The `@noirly-dev/ui-native` package is published
+  to GitHub Packages behind auth, so its tokens are ported here instead of added as a dependency.
+- **Shape:** buttons and inputs 10dp radius, chips 8dp, cards 16dp, hairline borders, no
+  shadows or gradients; pressed states change the surface and scale buttons to 0.98.
+- **Art card:** workout-guide art is still shown unmodified on a fixed dark card (`#1C1C1E`),
+  now matched to the graphite ramp.
+- **Launcher icon:** a Fraunces "N" on graphite with a gold chalk mark (preview in
+  `docs/icon-preview.png`).

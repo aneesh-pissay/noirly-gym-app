@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 import { AppText } from './AppText';
 import { IconButton } from './Button';
@@ -31,7 +31,7 @@ export function Stepper({
   const text = format ? format(value) : String(value);
   return (
     <View style={{ alignItems: 'center', gap: 2 }}>
-      <AppText variant="caption" tone="muted">
+      <AppText variant="label" tone="muted">
         {label}
       </AppText>
       <View
@@ -48,6 +48,8 @@ export function Stepper({
           flexDirection: 'row',
           alignItems: 'center',
           backgroundColor: colors.surfaceRaised,
+          borderColor: colors.border,
+          borderWidth: StyleSheet.hairlineWidth,
           borderRadius: radius.md,
         }}
       >
@@ -57,7 +59,7 @@ export function Stepper({
           onPress={() => set(value - step)}
           disabled={value <= min}
         />
-        <AppText variant="bodyStrong" style={{ minWidth: 44, textAlign: 'center' }}>
+        <AppText variant="number" style={{ minWidth: 52, textAlign: 'center' }}>
           {text}
         </AppText>
         <IconButton
