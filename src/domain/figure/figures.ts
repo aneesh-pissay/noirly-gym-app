@@ -599,7 +599,10 @@ function frontFigure(plan: Plan): Figure | null {
         frames: [
           { pose: frontPose(hy, F(4, 4), one ? restL : F(4, 4), extra), dbs },
           null,
-          { pose: frontPose(hy, F(endAngle, foreEnd), one ? restL : F(endAngle, foreEnd), extra), dbs },
+          {
+            pose: frontPose(hy, F(endAngle, foreEnd), one ? restL : F(endAngle, foreEnd), extra),
+            dbs,
+          },
         ],
       };
     }
