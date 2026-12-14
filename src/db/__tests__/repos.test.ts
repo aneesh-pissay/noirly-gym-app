@@ -1,8 +1,10 @@
 import { setupTestDb } from '../../../test/sqljsExecutor';
 import { buildCatalog } from '@/domain/catalog';
-import { seedCatalog, wgExerciseId } from '../seed/seedCatalog';
+import { listExerciseId, pruneCatalog, seedCatalog, wgExerciseId } from '../seed/seedCatalog';
 import { removeStarterRoutinesOnce } from '../seed/seedRoutines';
 import { kv } from '@/storage/kv';
+import { getDb } from '../index';
+import { exercises } from '../schema';
 import * as exercisesRepo from '../repos/exercises';
 import * as routinesRepo from '../repos/routines';
 import * as sessionsRepo from '../repos/sessions';
@@ -43,7 +45,38 @@ describe('catalog seeding', () => {
     const e = await exercisesRepo.getExercise(BENCH);
     expect(e).toMatchObject({ name: 'Dumbbell Bench Press', benchType: 'flat', isFloor: false });
     expect(e!.primaryMuscles).toEqual(['chest']);
-    expect(e!.equipment).toEqual(['Dumbbell']);
+    expect(e!.equipment).toEqual(['Dumbbell', 'Bench']);
+  });
+
+  it('holds exactly the exercise list, with art links and a placeholder for the rest', async () => {
+    const all = await exercisesRepo.listExercises();
+    expect(all).toHaveLength(299);
+    expect(all.every(e => e.equipment.includes('Dumbbell'))).toBe(true);
+    const plain = await exercisesRepo.getExercise(listExerciseId('dumbbell-zottman-curl'));
+    expect(plain).toMatchObject({ name: 'Dumbbell Zottman Curl', primaryMuscles: ['biceps'] });
+  });
+
+  it('removes exercises that left the list and archives ones with history', async () => {
+    const db = getDb();
+    const old = (id: string, name: string) => ({
+      id,
+      source: 'wg' as const,
+      name,
+      equipment: ['Barbell'],
+      primaryMuscles: ['chest'],
+      secondaryMuscles: [],
+    });
+    await db
+      .insert(exercises)
+      .values([old('wg:old-a', 'Barbell Bench'), old('wg:old-b', 'Leg Press')]);
+    await routinesRepo.createRoutine({
+      name: 'Old',
+      items: [{ exerciseId: 'wg:old-a', targetSets: 3, reps: 5, restSec: 120 }],
+    });
+    expect(await pruneCatalog(buildCatalog())).toEqual({ deleted: 1, archived: 1 });
+    expect(await exercisesRepo.getExercise('wg:old-b')).toBeUndefined();
+    expect(await exercisesRepo.getExercise('wg:old-a')).toMatchObject({ archived: true });
+    expect((await exercisesRepo.listExercises()).some(e => e.id === 'wg:old-a')).toBe(false);
   });
 });
 
@@ -75,7 +108,7 @@ describe('custom exercises', () => {
 describe('routines', () => {
   it('removes starter routines from earlier builds once and keeps your own', async () => {
     kv.set('starterRoutines.removed', false);
-    const item = { exerciseId: CURL, targetSets: 3, repMin: 8, repMax: 12, restSec: 60 };
+    const item = { exerciseId: CURL, targetSets: 3, reps: 10, restSec: 60 };
     await routinesRepo.createRoutine({ name: 'Push', items: [item] }, { isStarter: true });
     const mine = await routinesRepo.createRoutine({ name: 'Mine', items: [item] });
     await removeStarterRoutinesOnce();
@@ -92,15 +125,15 @@ describe('routines', () => {
   it('creates, updates, duplicates, reorders and deletes', async () => {
     const id = await routinesRepo.createRoutine({
       name: 'Arms',
-      items: [{ exerciseId: CURL, targetSets: 3, repMin: 12, repMax: 8, restSec: 60 }],
+      items: [{ exerciseId: CURL, targetSets: 3, reps: 12, restSec: 60 }],
     });
     let r = await routinesRepo.getRoutine(id);
-    expect(r!.items[0]).toMatchObject({ repMin: 8, repMax: 12, exerciseName: 'Bicep Curl' });
+    expect(r!.items[0]).toMatchObject({ reps: 12, exerciseName: 'Dumbbell Biceps Curl' });
     await routinesRepo.updateRoutine(id, {
       name: 'Arms day',
       items: [
-        { exerciseId: BENCH, targetSets: 2, repMin: 6, repMax: 8, restSec: 120 },
-        { exerciseId: CURL, targetSets: 3, repMin: 8, repMax: 12, restSec: 60, supersetGroup: 'A' },
+        { exerciseId: BENCH, targetSets: 2, reps: 6, restSec: 120 },
+        { exerciseId: CURL, targetSets: 3, reps: 10, restSec: 60, supersetGroup: 'A' },
       ],
     });
     r = await routinesRepo.getRoutine(id);
@@ -118,7 +151,7 @@ describe('live sessions', () => {
   async function routineWithBench() {
     return routinesRepo.createRoutine({
       name: 'Chest',
-      items: [{ exerciseId: BENCH, targetSets: 2, repMin: 8, repMax: 10, restSec: 90 }],
+      items: [{ exerciseId: BENCH, targetSets: 2, reps: 8, restSec: 90 }],
     });
   }
 

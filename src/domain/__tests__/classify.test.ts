@@ -1,4 +1,3 @@
-import { exercises } from '@bryllim/workout-guide';
 import { classifyExercise } from '../classify';
 import { fitsMyGym, DEFAULT_MY_GYM, matchesFilter, type MyGymPreset } from '../myGym';
 
@@ -32,10 +31,10 @@ describe('classifyExercise', () => {
 });
 
 describe('catalog and My gym', () => {
-  const catalog = buildCatalog(exercises);
+  const catalog = buildCatalog();
 
-  it('covers the whole workout-guide catalog', () => {
-    expect(catalog).toHaveLength(exercises.length);
+  it('covers the whole exercise list', () => {
+    expect(catalog).toHaveLength(299);
   });
 
   it('shows every exercise by default', () => {
@@ -62,6 +61,6 @@ describe('catalog and My gym', () => {
     expect(curls.length).toBeGreaterThan(3);
     expect(curls.every(e => e.name.toLowerCase().includes('curl'))).toBe(true);
     const cable = catalog.filter(e => matchesFilter(e, { ...base, equipment: ['Cable'] }));
-    expect(cable.every(e => e.equipment.includes('Cable'))).toBe(true);
+    expect(cable).toEqual([]);
   });
 });

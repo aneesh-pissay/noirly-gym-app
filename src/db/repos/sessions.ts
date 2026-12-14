@@ -72,7 +72,7 @@ export async function lastSetsForExercise(
 async function plannedSets(
   exerciseId: string,
   count: number,
-  repMin: number | null,
+  reps: number | null,
 ): Promise<Array<Pick<SetLogRow, 'type' | 'weightKg' | 'reps'>>> {
   const last = (await lastSetsForExercise(exerciseId)).filter(s => s.type !== 'warmup');
   const planned = [];
@@ -81,7 +81,7 @@ async function plannedSets(
     planned.push({
       type: 'normal' as const,
       weightKg: src?.weightKg ?? 0,
-      reps: src?.reps ?? repMin ?? 8,
+      reps: src?.reps ?? reps ?? 8,
     });
   }
   return planned;
@@ -93,8 +93,7 @@ async function insertSlot(
   item: {
     exerciseId: string;
     restSec: number;
-    repMin?: number | null;
-    repMax?: number | null;
+    reps?: number | null;
     supersetGroup?: string | null;
     targetSets: number;
   },
@@ -107,11 +106,11 @@ async function insertSlot(
     exerciseId: item.exerciseId,
     sortOrder,
     restSec: item.restSec,
-    repMin: item.repMin ?? null,
-    repMax: item.repMax ?? null,
+    repMin: item.reps ?? null,
+    repMax: item.reps ?? null,
     supersetGroup: item.supersetGroup ?? null,
   });
-  const planned = await plannedSets(item.exerciseId, item.targetSets, item.repMin ?? null);
+  const planned = await plannedSets(item.exerciseId, item.targetSets, item.reps ?? null);
   if (planned.length) {
     await db.insert(setLogs).values(
       planned.map((p, i) => ({
@@ -158,7 +157,7 @@ export async function startSession(opts: {
 export async function addExerciseToSession(
   sessionId: string,
   exerciseId: string,
-  opts: { restSec: number; sets?: number },
+  opts: { restSec: number; sets?: number; reps?: number },
 ): Promise<string> {
   const db = getDb();
   const [{ m }] = await db
@@ -169,6 +168,7 @@ export async function addExerciseToSession(
     exerciseId,
     restSec: opts.restSec,
     targetSets: opts.sets ?? 3,
+    reps: opts.reps ?? null,
   });
 }
 

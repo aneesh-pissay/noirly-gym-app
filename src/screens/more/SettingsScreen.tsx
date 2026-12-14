@@ -73,16 +73,38 @@ export function SettingsScreen() {
       </Card>
 
       <Card>
-        <SectionHeader title={t('settings.rest')} />
-        <Stepper
-          label={t('settings.restDefault')}
-          value={settings.restDefaultSec}
-          step={15}
-          min={15}
-          max={600}
-          format={v => t('routine.seconds', { count: v })}
-          onChange={v => settings.update({ restDefaultSec: v })}
-        />
+        <SectionHeader title={t('settings.exerciseDefaults')} />
+        <AppText variant="caption" tone="muted">
+          {t('settings.exerciseDefaultsHint')}
+        </AppText>
+        <View style={[row, { justifyContent: 'space-between', marginTop: spacing.sm }]}>
+          <Stepper
+            label={t('routine.sets')}
+            value={settings.defaultSets}
+            min={1}
+            max={20}
+            onChange={v => settings.update({ defaultSets: v })}
+            testID="settings-default-sets"
+          />
+          <Stepper
+            label={t('routine.reps')}
+            value={settings.defaultReps}
+            min={1}
+            max={100}
+            onChange={v => settings.update({ defaultReps: v })}
+            testID="settings-default-reps"
+          />
+          <Stepper
+            label={t('routine.rest')}
+            value={settings.restDefaultSec}
+            step={15}
+            min={15}
+            max={600}
+            format={v => t('routine.seconds', { count: v })}
+            onChange={v => settings.update({ restDefaultSec: v })}
+            testID="settings-default-rest"
+          />
+        </View>
         <Button
           kind="ghost"
           compact

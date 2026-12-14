@@ -18,6 +18,8 @@ export function ExercisePickerScreen({ navigation, route }: RootScreenProps<'Exe
   const { colors, spacing } = useTheme();
   const { exercises, loaded, refresh } = useCatalog();
   const restDefault = useSettings(s => s.restDefaultSec);
+  const setsDefault = useSettings(s => s.defaultSets);
+  const repsDefault = useSettings(s => s.defaultReps);
   const { state, setState, results, equipmentOptions } = useExerciseFilter(exercises);
   const [selected, setSelected] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -39,7 +41,11 @@ export function ExercisePickerScreen({ navigation, route }: RootScreenProps<'Exe
     try {
       if (route.params.mode === 'session') {
         for (const id of selected) {
-          await addExerciseToSession(route.params.sessionId, id, { restSec: restDefault });
+          await addExerciseToSession(route.params.sessionId, id, {
+            restSec: restDefault,
+            sets: setsDefault,
+            reps: repsDefault,
+          });
         }
       } else {
         usePicker.getState().setResult(selected);

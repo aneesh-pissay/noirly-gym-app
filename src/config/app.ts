@@ -4,8 +4,8 @@
  */
 export const APP_CONFIG = {
   name: 'Noirly Gym',
-  /** Bump when the bundled exercise catalog changes so the seeder adds new entries. */
-  catalogVersion: 1,
+  /** Bump when the exercise list changes so the seeder adds, updates and prunes entries. */
+  catalogVersion: 2,
   /** SQLite file name inside the app's private storage. */
   dbName: 'noirly-gym.db',
   /** Notification channel used for the rest timer. */

@@ -73,7 +73,7 @@ The README does not describe React Native use (it points to an external integrat
 require('@bryllim/workout-guide/assets/dumbbell-bench-press/frame-1.png');
 ```
 
-Metro needs static `require` strings, so `scripts/gen-wg-assets.mjs` writes `src/data/wg-assets.generated.ts`, a map from slug to the three required frames (302 × 3 = 906 PNGs, about 33 MB in the APK). Run `npm run gen:assets` after upgrading the package.
+Metro needs static `require` strings, so `scripts/gen-wg-assets.mjs` writes `src/data/wg-assets.generated.ts`, a map from slug to the three required frames. Only the slugs that `src/data/exercise-list.json` links to are included. Run `npm run gen:assets` after upgrading the package or changing the list.
 
 ## Values and counts
 

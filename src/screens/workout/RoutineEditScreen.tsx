@@ -26,6 +26,17 @@ import {
 } from '@/components/ui';
 
 type Item = RoutineItemInput & { key: string };
+type Shared = Pick<RoutineItemInput, 'targetSets' | 'reps' | 'restSec'>;
+
+/** True when every item has the same sets, reps and rest. */
+const allSame = (items: Item[]) =>
+  items.length > 1 &&
+  items.every(
+    i =>
+      i.targetSets === items[0].targetSets &&
+      i.reps === items[0].reps &&
+      i.restSec === items[0].restSec,
+  );
 
 let keyCounter = 0;
 const nextKey = () => `k${++keyCounter}`;
@@ -35,11 +46,19 @@ export function RoutineEditScreen({ navigation, route }: RootScreenProps<'Routin
   const { t } = useTranslation();
   const { spacing } = useTheme();
   const restDefault = useSettings(s => s.restDefaultSec);
+  const setsDefault = useSettings(s => s.defaultSets);
+  const repsDefault = useSettings(s => s.defaultReps);
   const byId = useCatalog(s => s.byId);
   const refreshCatalog = useCatalog(s => s.refresh);
   const [name, setName] = useState('');
   const [notes, setNotes] = useState('');
   const [items, setItems] = useState<Item[]>([]);
+  const [same, setSame] = useState(false);
+  const [shared, setSharedState] = useState<Shared>({
+    targetSets: setsDefault,
+    reps: repsDefault,
+    restSec: restDefault,
+  });
   const [nameError, setNameError] = useState<string | undefined>();
   const [saving, setSaving] = useState(false);
 
@@ -51,32 +70,65 @@ export function RoutineEditScreen({ navigation, route }: RootScreenProps<'Routin
         if (r) {
           setName(r.name);
           setNotes(r.notes ?? '');
-          setItems(r.items.map(i => ({ ...i, key: nextKey() })));
+          const loaded = r.items.map(i => ({ ...i, key: nextKey() }));
+          setItems(loaded);
+          if (allSame(loaded)) {
+            setSame(true);
+            const { targetSets, reps, restSec } = loaded[0];
+            setSharedState({ targetSets, reps, restSec });
+          }
         }
       });
     }
   }, [routineId, navigation, t, refreshCatalog]);
 
-  // Exercises chosen in the picker come back through the picker store.
+  // Exercises chosen in the picker come back through the picker store. They start with the
+  // shared values when "same for every exercise" is on, otherwise with the defaults in Settings.
   useFocusEffect(
     useCallback(() => {
       const picked = usePicker.getState().take();
       if (picked?.length) {
+        const start: Shared = same
+          ? shared
+          : { targetSets: setsDefault, reps: repsDefault, restSec: restDefault };
         setItems(prev => [
           ...prev,
           ...picked.map(exerciseId => ({
             key: nextKey(),
             exerciseId,
-            targetSets: 3,
-            repMin: 8,
-            repMax: 12,
-            restSec: restDefault,
+            ...start,
             supersetGroup: null,
           })),
         ]);
       }
-    }, [restDefault]),
+    }, [same, shared, setsDefault, repsDefault, restDefault]),
   );
+
+  /** Changes the shared values and applies them to every exercise. */
+  const setShared = (p: Partial<Shared>) => {
+    const next = { ...shared, ...p };
+    setSharedState(next);
+    setItems(prev => prev.map(i => ({ ...i, ...next })));
+  };
+
+  const toggleSame = () => {
+    if (same) {
+      setSame(false);
+      return;
+    }
+    const first = items[0];
+    setSame(true);
+    setShared(
+      first ? { targetSets: first.targetSets, reps: first.reps, restSec: first.restSec } : shared,
+    );
+  };
+
+  const stepperRow = {
+    flexDirection: 'row' as const,
+    flexWrap: 'wrap' as const,
+    gap: spacing.md,
+    justifyContent: 'space-between' as const,
+  };
 
   const patch = (key: string, p: Partial<Item>) =>
     setItems(prev => prev.map(i => (i.key === key ? { ...i, ...p } : i)));
@@ -128,10 +180,7 @@ export function RoutineEditScreen({ navigation, route }: RootScreenProps<'Routin
       const input = {
         name: name.trim(),
         notes: notes.trim() || null,
-        items: items.map(({ key: _key, ...rest }) => ({
-          ...rest,
-          repMax: Math.max(rest.repMin, rest.repMax),
-        })),
+        items: items.map(({ key: _key, ...rest }) => (same ? { ...rest, ...shared } : rest)),
       };
       if (routineId) {
         await updateRoutine(routineId, input);
@@ -161,6 +210,49 @@ export function RoutineEditScreen({ navigation, route }: RootScreenProps<'Routin
       <TextField label={t('routine.notes')} value={notes} onChangeText={setNotes} multiline />
 
       <SectionHeader title={t('routine.exercises')} />
+      <Card>
+        <Chip
+          testID="routine-same-for-all"
+          label={t('routine.sameForAll')}
+          selected={same}
+          onPress={toggleSame}
+        />
+        {same ? (
+          <>
+            <AppText variant="caption" tone="muted" style={{ marginTop: spacing.sm }}>
+              {t('routine.sameForAllHint')}
+            </AppText>
+            <View style={[stepperRow, { marginTop: spacing.sm }]}>
+              <Stepper
+                testID="shared-sets"
+                label={t('routine.sets')}
+                value={shared.targetSets}
+                min={1}
+                max={20}
+                onChange={v => setShared({ targetSets: v })}
+              />
+              <Stepper
+                testID="shared-reps"
+                label={t('routine.reps')}
+                value={shared.reps}
+                min={1}
+                max={100}
+                onChange={v => setShared({ reps: v })}
+              />
+              <Stepper
+                testID="shared-rest"
+                label={t('routine.rest')}
+                value={shared.restSec}
+                step={15}
+                min={0}
+                max={600}
+                format={v => t('routine.seconds', { count: v })}
+                onChange={v => setShared({ restSec: v })}
+              />
+            </View>
+          </>
+        ) : null}
+      </Card>
       {items.map((item, index) => {
         const ex = byId[item.exerciseId];
         const linkedNext =
@@ -195,46 +287,41 @@ export function RoutineEditScreen({ navigation, route }: RootScreenProps<'Routin
                   onPress={() => setItems(prev => prev.filter(i => i.key !== item.key))}
                 />
               </View>
-              <View
-                style={{
-                  flexDirection: 'row',
-                  flexWrap: 'wrap',
-                  gap: spacing.md,
-                  justifyContent: 'space-between',
-                  marginTop: spacing.sm,
-                }}
-              >
-                <Stepper
-                  label={t('routine.sets')}
-                  value={item.targetSets}
-                  min={1}
-                  max={20}
-                  onChange={v => patch(item.key, { targetSets: v })}
-                />
-                <Stepper
-                  label={t('routine.repMin')}
-                  value={item.repMin}
-                  min={1}
-                  max={100}
-                  onChange={v => patch(item.key, { repMin: v })}
-                />
-                <Stepper
-                  label={t('routine.repMax')}
-                  value={item.repMax}
-                  min={1}
-                  max={100}
-                  onChange={v => patch(item.key, { repMax: v })}
-                />
-                <Stepper
-                  label={t('routine.rest')}
-                  value={item.restSec}
-                  step={15}
-                  min={0}
-                  max={600}
-                  format={v => t('routine.seconds', { count: v })}
-                  onChange={v => patch(item.key, { restSec: v })}
-                />
-              </View>
+              {same ? (
+                <AppText variant="meta" tone="muted" style={{ marginTop: spacing.xs }}>
+                  {t('routine.summary', {
+                    sets: item.targetSets,
+                    reps: item.reps,
+                    rest: t('routine.seconds', { count: item.restSec }),
+                  })}
+                </AppText>
+              ) : (
+                <View style={[stepperRow, { marginTop: spacing.sm }]}>
+                  <Stepper
+                    label={t('routine.sets')}
+                    value={item.targetSets}
+                    min={1}
+                    max={20}
+                    onChange={v => patch(item.key, { targetSets: v })}
+                  />
+                  <Stepper
+                    label={t('routine.reps')}
+                    value={item.reps}
+                    min={1}
+                    max={100}
+                    onChange={v => patch(item.key, { reps: v })}
+                  />
+                  <Stepper
+                    label={t('routine.rest')}
+                    value={item.restSec}
+                    step={15}
+                    min={0}
+                    max={600}
+                    format={v => t('routine.seconds', { count: v })}
+                    onChange={v => patch(item.key, { restSec: v })}
+                  />
+                </View>
+              )}
             </Card>
             {index < items.length - 1 ? (
               <View style={{ alignItems: 'center' }}>

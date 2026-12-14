@@ -89,3 +89,31 @@ shoulders, biceps, triceps, forearms, core, glutes, quads, hamstrings, calves, a
 maps to body-map regions, and the body map is still there for finer picks) and multi-select
 equipment, common gym equipment first. Within muscle or equipment any selection matches; across
 the two, both must match. Active filters show as removable chips when the panel is closed.
+
+## Exercise list from Aneesh's sheet (Dec 2026)
+
+The built-in library is the 299 exercises in Aneesh's dumbbell sheet (118 dumbbell only, 181
+dumbbell and bench), kept in `src/data/exercise-list.json` with the sheet's name, setup and
+target muscle. Nothing else from workout-guide is in the library.
+
+- **Art:** 45 rows are clearly the same movement as a workout-guide exercise and link to its
+  frames (`art` in the JSON, 33 distinct animations). The other rows show the placeholder card,
+  and a photo or video can still be attached on the exercise page. Only linked frames are bundled
+  now (`npm run gen:assets` reads the list), which also makes the APK much smaller.
+- **Muscles:** primary muscles come from the sheet's target column, with deltoid work split into
+  front, side or rear by the name; helper muscles are guessed from the movement (presses, rows,
+  curls, squats) plus the linked workout-guide entry.
+- **Equipment:** "Dumbbell only" rows are tagged Dumbbell; "Dumbbell + bench" rows are tagged
+  Dumbbell and Bench, so the Bench filter finds them.
+- **Upgrade:** catalog version 2 adds the list, refreshes built-in rows and removes built-in
+  exercises that are no longer listed. One a routine or a logged workout uses is archived instead,
+  so history keeps its name. The first list row linked to a workout-guide exercise keeps that
+  exercise's database id (for example Dumbbell Lateral Raise keeps Lateral Raise's history).
+
+## Sets, reps and rest
+
+Routines store one rep count per exercise instead of a from–to range (the `rep_min` and `rep_max`
+columns both hold it; older ranges keep their lower number). The routine editor has a "Same sets,
+reps and rest for every exercise" switch: while it's on, one set of steppers sets all exercises,
+including ones added later. Settings has default sets, reps and rest that new exercises in
+routines and workouts start with (3 × 10, 90 s).

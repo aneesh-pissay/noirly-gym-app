@@ -1,6 +1,6 @@
 /**
  * Shows an exercise's picture: the user's own media if they attached some,
- * otherwise the workout-guide frames animated 1 → 2 → 3 → 2 (every ~600 ms).
+ * otherwise the linked workout-guide frames animated 1 → 2 → 3 → 2 (every ~600 ms).
  * The workout-guide art (white line art) is shown unmodified on a dark card.
  */
 import React, { useEffect, useState } from 'react';
@@ -8,6 +8,7 @@ import { Image, StyleSheet, View, type ViewStyle } from 'react-native';
 import Video from 'react-native-video';
 import { useTranslation } from 'react-i18next';
 import { WG_FRAMES } from '@/data/wg-assets.generated';
+import { artSlugFor } from '@/domain/catalog';
 import { ART_CARD, ART_CARD_BORDER } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
@@ -29,7 +30,8 @@ export function ExerciseArt({ exercise, size = 280, active = true, style }: Prop
   const { t } = useTranslation();
   const { colors, radius } = useTheme();
   const reduceMotion = useReduceMotion();
-  const frames = exercise.slug ? WG_FRAMES[exercise.slug] : undefined;
+  const artSlug = artSlugFor(exercise.slug);
+  const frames = artSlug ? WG_FRAMES[artSlug] : undefined;
   const animate = active && !reduceMotion && !!frames && !exercise.customMediaUri;
   const [step, setStep] = useState(0);
 

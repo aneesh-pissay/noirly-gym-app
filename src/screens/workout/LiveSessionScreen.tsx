@@ -300,9 +300,7 @@ export function LiveSessionScreen({ navigation, route }: RootScreenProps<'LiveSe
                   <AppText variant="caption" tone="muted">
                     {[
                       slot.supersetGroup ? t('routine.superset') : null,
-                      slot.repMin
-                        ? t('session.target', { min: slot.repMin, max: slot.repMax ?? slot.repMin })
-                        : null,
+                      slot.repMin ? t('session.target', { count: slot.repMin }) : null,
                       t('session.restFor', { time: formatClock(slot.restSec) }),
                     ]
                       .filter(Boolean)

@@ -9,6 +9,10 @@ export type Settings = {
   unit: WeightUnit;
   /** Default rest between sets, in seconds. */
   restDefaultSec: number;
+  /** Sets given to an exercise when it's added to a routine or workout. */
+  defaultSets: number;
+  /** Reps per set given to an exercise when it's added to a routine or workout. */
+  defaultReps: number;
   theme: ThemePreference;
   /** 'system' follows the device language. */
   language: string;
@@ -22,6 +26,8 @@ export type Settings = {
 export const DEFAULT_SETTINGS: Settings = {
   unit: 'kg',
   restDefaultSec: 90,
+  defaultSets: 3,
+  defaultReps: 10,
   theme: 'dark',
   language: 'system',
   myGym: DEFAULT_MY_GYM,

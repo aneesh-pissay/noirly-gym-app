@@ -1,5 +1,5 @@
 import { exercises as wgExercises } from '@bryllim/workout-guide';
-import { buildCatalog } from '../catalog';
+import { artSlugFor, buildCatalog, EXERCISE_LIST } from '../catalog';
 import { DEFAULT_MY_GYM, matchesFilter } from '../myGym';
 import { MUSCLE_GROUPS, mapWgMuscles, sortEquipment, UNMAPPED_WG_MUSCLES } from '../muscles';
 import { WG_FRAMES } from '@/data/wg-assets.generated';
@@ -7,27 +7,51 @@ import { WG_FRAMES } from '@/data/wg-assets.generated';
 const catalog = buildCatalog();
 
 describe('catalog', () => {
-  it('turns every workout-guide exercise into a row with three frames', () => {
-    expect(catalog).toHaveLength(wgExercises.length);
-    for (const e of catalog) {
-      expect(WG_FRAMES[e.slug]).toHaveLength(3);
-    }
+  it('holds exactly the exercises in the list, each with a unique id and slug', () => {
+    expect(catalog).toHaveLength(EXERCISE_LIST.length);
+    expect(new Set(catalog.map(e => e.id)).size).toBe(catalog.length);
+    expect(new Set(catalog.map(e => e.slug)).size).toBe(catalog.length);
+    expect(catalog.every(e => e.equipment.includes('Dumbbell'))).toBe(true);
   });
 
-  it('maps every muscle label except the documented unmappable ones', () => {
+  it('links art only to workout-guide exercises whose frames are bundled', () => {
+    const linked = catalog.filter(e => e.artSlug);
+    expect(linked.length).toBeGreaterThan(30);
+    for (const e of linked) {
+      expect(WG_FRAMES[e.artSlug!]).toHaveLength(3);
+      expect(WG_FRAMES[artSlugFor(e.slug)!]).toHaveLength(3);
+    }
+    expect(artSlugFor('dumbbell-zottman-curl')).toBe('dumbbell-zottman-curl');
+    expect(WG_FRAMES['dumbbell-zottman-curl']).toBeUndefined();
+  });
+
+  it('keeps workout-guide ids for one row per linked exercise so history carries over', () => {
+    const reused = catalog.filter(e => e.wgId);
+    expect(new Set(reused.map(e => e.wgId)).size).toBe(reused.length);
+    expect(catalog.find(e => e.name === 'Dumbbell Lateral Raise')!.id).toBe(
+      'wg:exercise-lateral-raise',
+    );
+    expect(catalog.find(e => e.name === 'Side Lateral Raise')!.id).toBe('list:side-lateral-raise');
+  });
+
+  it('gives every exercise a target muscle and the right bench', () => {
+    expect(catalog.filter(e => e.primaryMuscles.length === 0)).toEqual([]);
+    const bench = catalog.find(e => e.name === 'Dumbbell Bench Press')!;
+    expect(bench).toMatchObject({ equipment: ['Dumbbell', 'Bench'], benchType: 'flat' });
+    expect(catalog.find(e => e.name === 'Dumbbell Incline Fly')!.benchType).toBe('incline');
+    expect(catalog.find(e => e.name === 'Dumbbell Rear Fly')!.primaryMuscles).toEqual([
+      'rearDelts',
+    ]);
+    expect(catalog.find(e => e.name === 'Dumbbell Lateral Raise')!.primaryMuscles).toEqual([
+      'sideDelts',
+    ]);
+  });
+
+  it('maps every workout-guide muscle label except the documented unmappable ones', () => {
     const labels = new Set(wgExercises.flatMap(e => [e.primaryMuscle, ...e.secondaryMuscles]));
     expect(mapWgMuscles([...labels]).unknown).toEqual([]);
     const noRegion = [...labels].filter(l => mapWgMuscles([l]).regions.length === 0).sort();
     expect(noRegion).toEqual([...UNMAPPED_WG_MUSCLES].sort());
-  });
-
-  it('gives most exercises at least one primary region', () => {
-    const missing = catalog.filter(e => e.primaryMuscles.length === 0);
-    // Only cardio and mobility drills have no muscle region.
-    for (const e of missing) {
-      const wg = wgExercises.find(w => w.slug === e.slug)!;
-      expect(UNMAPPED_WG_MUSCLES as readonly string[]).toContain(wg.primaryMuscle);
-    }
   });
 });
 
@@ -57,7 +81,7 @@ describe('library filter', () => {
 
   it('searches names without caring about case or punctuation', () => {
     const shown = catalog.filter(e => matchesFilter(e, { ...base, query: 'GOBLET squat' }));
-    expect(shown.map(e => e.slug)).toContain('goblet-squat');
+    expect(shown.map(e => e.slug)).toContain('dumbbell-goblet-squat');
   });
 
   it('matches any selected muscle group and any selected equipment, and both together', () => {
@@ -70,10 +94,10 @@ describe('library filter', () => {
     expect(muscle.some(e => e.primaryMuscles.includes('lats'))).toBe(true);
     expect(muscle.every(hits)).toBe(true);
 
-    const equipment = ['Barbell', 'Bench'];
+    const equipment = ['Bench'];
     const gear = catalog.filter(e => matchesFilter(e, { ...base, equipment }));
-    expect(gear.some(e => e.equipment.includes('Barbell'))).toBe(true);
-    expect(gear.some(e => e.equipment.includes('Bench'))).toBe(true);
+    expect(gear.length).toBeGreaterThan(100);
+    expect(gear.every(e => e.equipment.includes('Bench'))).toBe(true);
 
     const both = catalog.filter(e => matchesFilter(e, { ...base, regions, equipment }));
     expect(both.length).toBeGreaterThan(0);

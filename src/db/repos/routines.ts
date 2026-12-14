@@ -6,8 +6,8 @@ import { exercises, routineItems, routines, type RoutineRow } from '../schema';
 export type RoutineItemInput = {
   exerciseId: string;
   targetSets: number;
-  repMin: number;
-  repMax: number;
+  /** Reps per set. (The database keeps rep_min and rep_max; both hold this number.) */
+  reps: number;
   restSec: number;
   supersetGroup?: string | null;
 };
@@ -70,8 +70,7 @@ export async function getRoutine(id: string): Promise<RoutineDetail | undefined>
       exerciseId: routineItems.exerciseId,
       sortOrder: routineItems.sortOrder,
       targetSets: routineItems.targetSets,
-      repMin: routineItems.repMin,
-      repMax: routineItems.repMax,
+      reps: routineItems.repMin,
       restSec: routineItems.restSec,
       supersetGroup: routineItems.supersetGroup,
       exerciseName: exercises.name,
@@ -96,8 +95,8 @@ async function writeItems(routineId: string, items: RoutineItemInput[]) {
       exerciseId: it.exerciseId,
       sortOrder: idx,
       targetSets: it.targetSets,
-      repMin: Math.min(it.repMin, it.repMax),
-      repMax: Math.max(it.repMin, it.repMax),
+      repMin: it.reps,
+      repMax: it.reps,
       restSec: it.restSec,
       supersetGroup: it.supersetGroup || null,
     })),
