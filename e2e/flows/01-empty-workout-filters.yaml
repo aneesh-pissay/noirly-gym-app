@@ -25,6 +25,8 @@ appId: com.noirly.gym
 - tapOn:
     id: filter-equipment-Dumbbell
 - tapOn:
+    id: show-results
+- tapOn:
     id: exercise-search
 - inputText: 'dumbbell bench press'
 - hideKeyboard

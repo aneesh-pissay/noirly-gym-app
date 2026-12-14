@@ -10,6 +10,7 @@
     "clear": "Clear",
     "delete": "Delete",
     "done": "Done",
+    "close": "Close",
     "edit": "Edit",
     "remove": "Remove",
     "save": "Save",
@@ -131,7 +132,9 @@
     "equipmentSection": "Equipment",
     "clearAll": "Clear all",
     "bodyMap": "Pick on body map",
-    "removeFilter": "Remove {{name}} filter"
+    "removeFilter": "Remove {{name}} filter",
+    "showResults_one": "Show {{count}} exercise",
+    "showResults_other": "Show {{count}} exercises"
   },
   "picker": {
     "title": "Add exercises",

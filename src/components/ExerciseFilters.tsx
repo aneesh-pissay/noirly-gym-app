@@ -7,7 +7,7 @@ import { matchesFilter, type LibraryFilter } from '@/domain/myGym';
 import { MUSCLE_GROUPS, sortEquipment, type MuscleRegion } from '@/domain/muscles';
 import type { ExerciseRow } from '@/db/schema';
 import { BodyMap } from './bodymap/BodyMap';
-import { AppText, Button, Chip, Icon, TextField } from './ui';
+import { AppText, BottomSheet, Button, Chip, Icon, TextField } from './ui';
 
 export type FilterState = {
   query: string;
@@ -57,7 +57,7 @@ const groupSelected = (regions: MuscleRegion[], groupRegions: MuscleRegion[]) =>
 type ActiveFilter = { key: string; label: string; remove: () => void };
 
 /**
- * Search plus a Filters panel with multi-select muscle groups and equipment. Inside a group
+ * Search plus a Filters bottom sheet with multi-select muscle groups and equipment. Inside a group
  * any match counts (chest or back); between muscle and equipment both must match.
  */
 export function ExerciseFilters({ state, setState, equipmentOptions, resultCount }: Props) {
@@ -141,9 +141,8 @@ export function ExerciseFilters({ state, setState, equipmentOptions, resultCount
         </View>
         <Pressable
           testID="toggle-filters"
-          onPress={() => setOpen(v => !v)}
+          onPress={() => setOpen(true)}
           accessibilityRole="button"
-          accessibilityState={{ expanded: open }}
           accessibilityLabel={
             active.length
               ? t('library.filtersCount', { count: active.length })
@@ -153,8 +152,8 @@ export function ExerciseFilters({ state, setState, equipmentOptions, resultCount
             styles.filterButton,
             {
               borderRadius: radius.md,
-              borderColor: open || active.length ? colors.borderStrong : colors.border,
-              backgroundColor: pressed || open ? colors.surfaceTrack : colors.surfaceRaised,
+              borderColor: active.length ? colors.borderStrong : colors.border,
+              backgroundColor: pressed ? colors.surfaceTrack : colors.surfaceRaised,
             },
           ]}
         >
@@ -169,20 +168,31 @@ export function ExerciseFilters({ state, setState, equipmentOptions, resultCount
         </Pressable>
       </View>
 
-      {open ? (
-        <View
-          testID="filter-panel"
-          style={[
-            styles.panel,
-            {
-              borderRadius: radius.lg,
-              backgroundColor: colors.surface,
-              borderColor: colors.border,
-              gap: spacing.md,
-              padding: spacing.md,
-            },
-          ]}
-        >
+      <BottomSheet
+        visible={open}
+        onClose={() => setOpen(false)}
+        title={t('library.filters')}
+        testID="filter-panel"
+        footer={
+          <>
+            <Button
+              kind="secondary"
+              label={t('library.clearAll')}
+              onPress={clearAll}
+              disabled={!active.length}
+              testID="clear-filters"
+              style={{ flex: 1 }}
+            />
+            <Button
+              label={t('library.showResults', { count: resultCount })}
+              onPress={() => setOpen(false)}
+              testID="show-results"
+              style={{ flex: 2 }}
+            />
+          </>
+        }
+      >
+        <View style={{ gap: spacing.lg }}>
           <View style={{ gap: spacing.sm }}>
             <View style={styles.sectionRow}>
               <AppText variant="label" tone="muted" accessibilityRole="header">
@@ -241,18 +251,10 @@ export function ExerciseFilters({ state, setState, equipmentOptions, resultCount
               ))}
             </View>
           </View>
-
-          {active.length ? (
-            <Button
-              kind="secondary"
-              compact
-              label={t('library.clearAll')}
-              onPress={clearAll}
-              testID="clear-filters"
-            />
-          ) : null}
         </View>
-      ) : active.length ? (
+      </BottomSheet>
+
+      {active.length ? (
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -309,7 +311,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  panel: { borderWidth: StyleSheet.hairlineWidth },
   sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chips: { gap: 8, paddingRight: 16 },

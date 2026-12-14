@@ -8,6 +8,7 @@ import {
 } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme/ThemeProvider';
 import { AppText, Icon, type IconName } from '@/components/ui';
@@ -58,9 +59,15 @@ function TabLabel({ label, focused, color }: { label: string; focused: boolean; 
   );
 }
 
+/** Height of the tab bar's own content, above the phone's gesture or button area. */
+const TAB_BAR_CONTENT = 62;
+
 function Tabs() {
   const { t } = useTranslation();
   const { colors, typography } = useTheme();
+  // The app draws edge to edge, so the bar has to grow by the system navigation area itself;
+  // a fixed height let the labels slide under the gesture bar.
+  const insets = useSafeAreaInsets();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -76,9 +83,11 @@ function Tabs() {
           backgroundColor: colors.backgroundDeep,
           borderTopColor: colors.border,
           borderTopWidth: StyleSheet.hairlineWidth,
-          minHeight: 64,
+          height: TAB_BAR_CONTENT + insets.bottom,
           paddingTop: 6,
+          paddingBottom: insets.bottom + 4,
         },
+        tabBarItemStyle: { height: TAB_BAR_CONTENT - 10 },
         tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.textFaint,
         tabBarIcon: ({ color }) => <Icon name={TAB_ICONS[route.name]} color={color} />,
