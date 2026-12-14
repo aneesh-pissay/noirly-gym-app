@@ -2,13 +2,17 @@
  * Shows an exercise's picture: the user's own media if they attached some,
  * otherwise the linked workout-guide frames animated 1 → 2 → 3 → 2 (every ~600 ms).
  * The workout-guide art (white line art) is shown unmodified on a dark card.
+ * Built-in exercises without workout-guide art show Noirly Gym's own figure drawing,
+ * animated the same way.
  */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Image, StyleSheet, View, type ViewStyle } from 'react-native';
+import { SvgXml } from 'react-native-svg';
 import Video from 'react-native-video';
 import { useTranslation } from 'react-i18next';
 import { WG_FRAMES } from '@/data/wg-assets.generated';
 import { artSlugFor } from '@/domain/catalog';
+import { figureFramesFor } from '@/domain/figure';
 import { ART_CARD, ART_CARD_BORDER } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
@@ -32,7 +36,11 @@ export function ExerciseArt({ exercise, size = 280, active = true, style }: Prop
   const reduceMotion = useReduceMotion();
   const artSlug = artSlugFor(exercise.slug);
   const frames = artSlug ? WG_FRAMES[artSlug] : undefined;
-  const animate = active && !reduceMotion && !!frames && !exercise.customMediaUri;
+  const figure = useMemo(
+    () => (frames ? undefined : figureFramesFor(exercise.slug)),
+    [frames, exercise.slug],
+  );
+  const animate = active && !reduceMotion && !!(frames || figure) && !exercise.customMediaUri;
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -71,6 +79,16 @@ export function ExerciseArt({ exercise, size = 280, active = true, style }: Prop
           resizeMode="contain"
           accessibilityLabel={label}
         />
+      </View>
+    );
+  }
+
+  if (!frames && figure) {
+    // With reduced motion, show the end of the movement, which reads best as a still.
+    const index = animate ? SEQUENCE[step] : 2;
+    return (
+      <View style={[box, styles.artCard]} accessible accessibilityLabel={label} testID="figure-art">
+        <SvgXml xml={figure[index]} width="100%" height="100%" />
       </View>
     );
   }

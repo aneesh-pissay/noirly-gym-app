@@ -21,6 +21,7 @@ const columns = (c: CatalogExercise) => ({
   isFloor: c.isFloor,
   isStretch: c.isStretch,
   benchType: c.benchType,
+  instructions: c.instructions,
 });
 
 /**

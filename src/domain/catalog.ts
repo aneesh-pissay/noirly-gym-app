@@ -4,11 +4,13 @@
  * The list is the user's own dumbbell sheet (src/data/exercise-list.json): every row is an
  * exercise with its setup (dumbbell only, or dumbbell and bench) and target muscle. Where a row
  * is clearly the same movement as a workout-guide exercise, it links to that exercise's
- * animation (`art`). Rows without a link show a placeholder.
+ * animation (`art`). Rows without a link show Noirly Gym's own figure drawing
+ * (src/domain/figure).
  */
 import { exercises as wgExercises, type Exercise as WgExercise } from '@bryllim/workout-guide';
 import LIST from '@/data/exercise-list.json';
 import { classifyExercise, type BenchType } from './classify';
+import { stepsFor } from './figure/steps';
 import { mapWgMuscles, type MuscleRegion } from './muscles';
 
 export type ListEntry = {
@@ -38,6 +40,8 @@ export type CatalogExercise = {
   isFloor: boolean;
   benchType: BenchType;
   isStretch: boolean;
+  /** How-to steps written for Noirly Gym. */
+  instructions: string[];
 };
 
 export const slugify = (name: string) =>
@@ -190,6 +194,7 @@ export function buildCatalog(
       isFloor: c.isFloor,
       benchType,
       isStretch: false,
+      instructions: stepsFor(entry.name, entry.setup),
     };
   });
 }
@@ -200,3 +205,8 @@ const ART_BY_SLUG: Record<string, string> = Object.fromEntries(
 );
 export const artSlugFor = (slug: string | null | undefined): string | undefined =>
   slug ? ART_BY_SLUG[slug] ?? slug : undefined;
+
+const LIST_BY_SLUG = new Map(EXERCISE_LIST.map(e => [slugify(e.name), e]));
+/** The list row behind a built-in exercise, by its slug. */
+export const listEntryFor = (slug: string | null | undefined): ListEntry | undefined =>
+  slug ? LIST_BY_SLUG.get(slug) : undefined;

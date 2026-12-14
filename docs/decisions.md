@@ -117,3 +117,17 @@ columns both hold it; older ranges keep their lower number). The routine editor 
 reps and rest for every exercise" switch: while it's on, one set of steppers sets all exercises,
 including ones added later. Settings has default sets, reps and rest that new exercises in
 routines and workouts start with (3 × 10, 90 s).
+
+## Figure drawings and how-to steps
+
+- **Pictures:** the 254 list exercises without workout-guide frames now show Noirly Gym's own
+  figure drawing (`src/domain/figure`). It is original line art made for this app: a jointed
+  figure posed from a movement plan read from the exercise name (pattern, position, one or two
+  arms, grip), drawn as three SVG frames (start, middle, end) and animated 1 → 2 → 3 → 2 like the
+  workout-guide frames. With reduced motion it shows the end of the movement. Custom exercises
+  keep the plain placeholder. Clean-room: nothing was taken from any other gym app's source,
+  strings, translations, assets or UI, and the workout-guide images are untouched.
+- **Steps:** every list exercise has three to six how-to steps written from the same plan (setup,
+  how to hold the weight, the movement, a form cue), worded for one arm where the exercise is
+  one-arm. They fill the "How to do it" section on the exercise page.
+- **Upgrade:** catalog version 3 writes the steps into built-in rows.
