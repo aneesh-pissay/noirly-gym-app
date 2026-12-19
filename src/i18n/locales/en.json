@@ -447,5 +447,37 @@
     "hamstrings": "Hamstrings",
     "calves": "Calves",
     "adductors": "Adductors"
+  },
+  "shedIt": {
+    "sectionTitle": "Programs",
+    "cardTitle": "Shed It, weeks 1 and 2",
+    "cardBody": "cult.fit's 30-minute home program, with a video for each exercise.",
+    "title": "Shed It",
+    "eyebrow": "cult.fit · with {{coach}}",
+    "intro": "Two weeks of 30-minute bodyweight sessions. Pick a day to see its blocks and watch each exercise.",
+    "week": "Week {{week}}",
+    "weekDay": "Week {{week}}, day {{day}}",
+    "dayTitle": "Day {{day}} · {{focus}}",
+    "dayMeta": "{{minutes}} min · {{blocks}} blocks · {{count}} exercises",
+    "restBody": "Rest day.",
+    "focus": {
+      "upper": "Upper body",
+      "lower": "Lower body",
+      "full": "Full body",
+      "rest": "Rest"
+    },
+    "sessionMeta": "{{minutes}} min · {{session}}",
+    "blockCircuit": "Block {{n}} · circuit · {{work}} s on, {{rest}} s off",
+    "blockTabata": "Block {{n}} · Tabata",
+    "video": "Video",
+    "closestVideo": "Closest video",
+    "noVideo": "No video on cult.fit's channel",
+    "fromChannel": "Tutorial from cult.fit's YouTube channel, {{channel}}.",
+    "closestNote": "The closest tutorial on {{channel}}. The channel has no video of this exact variation.",
+    "position": "Exercise {{n}} of {{total}} · block {{block}}",
+    "previous": "Previous",
+    "next": "Next",
+    "missingDay": "This day isn't in the program.",
+    "source": "Program from cult.fit's free Shed It page. Videos play in YouTube's own player and need an internet connection."
   }
 }

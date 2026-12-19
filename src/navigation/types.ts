@@ -27,6 +27,9 @@ export type RootStackParamList = {
   Settings: undefined;
   About: undefined;
   Credits: undefined;
+  ShedIt: undefined;
+  ShedItDay: { week: number; day: number };
+  ShedItVideo: { week: number; day: number; block: number; index: number };
 };
 
 export type RootScreenProps<K extends keyof RootStackParamList> = NativeStackScreenProps<

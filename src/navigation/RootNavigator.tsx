@@ -35,6 +35,9 @@ import { JournalScreen } from '@/screens/more/JournalScreen';
 import { JournalEditScreen } from '@/screens/more/JournalEditScreen';
 import { AboutScreen } from '@/screens/more/AboutScreen';
 import { CreditsScreen } from '@/screens/more/CreditsScreen';
+import { ShedItProgramScreen } from '@/screens/shedit/ShedItProgramScreen';
+import { ShedItDayScreen } from '@/screens/shedit/ShedItDayScreen';
+import { ShedItVideoScreen } from '@/screens/shedit/ShedItVideoScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<TabParamList>();
@@ -225,6 +228,13 @@ export function RootNavigator() {
           component={CreditsScreen}
           options={{ title: t('credits.title') }}
         />
+        <Stack.Screen
+          name="ShedIt"
+          component={ShedItProgramScreen}
+          options={{ title: t('shedIt.title') }}
+        />
+        <Stack.Screen name="ShedItDay" component={ShedItDayScreen} options={{ title: '' }} />
+        <Stack.Screen name="ShedItVideo" component={ShedItVideoScreen} options={{ title: '' }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

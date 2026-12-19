@@ -1,8 +1,8 @@
 # Releasing Noirly Gym (Android)
 
-The app id is `com.noirly.gym`. Release builds have no network access: the `INTERNET` and
-`ACCESS_NETWORK_STATE` permissions are removed only in the release variant
-(`android/app/src/release/AndroidManifest.xml`), so Metro still works in debug builds.
+The app id is `com.noirly.gym`. Release builds keep only the `INTERNET` permission, for the Shed
+It videos in YouTube's embed player; `ACCESS_NETWORK_STATE` is removed in the release variant
+(`android/app/src/release/AndroidManifest.xml`). App code makes no network calls of its own.
 
 ## What CI builds
 
@@ -74,7 +74,7 @@ variables the build is signed with the debug key, for testing only.
 ## Offline check
 
 `scripts/check-release-manifest.sh` reads the merged release manifest and fails if it contains
-`android.permission.INTERNET` or `android.permission.ACCESS_NETWORK_STATE`. When `aapt2` is
+`android.permission.ACCESS_NETWORK_STATE` (`INTERNET` is allowed for the Shed It videos). When `aapt2` is
 installed it also dumps the permissions from the built APK. CI runs it after every release
 build. To check by hand:
 

@@ -11,6 +11,8 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EE2CA45674006654EF /* SceneDelegate.swift */; };
+		4E01A1B2C3D4E5F600000002 /* NoirlyYouTubeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E01A1B2C3D4E5F600000001 /* NoirlyYouTubeView.swift */; };
+		4E01A1B2C3D4E5F600000004 /* NoirlyYouTubeViewManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 4E01A1B2C3D4E5F600000003 /* NoirlyYouTubeViewManager.m */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
@@ -24,6 +26,8 @@
 		5DCACB8F33CDC322A6C60F78 /* libPods-RepLog.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-RepLog.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = RepLog/AppDelegate.swift; sourceTree = "<group>"; };
 		761780EE2CA45674006654EF /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = RepLog/SceneDelegate.swift; sourceTree = "<group>"; };
+		4E01A1B2C3D4E5F600000001 /* NoirlyYouTubeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NoirlyYouTubeView.swift; path = RepLog/NoirlyYouTubeView.swift; sourceTree = "<group>"; };
+		4E01A1B2C3D4E5F600000003 /* NoirlyYouTubeViewManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = NoirlyYouTubeViewManager.m; path = RepLog/NoirlyYouTubeViewManager.m; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = RepLog/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
@@ -46,6 +50,8 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				761780EC2CA45674006654EE /* AppDelegate.swift */,
 				761780EE2CA45674006654EF /* SceneDelegate.swift */,
+				4E01A1B2C3D4E5F600000001 /* NoirlyYouTubeView.swift */,
+				4E01A1B2C3D4E5F600000003 /* NoirlyYouTubeViewManager.m */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
@@ -249,6 +255,8 @@
 			files = (
 				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
 				761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */,
+				4E01A1B2C3D4E5F600000002 /* NoirlyYouTubeView.swift in Sources */,
+				4E01A1B2C3D4E5F600000004 /* NoirlyYouTubeViewManager.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -21,6 +21,7 @@ import {
   Button,
   Card,
   EmptyState,
+  Icon,
   IconButton,
   Screen,
   SectionHeader,
@@ -156,6 +157,23 @@ export function WorkoutHomeScreen() {
           testID="start-empty"
         />
       )}
+
+      <SectionHeader title={t('shedIt.sectionTitle')} />
+      <Card
+        onPress={() => navigation.navigate('ShedIt')}
+        accessibilityLabel={t('shedIt.cardTitle')}
+        testID="shedit-card"
+      >
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+          <View style={{ flex: 1, gap: spacing.xxs }}>
+            <AppText variant="heading">{t('shedIt.cardTitle')}</AppText>
+            <AppText variant="caption" tone="muted">
+              {t('shedIt.cardBody')}
+            </AppText>
+          </View>
+          <Icon name="chevronRight" color={colors.textFaint} size={18} />
+        </View>
+      </Card>
 
       <SectionHeader
         title={t('workout.routines')}

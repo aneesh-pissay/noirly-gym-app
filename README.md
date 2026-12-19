@@ -1,6 +1,7 @@
 # Noirly Gym
 
-A free, offline gym log for Android. No account, no ads, no analytics, no network.
+A free, offline gym log for Android. No account, no ads, no analytics. The only thing that uses
+the network is the optional Shed It program's exercise videos, in YouTube's own player.
 
 Built with React Native 0.89 (CLI, New Architecture), TypeScript, SQLite (op-sqlite + Drizzle) and MMKV.
 

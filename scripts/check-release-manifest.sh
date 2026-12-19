@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Fails if the release build can reach the network.
+# Fails if the release build asks for network permissions beyond INTERNET.
+# INTERNET is allowed only for the Shed It videos, which play in YouTube's own embed player
+# inside Noirly Gym's native video view (docs/decisions.md, "Shed It videos").
 # Run after `./gradlew assembleRelease` (or bundleRelease) from the repo root.
 set -euo pipefail
 
-forbidden='android.permission.INTERNET|android.permission.ACCESS_NETWORK_STATE'
+forbidden='android.permission.ACCESS_NETWORK_STATE'
 status=0
 
 # Prefer the final packaged manifest (merged_manifests), then the main merged one.
@@ -19,11 +21,11 @@ if [[ -z "$manifest" ]]; then
 fi
 echo "Merged release manifest: $manifest"
 if grep -Eq "$forbidden" "$manifest"; then
-  echo "FAIL: the merged release manifest requests network permissions:" >&2
+  echo "FAIL: the merged release manifest requests a network permission it should not:" >&2
   grep -En "$forbidden" "$manifest" >&2
   status=1
 else
-  echo "OK: no network permissions in the merged release manifest."
+  echo "OK: no network permissions beyond INTERNET in the merged release manifest."
 fi
 
 # Double-check the packaged APK when aapt2 is available.
@@ -33,7 +35,7 @@ if [[ -n "$apk" && -n "$aapt2" ]]; then
   echo "Permissions in $(basename "$apk"):"
   "$aapt2" dump permissions "$apk" | tee /tmp/apk-permissions.txt
   if grep -Eq "$forbidden" /tmp/apk-permissions.txt; then
-    echo "FAIL: the release APK requests network permissions." >&2
+    echo "FAIL: the release APK requests a network permission it should not." >&2
     status=1
   fi
 fi
