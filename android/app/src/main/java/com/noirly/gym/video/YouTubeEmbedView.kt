@@ -3,6 +3,7 @@ package com.noirly.gym.video
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.graphics.Color
 import android.net.Uri
 import android.view.View
@@ -12,6 +13,9 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.facebook.react.uimanager.ThemedReactContext
 
 /**
@@ -26,6 +30,7 @@ class YouTubeEmbedView(private val reactContext: ThemedReactContext) : FrameLayo
   private var videoId: String? = null
   private var fullscreenView: View? = null
   private var fullscreenCallback: WebChromeClient.CustomViewCallback? = null
+  private var orientationBeforeFullscreen: Int? = null
 
   init {
     setBackgroundColor(Color.BLACK)
@@ -62,6 +67,7 @@ class YouTubeEmbedView(private val reactContext: ThemedReactContext) : FrameLayo
             view,
             ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT),
           )
+          enterLandscape()
         }
 
         override fun onHideCustomView() {
@@ -94,6 +100,32 @@ class YouTubeEmbedView(private val reactContext: ThemedReactContext) : FrameLayo
     fullscreenView = null
     fullscreenCallback?.onCustomViewHidden()
     fullscreenCallback = null
+    restoreOrientation()
+  }
+
+  /**
+   * Auto-rotate: YouTube's full-screen button turns the screen to landscape, following the
+   * sensor between the two landscape sides, and hides the status and navigation bars.
+   */
+  private fun enterLandscape() {
+    val activity = reactContext.currentActivity ?: return
+    if (orientationBeforeFullscreen == null) {
+      orientationBeforeFullscreen = activity.requestedOrientation
+    }
+    activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+    WindowCompat.getInsetsController(activity.window, activity.window.decorView).apply {
+      systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+      hide(WindowInsetsCompat.Type.systemBars())
+    }
+  }
+
+  private fun restoreOrientation() {
+    val previous = orientationBeforeFullscreen ?: return
+    orientationBeforeFullscreen = null
+    val activity = reactContext.currentActivity ?: return
+    activity.requestedOrientation = previous
+    WindowCompat.getInsetsController(activity.window, activity.window.decorView)
+      .show(WindowInsetsCompat.Type.systemBars())
   }
 
   private fun activityDecor(): ViewGroup? =

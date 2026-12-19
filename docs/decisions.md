@@ -139,9 +139,10 @@ routines and workouts start with (3 × 10, 90 s).
   circuit on week 2 day 6) and each exercise. The Workout tab has a "Programs" card that opens it:
   program → day → video, with Previous and Next through the day's videos.
 - **Videos:** each exercise points to a single-exercise tutorial on cult.fit's official YouTube
-  channel (`@cult.official`). The Shed It sessions themselves aren't on YouTube. `exact: false`
-  marks the closest tutorial for a variation the channel has no video of; `video: null` marks the
-  10 exercises with no tutorial there (shown as "No video on cult.fit's channel").
+  channel (`@cult.official`) when it has one (`source: 'cult'`). Otherwise it points to another
+  YouTube channel's video whose title names the same exercise (`source: 'youtube'`). Only exact
+  matches are linked, never the closest one: `video: null` marks the 7 exercises with no exact
+  video (shown as "No exact video found"). The Shed It sessions themselves aren't on YouTube.
 - **Player:** Noirly Gym's own native view, `NoirlyYouTubeView`, with no third-party video or
   YouTube library: a plain Android `WebView` (`android/.../gym/video/`, registered by hand in
   `MainApplication`) and an iOS `WKWebView` (`ios/RepLog/NoirlyYouTubeView.swift` plus an
@@ -150,6 +151,10 @@ routines and workouts start with (3 × 10, 90 s).
   fetches or decodes the video stream itself, which YouTube's terms forbid. Taps that would leave
   the player (the YouTube logo, the title) open in the YouTube app or the browser. JavaScript uses
   it through `requireNativeComponent`, which the New Architecture's interop layer supports.
+- **Auto-rotate:** turning the phone sideways on the video screen shows the player full screen,
+  with the header and status bar hidden. Only styles change, so the video keeps playing. On
+  Android, YouTube's full-screen button also turns the screen to landscape (following the sensor)
+  and hides the system bars, and restores both on exit.
 - **Network:** the release build keeps the `INTERNET` permission for this, and
   `scripts/check-release-manifest.sh` now only fails on `ACCESS_NETWORK_STATE`. App code still
   makes no network calls; the ESLint rule is unchanged.

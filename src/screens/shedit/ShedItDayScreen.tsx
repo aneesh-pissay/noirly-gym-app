@@ -33,7 +33,7 @@ export function ShedItDayScreen({ route, navigation }: RootScreenProps<'ShedItDa
     if (e.video === null) {
       return t('shedIt.noVideo');
     }
-    return e.video.exact ? t('shedIt.video') : t('shedIt.closestVideo');
+    return e.video.source === 'cult' ? t('shedIt.videoCult') : t('shedIt.videoOther');
   };
 
   return (

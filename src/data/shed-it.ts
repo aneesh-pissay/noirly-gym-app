@@ -1,13 +1,16 @@
 /**
  * cult.fit's free "Shed It" program, weeks 1 and 2 (coach Vasudha Aggarwal), as listed on its
  * public page: one 30-minute session a day, day 7 of each week is rest. Each exercise points to a
- * tutorial on cult.fit's official YouTube channel (@cult.official). The Shed It sessions
- * themselves aren't on YouTube, so every video is one of the channel's single-exercise tutorials.
- * `exact: false` marks the closest tutorial for a variation the channel has no video of, and
- * `video: null` means the channel has no tutorial for it at all.
+ * single-exercise tutorial on cult.fit's official YouTube channel (@cult.official) when it has
+ * one, and otherwise to another YouTube channel's video whose title names the same exercise.
+ * Only exact matches are linked: `video: null` means no exact video was found.
  */
 
-export type ShedItVideo = { youtubeId: string; exact: boolean };
+/**
+ * `cult`: a tutorial on cult.fit's own channel.
+ * `youtube`: another channel's video of the same exercise.
+ */
+export type ShedItVideo = { youtubeId: string; source: 'cult' | 'youtube' };
 export type ShedItExercise = { name: string; video: ShedItVideo | null };
 export type ShedItBlock = {
   kind: 'circuit' | 'tabata';
@@ -30,8 +33,8 @@ export type ShedItDay = {
 export const SHED_IT_COACH = 'Vasudha Aggarwal';
 export const SHED_IT_CHANNEL = '@cult.official';
 
-const v = (youtubeId: string): ShedItVideo => ({ youtubeId, exact: true });
-const near = (youtubeId: string): ShedItVideo => ({ youtubeId, exact: false });
+const v = (youtubeId: string): ShedItVideo => ({ youtubeId, source: 'cult' });
+const yt = (youtubeId: string): ShedItVideo => ({ youtubeId, source: 'youtube' });
 const ex = (name: string, video: ShedItVideo | null): ShedItExercise => ({ name, video });
 const circuit = (exercises: ShedItExercise[], workSec = 30, restSec = 15): ShedItBlock => ({
   kind: 'circuit',
@@ -54,48 +57,38 @@ const VID = {
   highPlankHold: '5rGrXCFvfiY',
   highPlankJacks: 'cYsxfLckmPg',
   highPlankKneeToElbow: '1sEjgPp-rDA',
-  plankToLowPlank: 'BT949AcKCEw',
-  beastHold: 'unSi5MmEsEc',
   beastWalk: 'FUTtQsZMS_o',
   jumpingJacks: 'CWpmIW6l-YA',
   jumpingTs: 'w8uKE2bHixY',
-  cardioPunches: 'Hmsw-6SrP2c',
   gluteBridge: 'Vzy7WrsK58g',
   gluteBridgeSingleLeg: 'Iz7SI8-Btlo',
   squat: 'NGttLyYktTw',
-  sumoSquat: '6L7KFAN5MCE',
-  squatHold: 'YesXHLW1PVM',
-  splitSquat: '6StOrAqlFC0',
   lunge: 'TuVdrUPjgM0',
   lateralLunge: '-RliCJhhzSg',
   curtsyLunge: 'FCnOtNsWUZk',
-  burpee: 'xQdyIrSSFnE',
   frogJump: 'uwm2bTdNNGc',
   kneePushUp: 'lWuHbFQ1Om8',
-  kneeHalfPushUp: 'Fh8QVn_GPjk',
   handReleasePushUp: 'mFj0t8tDsks',
-  crunch: '9T4WQGlKCRk',
   bicycleCrunch: 'EjgqioOfJPU',
   hollowHold: 'SYYWi48bSqg',
   mountainClimber: 'MRm2p9qpQM0',
   skipping: 'ztHM6z-DZcg',
   singleLegDeadlift: '9Mv1h6b_7cY',
-  goodMorning: '8w3536xkGJg',
   footFires: '8xtPAn1SZRM',
   birdDog: 'QH_I-J1MqEs',
-  kettlebellWindmill: 'mhms8drGTVM',
+  cobraToMountain: '6qilWev38eU',
 } as const;
 
 export const SHED_IT_DAYS: ShedItDay[] = [
   session(1, 1, 'upper', 'Shedit_01', [
     circuit([
       ex('High Plank Hold', v(VID.highPlankHold)),
-      ex('Beast Hold Shoulder Taps', near(VID.beastHold)),
-      ex('Cobra to Mountain', null),
+      ex('Beast Hold Shoulder Taps', yt('JvLGShcNw6M')),
+      ex('Cobra to Mountain', v(VID.cobraToMountain)),
     ]),
     circuit([
-      ex('Step Jacks', near(VID.jumpingJacks)),
-      ex('Cardio Punches', near(VID.cardioPunches)),
+      ex('Step Jacks', yt('1FkE7RdRpVQ')),
+      ex('Cardio Punches', yt('GBZdlrabHa0')),
       ex('High Plank Jacks', v(VID.highPlankJacks)),
     ]),
   ]),
@@ -106,40 +99,40 @@ export const SHED_IT_DAYS: ShedItDay[] = [
       ex('Lateral Lunges', v(VID.lateralLunge)),
     ]),
     circuit([
-      ex('Step Crossover Jacks', near(VID.jumpingJacks)),
-      ex('Halo Slams', null),
-      ex('1.5 Squats', near(VID.squat)),
+      ex('Step Crossover Jacks', null),
+      ex('Halo Slams', yt('jpTCKE-km0Y')),
+      ex('1.5 Squats', yt('J2fj1N8oc7s')),
     ]),
   ]),
   session(1, 3, 'full', 'Shedit_03', [
     circuit([
-      ex('Split Squat Left', near(VID.splitSquat)),
-      ex('Split Squat Right', near(VID.splitSquat)),
-      ex('Step Sprawl', near(VID.burpee)),
+      ex('Split Squat Left', yt('qtblVwEz2a8')),
+      ex('Split Squat Right', yt('qtblVwEz2a8')),
+      ex('Step Sprawl', yt('Cha5jJ23Rjc')),
     ]),
     circuit([
-      ex('Step Froggers', near(VID.frogJump)),
+      ex('Step Froggers', null),
       ex('Double Hops to Back Pedal', null),
-      ex('Knee Down Half Push-ups', near(VID.kneeHalfPushUp)),
+      ex('Knee Down Half Push-ups', yt('nZk1G_raUw0')),
     ]),
   ]),
   session(1, 4, 'upper', 'Shedit_04', [
     circuit([
-      ex('Knee Down Hand Release Push-up', near(VID.handReleasePushUp)),
+      ex('Knee Down Hand Release Push-up', yt('Avrpm2gYOQs')),
       ex('Jumping Ts', v(VID.jumpingTs)),
-      ex('Half Crunches', near(VID.crunch)),
+      ex('Half Crunches', yt('bN9PjicAAw0')),
     ]),
     circuit([
-      ex('Beast Hold Renegade Rows', near(VID.beastHold)),
+      ex('Beast Hold Renegade Rows', yt('AJvXW825SrI')),
       ex('Bodyweight Skipping', v(VID.skipping)),
-      ex('Lateral Shuffle with Floor Touch', null),
+      ex('Lateral Shuffle with Floor Touch', yt('IC-7OGpydyM')),
     ]),
   ]),
   session(1, 5, 'lower', 'Shedit_05', [
     circuit([
-      ex('Prisoner Good Mornings', near(VID.goodMorning)),
-      ex('Reverse Lunges', v(VID.lunge)),
-      ex('Dolphin Plank', null),
+      ex('Prisoner Good Mornings', yt('ch-J0ezviQw')),
+      ex('Reverse Lunges', yt('BRJMem4Zick')),
+      ex('Dolphin Plank', yt('yvX3srDp6dE')),
     ]),
     circuit([
       ex('Foot Fires', v(VID.footFires)),
@@ -151,18 +144,21 @@ export const SHED_IT_DAYS: ShedItDay[] = [
   session(1, 6, 'full', 'Shedit_06', [
     circuit([
       ex('Bodyweight Squats', v(VID.squat)),
-      ex('Step Sprawls', near(VID.burpee)),
+      ex('Step Sprawls', yt('Cha5jJ23Rjc')),
       ex('High Plank Knee to Elbow', v(VID.highPlankKneeToElbow)),
       ex('Beast Walk', v(VID.beastWalk)),
     ]),
-    circuit([ex('Lateral Shuffle with Floor Touch', null), ex('Fire Hydrants', null)]),
+    circuit([
+      ex('Lateral Shuffle with Floor Touch', yt('IC-7OGpydyM')),
+      ex('Fire Hydrants', yt('174a8ctz1yI')),
+    ]),
   ]),
   rest(1, 7),
   session(2, 1, 'upper', 'Shedit_07', [
     circuit([
-      ex('Lateral Plank Walks', null),
+      ex('Lateral Plank Walks', yt('9XMy6LDsHSU')),
       ex('Knee Down Push-ups', v(VID.kneePushUp)),
-      ex('Cross Climbers', near(VID.mountainClimber)),
+      ex('Cross Climbers', yt('ImwNRXMZddI')),
       ex('Bodyweight Ground to Overhead', null),
     ]),
     tabata([ex('Skipping', v(VID.skipping))]),
@@ -170,42 +166,39 @@ export const SHED_IT_DAYS: ShedItDay[] = [
   session(2, 2, 'lower', 'Shedit_08', [
     circuit([
       ex('Curtsy Lunges', v(VID.curtsyLunge)),
-      ex('Squat to Step Sprawls', near(VID.burpee)),
-      ex('Reverse Crunch', near(VID.crunch)),
+      ex('Squat to Step Sprawls', null),
+      ex('Reverse Crunch', yt('Avp7Dz3XuNk')),
       ex('Frog Jumps', v(VID.frogJump)),
     ]),
-    circuit([ex('Lunge to Squat', null), ex('Bird Dog', v(VID.birdDog))]),
+    circuit([ex('Lunge to Squat', yt('veyboJ0cxpg')), ex('Bird Dog', v(VID.birdDog))]),
   ]),
   session(2, 3, 'full', 'Shedit_09', [
     circuit([
-      ex('Overhead Lateral Lunges', near(VID.lateralLunge)),
+      ex('Overhead Lateral Lunges', yt('tT5L7ImtADA')),
       ex('Single Leg Deadlift Left', v(VID.singleLegDeadlift)),
       ex('Single Leg Deadlift Right', v(VID.singleLegDeadlift)),
-      ex('Sumo Squat', v(VID.sumoSquat)),
+      ex('Sumo Squat', yt('ksmxuw3JDbQ')),
     ]),
-    circuit([
-      ex('Knee Down Push-up to Sprawls', near(VID.kneePushUp)),
-      ex('Windmill', near(VID.kettlebellWindmill)),
-    ]),
+    circuit([ex('Knee Down Push-up to Sprawls', null), ex('Windmill', yt('yPPLoQqEp5M'))]),
   ]),
   session(2, 4, 'upper', 'Shedit_10', [
     circuit([
-      ex('Cross Climbers', near(VID.mountainClimber)),
-      ex('Cardio Punches', near(VID.cardioPunches)),
+      ex('Cross Climbers', yt('ImwNRXMZddI')),
+      ex('Cardio Punches', yt('GBZdlrabHa0')),
       ex('Hand Release Push-ups', v(VID.handReleasePushUp)),
-      ex('Knee Down High Plank to Low Plank', near(VID.plankToLowPlank)),
+      ex('Knee Down High Plank to Low Plank', yt('B6WKjq2qck0')),
     ]),
-    tabata([ex('Step Half Burpees', near(VID.burpee))]),
+    tabata([ex('Step Half Burpees', yt('0qWpvqA2mHM'))]),
   ]),
   session(2, 5, 'lower', 'Shedit_11', [
     circuit([
       ex('Forward Lunges', v(VID.lunge)),
-      ex('Lateral Lunge to Knee Drive Left', near(VID.lateralLunge)),
-      ex('Lateral Lunge to Knee Drive Right', near(VID.lateralLunge)),
-      ex('Prisoner Squats', near(VID.squat)),
+      ex('Lateral Lunge to Knee Drive Left', yt('tPQ53p6Pt38')),
+      ex('Lateral Lunge to Knee Drive Right', yt('tPQ53p6Pt38')),
+      ex('Prisoner Squats', yt('UYbsgiiZgao')),
     ]),
     circuit([
-      ex('Pulse Squats to Squat Holds', near(VID.squatHold)),
+      ex('Pulse Squats to Squat Holds', yt('5wDHMNmRMh8')),
       ex('Glute Bridges', v(VID.gluteBridge)),
     ]),
   ]),
@@ -213,7 +206,7 @@ export const SHED_IT_DAYS: ShedItDay[] = [
     circuit([
       ex('Ground to Overhead', null),
       ex('Glute Bridge Single Leg', v(VID.gluteBridgeSingleLeg)),
-      ex('Plank Rows', null),
+      ex('Plank Rows', yt('Kaxz34Yzz-Y')),
       ex('Bicycle Crunches', v(VID.bicycleCrunch)),
     ]),
     circuit([ex('Foot Fires', v(VID.footFires)), ex('Hollow Hold', v(VID.hollowHold))], 20, 10),

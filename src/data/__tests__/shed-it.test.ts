@@ -18,6 +18,7 @@ describe('Shed It program', () => {
         for (const e of b.exercises) {
           if (e.video) {
             expect(e.video.youtubeId).toMatch(/^[A-Za-z0-9_-]{11}$/);
+            expect(['cult', 'youtube']).toContain(e.video.source);
           }
         }
       }
@@ -25,9 +26,9 @@ describe('Shed It program', () => {
   });
 
   it('lists only exercises with videos in the playlist', () => {
-    const day = shedItDay(1, 1)!;
+    const day = shedItDay(1, 3)!;
     const playlist = shedItPlaylist(day);
     expect(playlist.every(p => p.exercise.video !== null)).toBe(true);
-    expect(playlist.map(p => p.exercise.name)).not.toContain('Cobra to Mountain');
+    expect(playlist.map(p => p.exercise.name)).not.toContain('Step Froggers');
   });
 });

@@ -17,15 +17,27 @@ type NativeProps = { videoId: string; style?: StyleProp<ViewStyle> };
 
 const NativeYouTubeView = requireNativeComponent<NativeProps>('NoirlyYouTubeView');
 
-/** A 16:9 player for one YouTube video, with the Noirly card corners. */
-export function YouTubePlayer({ videoId, testID }: { videoId: string; testID?: string }) {
+/**
+ * A 16:9 player for one YouTube video, with the Noirly card corners. With `fullscreen`, the same
+ * player fills its parent edge to edge; only the frame's style changes, so the video keeps playing.
+ */
+export function YouTubePlayer({
+  videoId,
+  fullscreen = false,
+  testID,
+}: {
+  videoId: string;
+  fullscreen?: boolean;
+  testID?: string;
+}) {
   const { colors, radius } = useTheme();
   return (
     <View
       testID={testID}
       style={[
-        styles.frame,
-        { borderRadius: radius.lg, borderColor: colors.border, backgroundColor: '#000' },
+        fullscreen ? styles.fill : styles.frame,
+        fullscreen ? null : { borderRadius: radius.lg, borderColor: colors.border },
+        styles.black,
       ]}
     >
       <NativeYouTubeView videoId={videoId} style={StyleSheet.absoluteFill} />
@@ -34,6 +46,8 @@ export function YouTubePlayer({ videoId, testID }: { videoId: string; testID?: s
 }
 
 const styles = StyleSheet.create({
+  black: { backgroundColor: '#000' },
+  fill: { flex: 1, width: '100%' },
   frame: {
     width: '100%',
     aspectRatio: 16 / 9,
