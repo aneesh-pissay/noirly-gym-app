@@ -1,0 +1,32 @@
+# Flow 2: create a custom exercise with a photo from the gallery.
+# The photo picker is the system's, so the thumbnail id may differ between
+# Android versions; this targets the Android 13+ photo picker.
+appId: com.noirly.gym
+---
+- addMedia:
+    - ../assets/sample-exercise.png
+- launchApp:
+    clearState: true
+- tapOn: Exercises
+- tapOn:
+    id: add-custom-exercise
+- tapOn:
+    id: custom-name
+- inputText: Wall Press Hold
+- hideKeyboard
+- tapOn:
+    text: Chest
+    index: 0
+- tapOn:
+    id: custom-pick-media
+- tapOn:
+    id: com.google.android.providers.media.module:id/icon_thumbnail
+    index: 0
+- scrollUntilVisible:
+    element:
+      id: custom-save
+- tapOn:
+    id: custom-save
+- assertVisible: Wall Press Hold
+- assertVisible:
+    id: reset-media

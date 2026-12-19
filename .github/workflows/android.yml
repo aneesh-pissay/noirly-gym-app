@@ -1,0 +1,170 @@
+name: Android
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test -- --ci
+
+  debug-apk:
+    runs-on: ubuntu-latest
+    needs: checks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - name: Build debug APK (arm64 only, to keep it quick)
+        working-directory: android
+        run: ./gradlew assembleDebug -PreactNativeArchitectures=arm64-v8a --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noirly-gym-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  # Production build: release APK and Play Store bundle (AAB), all CPU architectures.
+  # Signed when the four ANDROID_* secrets exist (see docs/release.md); otherwise signed with the
+  # debug key for testing only (installs on a phone, not accepted by Play).
+  release:
+    runs-on: ubuntu-latest
+    needs: checks
+    timeout-minutes: 75
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      NOIRLY_GYM_VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+
+      - name: Restore the release keystore from secrets
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+          echo "NOIRLY_GYM_KEYSTORE_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+
+      - name: Note that the build is test-signed
+        if: env.HAS_KEYSTORE != 'true'
+        run: |
+          echo "::notice::No ANDROID_KEYSTORE_BASE64 secret, so the release APK and AAB are signed with the debug key for testing only. See docs/release.md."
+
+      - name: Build release APK and AAB
+        working-directory: android
+        env:
+          NOIRLY_GYM_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          NOIRLY_GYM_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          NOIRLY_GYM_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease bundleRelease --no-daemon
+
+      - name: Check the release build has no network permissions beyond INTERNET
+        run: scripts/check-release-manifest.sh
+
+      - name: Verify the APK signature
+        run: |
+          apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort | tail -n 1)
+          "$apksigner" verify --print-certs android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Remove the keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.keystore"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.HAS_KEYSTORE == 'true' && 'noirly-gym-release' || 'noirly-gym-release-test-signed' }}
+          path: |
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    # Puts the release APK and AAB on a GitHub release so they can be downloaded without
+    # signing in to Actions. Test-signed builds are prereleases; a build signed with the real
+    # keystore from main is a full release.
+    runs-on: ubuntu-latest
+    needs: release
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      GH_TOKEN: ${{ github.token }}
+      TARGET_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: package.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.HAS_KEYSTORE == 'true' && 'noirly-gym-release' || 'noirly-gym-release-test-signed' }}
+          path: dist
+      - name: Create the GitHub release
+        run: |
+          version=$(node -p "require('./package.json').version")
+          build=${{ github.run_number }}
+          tag="v${version}-build.${build}"
+          if [ "$HAS_KEYSTORE" = "true" ]; then signing="signed with the release key"; else signing="test-signed with the debug key"; fi
+          apk=$(find dist -name '*.apk' | head -n 1)
+          aab=$(find dist -name '*.aab' | head -n 1)
+          cp "$apk" "noirly-gym-${version}-build${build}.apk"
+          cp "$aab" "noirly-gym-${version}-build${build}.aab"
+          cat > notes.md <<NOTES
+          Noirly Gym ${version}, build ${build}, ${signing}.
+
+          Install on Android: download \`noirly-gym-${version}-build${build}.apk\` on the phone and open it.
+          The \`.aab\` file is for the Play Store.
+
+          Commit: ${TARGET_SHA}
+          NOTES
+          flags=(--prerelease)
+          if [ "$HAS_KEYSTORE" = "true" ] && [ "${{ github.ref }}" = "refs/heads/main" ] && [ "${{ github.event_name }}" = "push" ]; then flags=(--latest); fi
+          gh release create "$tag" \
+            "noirly-gym-${version}-build${build}.apk" \
+            "noirly-gym-${version}-build${build}.aab" \
+            --repo "${{ github.repository }}" \
+            --target "$TARGET_SHA" \
+            --title "Noirly Gym ${version} (build ${build})" \
+            --notes-file notes.md \
+            "${flags[@]}"
+          echo "::notice::Published ${tag}: https://github.com/${{ github.repository }}/releases/tag/${tag}"

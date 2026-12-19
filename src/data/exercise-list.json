@@ -1,0 +1,1542 @@
+[
+  {
+    "name": "Alternate Hammer Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Alternating Deltoid Raise",
+    "setup": "dumbbell",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Bent Over Two-Dumbbell Row With Palms In",
+    "setup": "dumbbell",
+    "target": "Middle Back"
+  },
+  {
+    "name": "Calf Raise On A Dumbbell",
+    "setup": "dumbbell",
+    "target": "Calves"
+  },
+  {
+    "name": "Deep Push Up",
+    "setup": "dumbbell",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Alternate Biceps Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Alternate Side Press",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Bent Over Row",
+    "setup": "dumbbell",
+    "target": "Upper Back",
+    "art": "dumbbell-bent-over-row"
+  },
+  {
+    "name": "Dumbbell Bicep Curl Lunge With Bowling Motion",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Bicep Curl With Stork Stance",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Biceps Curl",
+    "setup": "dumbbell",
+    "target": "Biceps",
+    "art": "bicep-curl"
+  },
+  {
+    "name": "Dumbbell Biceps Curl Reverse",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Biceps Curl Squat",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Burpee",
+    "setup": "dumbbell",
+    "target": "Cardiovascular System"
+  },
+  {
+    "name": "Dumbbell Clean",
+    "setup": "dumbbell",
+    "target": "Glutes"
+  },
+  {
+    "name": "Dumbbell Contralateral Forward Lunge",
+    "setup": "dumbbell",
+    "target": "Glutes"
+  },
+  {
+    "name": "Dumbbell Cross Body Hammer Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Cuban Press",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Deadlift",
+    "setup": "dumbbell",
+    "target": "Glutes"
+  },
+  {
+    "name": "Dumbbell Floor Press",
+    "setup": "dumbbell",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Forward Lunge Triceps Extension",
+    "setup": "dumbbell",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Front Raise",
+    "setup": "dumbbell",
+    "target": "Delts",
+    "art": "front-raise"
+  },
+  {
+    "name": "Dumbbell Full Can Lateral Raise",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Goblet Squat",
+    "setup": "dumbbell",
+    "target": "Quads",
+    "art": "goblet-squat"
+  },
+  {
+    "name": "Dumbbell Hammer Curl",
+    "setup": "dumbbell",
+    "target": "Biceps",
+    "art": "hammer-curl"
+  },
+  {
+    "name": "Dumbbell High Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Iron Cross",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Kickback",
+    "setup": "dumbbell",
+    "target": "Triceps",
+    "art": "tricep-kickback"
+  },
+  {
+    "name": "Dumbbell Lateral Raise",
+    "setup": "dumbbell",
+    "target": "Delts",
+    "art": "lateral-raise"
+  },
+  {
+    "name": "Dumbbell Lateral To Front Raise",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Lunge",
+    "setup": "dumbbell",
+    "target": "Glutes"
+  },
+  {
+    "name": "Dumbbell Lunge With Bicep Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Lying Femoral",
+    "setup": "dumbbell",
+    "target": "Hamstrings"
+  },
+  {
+    "name": "Dumbbell Lying On Floor Rear Delt Raise",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Lying Pronation On Floor",
+    "setup": "dumbbell",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell Lying Supination On Floor",
+    "setup": "dumbbell",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell One Arm Bent-over Row",
+    "setup": "dumbbell",
+    "target": "Upper Back"
+  },
+  {
+    "name": "Dumbbell One Arm Kickback",
+    "setup": "dumbbell",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell One Arm Lateral Raise",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell One Arm Reverse Spider Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell One Arm Shoulder Press",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell One Arm Snatch",
+    "setup": "dumbbell",
+    "target": "Glutes"
+  },
+  {
+    "name": "Dumbbell One Arm Standing Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell One Arm Standing Hammer Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell One Arm Upright Row",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Palm Rotational Bent Over Row",
+    "setup": "dumbbell",
+    "target": "Upper Back"
+  },
+  {
+    "name": "Dumbbell Plyo Squat",
+    "setup": "dumbbell",
+    "target": "Glutes"
+  },
+  {
+    "name": "Dumbbell Push Press",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Raise",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Rear Delt Raise",
+    "setup": "dumbbell",
+    "target": "Delts",
+    "art": "bent-over-rear-delt-raise"
+  },
+  {
+    "name": "Dumbbell Rear Delt Row_shoulder",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Rear Fly",
+    "setup": "dumbbell",
+    "target": "Delts",
+    "art": "rear-delt-fly"
+  },
+  {
+    "name": "Dumbbell Rear Lateral Raise",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Rear Lunge",
+    "setup": "dumbbell",
+    "target": "Glutes",
+    "art": "reverse-lunge"
+  },
+  {
+    "name": "Dumbbell Revers Grip Biceps Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Reverse Fly",
+    "setup": "dumbbell",
+    "target": "Delts",
+    "art": "rear-delt-fly"
+  },
+  {
+    "name": "Dumbbell Reverse Grip Row (female)",
+    "setup": "dumbbell",
+    "target": "Upper Back"
+  },
+  {
+    "name": "Dumbbell Reverse Spider Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Romanian Deadlift",
+    "setup": "dumbbell",
+    "target": "Glutes",
+    "art": "dumbbell-romanian-deadlift"
+  },
+  {
+    "name": "Dumbbell Rotation Reverse Fly",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Scaption",
+    "setup": "dumbbell",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Dumbbell Shrug",
+    "setup": "dumbbell",
+    "target": "Traps",
+    "art": "dumbbell-shrug"
+  },
+  {
+    "name": "Dumbbell Side Bend",
+    "setup": "dumbbell",
+    "target": "Abs",
+    "art": "dumbbell-side-bend"
+  },
+  {
+    "name": "Dumbbell Side Lying One Hand Raise",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Side Plank With Rear Fly",
+    "setup": "dumbbell",
+    "target": "Upper Back"
+  },
+  {
+    "name": "Dumbbell Single Arm Overhead Carry",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Single Leg Calf Raise",
+    "setup": "dumbbell",
+    "target": "Calves"
+  },
+  {
+    "name": "Dumbbell Single Leg Deadlift",
+    "setup": "dumbbell",
+    "target": "Glutes",
+    "art": "single-leg-romanian-deadlift"
+  },
+  {
+    "name": "Dumbbell Single Leg Squat",
+    "setup": "dumbbell",
+    "target": "Glutes"
+  },
+  {
+    "name": "Dumbbell Squat",
+    "setup": "dumbbell",
+    "target": "Glutes"
+  },
+  {
+    "name": "Dumbbell Standing Alternate Hammer Curl And Press",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Standing Alternate Overhead Press",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Standing Alternate Raise",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Standing Alternating Tricep Kickback",
+    "setup": "dumbbell",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Standing Around World",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Standing Bent Over One Arm Triceps Extension",
+    "setup": "dumbbell",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Standing Bent Over Two Arm Triceps Extension",
+    "setup": "dumbbell",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Standing Biceps Curl",
+    "setup": "dumbbell",
+    "target": "Biceps",
+    "art": "bicep-curl"
+  },
+  {
+    "name": "Dumbbell Standing Calf Raise",
+    "setup": "dumbbell",
+    "target": "Calves"
+  },
+  {
+    "name": "Dumbbell Standing Concentration Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Standing Front Raise Above Head",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Standing Inner Biceps Curl V. 2",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Standing Kickback",
+    "setup": "dumbbell",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Standing One Arm Concentration Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Standing One Arm Extension",
+    "setup": "dumbbell",
+    "target": "Triceps",
+    "art": "single-arm-dumbbell-tricep-extension"
+  },
+  {
+    "name": "Dumbbell Standing One Arm Palm In Press",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Standing One Arm Reverse Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Standing Overhead Press",
+    "setup": "dumbbell",
+    "target": "Delts",
+    "art": "standing-dumbbell-press"
+  },
+  {
+    "name": "Dumbbell Standing Palms In Press",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Standing Reverse Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Standing Triceps Extension",
+    "setup": "dumbbell",
+    "target": "Triceps",
+    "art": "dumbbell-overhead-tricep-extension"
+  },
+  {
+    "name": "Dumbbell Stiff Leg Deadlift",
+    "setup": "dumbbell",
+    "target": "Glutes"
+  },
+  {
+    "name": "Dumbbell Straight Leg Deadlift",
+    "setup": "dumbbell",
+    "target": "Glutes"
+  },
+  {
+    "name": "Dumbbell Sumo Pull Through",
+    "setup": "dumbbell",
+    "target": "Glutes"
+  },
+  {
+    "name": "Dumbbell Supported Squat",
+    "setup": "dumbbell",
+    "target": "Quads"
+  },
+  {
+    "name": "Dumbbell Tricep Kickback With Stork Stance",
+    "setup": "dumbbell",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Upright Row",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Upright Shoulder External Rotation",
+    "setup": "dumbbell",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Waiter Biceps Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Zottman Curl",
+    "setup": "dumbbell",
+    "target": "Biceps"
+  },
+  {
+    "name": "Farmers Walk",
+    "setup": "dumbbell",
+    "target": "Quads",
+    "art": "farmer-carry"
+  },
+  {
+    "name": "Plie Dumbbell Squat",
+    "setup": "dumbbell",
+    "target": "Quadriceps",
+    "art": "dumbbell-sumo-squat"
+  },
+  {
+    "name": "Power Partials",
+    "setup": "dumbbell",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Push-up Close-grip Off Dumbbell",
+    "setup": "dumbbell",
+    "target": "Triceps"
+  },
+  {
+    "name": "See-Saw Press (Alternating Side Press)",
+    "setup": "dumbbell",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Side Lateral Raise",
+    "setup": "dumbbell",
+    "target": "Shoulders",
+    "art": "lateral-raise"
+  },
+  {
+    "name": "Side Laterals To Front Raise",
+    "setup": "dumbbell",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Single Dumbbell Raise",
+    "setup": "dumbbell",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Spell Caster",
+    "setup": "dumbbell",
+    "target": "Abs"
+  },
+  {
+    "name": "Split Squat With Dumbbells",
+    "setup": "dumbbell",
+    "target": "Quadriceps",
+    "art": "split-squat"
+  },
+  {
+    "name": "Standing Alternating Dumbbell Press",
+    "setup": "dumbbell",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Standing Dumbbell Press",
+    "setup": "dumbbell",
+    "target": "Shoulders",
+    "art": "standing-dumbbell-press"
+  },
+  {
+    "name": "Standing Dumbbell Straight-Arm Front Delt Raise Above Head",
+    "setup": "dumbbell",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Standing Dumbbell Upright Row",
+    "setup": "dumbbell",
+    "target": "Traps"
+  },
+  {
+    "name": "Standing One-Arm Dumbbell Triceps Extension",
+    "setup": "dumbbell",
+    "target": "Triceps",
+    "art": "single-arm-dumbbell-tricep-extension"
+  },
+  {
+    "name": "Stiff-Legged Dumbbell Deadlift",
+    "setup": "dumbbell",
+    "target": "Hamstrings"
+  },
+  {
+    "name": "Tricep Dumbbell Kickback",
+    "setup": "dumbbell",
+    "target": "Triceps",
+    "art": "tricep-kickback"
+  },
+  {
+    "name": "Vertical Swing",
+    "setup": "dumbbell",
+    "target": "Hamstrings"
+  },
+  {
+    "name": "Alternate Incline Dumbbell Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Around The Worlds",
+    "setup": "bench",
+    "target": "Chest"
+  },
+  {
+    "name": "Bent Over Dumbbell Rear Delt Raise With Head On Bench",
+    "setup": "bench",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Bent-Arm Dumbbell Pullover",
+    "setup": "bench",
+    "target": "Chest"
+  },
+  {
+    "name": "Decline Dumbbell Flyes",
+    "setup": "bench",
+    "target": "Chest"
+  },
+  {
+    "name": "Dumbbell Alternate Hammer Preacher Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Alternate Preacher Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Alternate Seated Hammer Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Arnold Press",
+    "setup": "bench",
+    "target": "Delts",
+    "art": "arnold-press"
+  },
+  {
+    "name": "Dumbbell Around Pullover",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Bench Press",
+    "setup": "bench",
+    "target": "Pectorals",
+    "art": "dumbbell-bench-press"
+  },
+  {
+    "name": "Dumbbell Bench Seated Press",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Bench Squat",
+    "setup": "bench",
+    "target": "Glutes"
+  },
+  {
+    "name": "Dumbbell Close Grip Press",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Concentration Curl",
+    "setup": "bench",
+    "target": "Biceps",
+    "art": "concentration-curl"
+  },
+  {
+    "name": "Dumbbell Decline Bench Press",
+    "setup": "bench",
+    "target": "Pectorals",
+    "art": "decline-dumbbell-press"
+  },
+  {
+    "name": "Dumbbell Decline Fly",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Decline Hammer Press",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Decline One Arm Fly",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Decline One Arm Hammer Press",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Decline Shrug",
+    "setup": "bench",
+    "target": "Traps"
+  },
+  {
+    "name": "Dumbbell Decline Triceps Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Decline Twist Fly",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Finger Curls",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell Fly",
+    "setup": "bench",
+    "target": "Pectorals",
+    "art": "dumbbell-fly"
+  },
+  {
+    "name": "Dumbbell Flyes",
+    "setup": "bench",
+    "target": "Chest",
+    "art": "dumbbell-fly"
+  },
+  {
+    "name": "Dumbbell Incline Alternate Press",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Incline Bench Press",
+    "setup": "bench",
+    "target": "Pectorals",
+    "art": "incline-dumbbell-press"
+  },
+  {
+    "name": "Dumbbell Incline Biceps Curl",
+    "setup": "bench",
+    "target": "Biceps",
+    "art": "incline-dumbbell-curl"
+  },
+  {
+    "name": "Dumbbell Incline Breeding",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Incline Curl",
+    "setup": "bench",
+    "target": "Biceps",
+    "art": "incline-dumbbell-curl"
+  },
+  {
+    "name": "Dumbbell Incline Fly",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Incline Hammer Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Incline Hammer Press",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Incline Inner Biceps Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Incline One Arm Fly",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Incline One Arm Hammer Press",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Incline One Arm Lateral Raise",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Incline One Arm Press",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Incline Palm-in Press",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Incline Raise",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Incline Rear Lateral Raise",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Incline Row",
+    "setup": "bench",
+    "target": "Upper Back"
+  },
+  {
+    "name": "Dumbbell Incline Shoulder Raise",
+    "setup": "bench",
+    "target": "Serratus Anterior"
+  },
+  {
+    "name": "Dumbbell Incline Shrug",
+    "setup": "bench",
+    "target": "Traps"
+  },
+  {
+    "name": "Dumbbell Incline T-raise",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Incline Triceps Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Incline Twisted Flyes",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Incline Two Arm Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Incline Y-raise",
+    "setup": "bench",
+    "target": "Upper Back"
+  },
+  {
+    "name": "Dumbbell Lying Alternate Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Lying Elbow Press",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Lying Extension (across Face)",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Lying External Shoulder Rotation",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Lying Hammer Press",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Lying One Arm Deltoid Rear",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Lying One Arm Press",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Lying One Arm Pronated Triceps Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Lying One Arm Rear Lateral Raise",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Lying One Arm Supinated Triceps Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Lying Pronation",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell Lying Rear Delt Row",
+    "setup": "bench",
+    "target": "Upper Back"
+  },
+  {
+    "name": "Dumbbell Lying Rear Lateral Raise",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Lying Single Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Lying Supination",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell Lying Supine Biceps Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Lying Supine Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Lying Triceps Extension",
+    "setup": "bench",
+    "target": "Triceps",
+    "art": "dumbbell-skull-crusher"
+  },
+  {
+    "name": "Dumbbell Lying Wide Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Neutral Grip Bench Press",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell One Arm Bench Fly",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell One Arm Decline Chest Press",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell One Arm Hammer Preacher Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell One Arm Incline Chest Press",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell One Arm Lateral Raise With Support",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell One Arm Prone Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell One Arm Prone Hammer Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell One Arm Reverse Fly (with Support)",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell One Arm Reverse Grip Press",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell One Arm Reverse Preacher Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell One Arm Reverse Wrist Curl",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell One Arm Seated Hammer Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell One Arm Seated Neutral Wrist Curl",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell One Arm Triceps Extension (on Bench)",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell One Arm Wrist Curl",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell One Arm Zottman Preacher Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Over Bench Neutral Wrist Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Over Bench One Arm Neutral Wrist Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Over Bench One Arm Reverse Wrist Curl",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell Over Bench One Arm Wrist Curl",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell Over Bench Revers Wrist Curl",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell Over Bench Wrist Curl",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell Palms In Incline Bench Press",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Preacher Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Preacher Hammer Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Pronate-grip Triceps Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Prone Incline Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Prone Incline Hammer Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Pullover",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Reverse Bench Press",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Reverse Grip Incline Bench One Arm Row",
+    "setup": "bench",
+    "target": "Upper Back"
+  },
+  {
+    "name": "Dumbbell Reverse Grip Incline Bench Two Arm Row",
+    "setup": "bench",
+    "target": "Upper Back"
+  },
+  {
+    "name": "Dumbbell Reverse Preacher Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Reverse Wrist Curl",
+    "setup": "bench",
+    "target": "Forearms",
+    "art": "wrist-extension"
+  },
+  {
+    "name": "Dumbbell Scott Press",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Seated Alternate Front Raise",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Seated Alternate Press",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Seated Alternate Shoulder",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Seated Bench Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Seated Bent Arm Lateral Raise",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Seated Bent Over Alternate Kickback",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Seated Bent Over Triceps Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Seated Bicep Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Seated Biceps Curl To Shoulder Press",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Seated Box Jump",
+    "setup": "bench",
+    "target": "Quadriceps"
+  },
+  {
+    "name": "Dumbbell Seated Calf Raise",
+    "setup": "bench",
+    "target": "Calves"
+  },
+  {
+    "name": "Dumbbell Seated Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Seated Front Raise",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Seated Hammer Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Seated Inner Biceps Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Seated Kickback",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Seated Lateral Raise",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Seated Neutral Wrist Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Seated One Arm Kickback",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Seated One Arm Rotate",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell Seated One Leg Calf Raise",
+    "setup": "bench",
+    "target": "Calves"
+  },
+  {
+    "name": "Dumbbell Seated One Leg Calf Raise - Hammer Grip",
+    "setup": "bench",
+    "target": "Calves"
+  },
+  {
+    "name": "Dumbbell Seated One Leg Calf Raise - Palm Up",
+    "setup": "bench",
+    "target": "Calves"
+  },
+  {
+    "name": "Dumbbell Seated Palms Up Wrist Curl",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Dumbbell Seated Preacher Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Seated Revers Grip Concentration Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Seated Reverse Grip One Arm Overhead Tricep Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Seated Shoulder Press",
+    "setup": "bench",
+    "target": "Delts",
+    "art": "seated-dumbbell-press"
+  },
+  {
+    "name": "Dumbbell Seated Triceps Extension",
+    "setup": "bench",
+    "target": "Triceps",
+    "art": "dumbbell-overhead-tricep-extension"
+  },
+  {
+    "name": "Dumbbell Shoulder Press",
+    "setup": "bench",
+    "target": "Shoulders",
+    "art": "seated-dumbbell-press"
+  },
+  {
+    "name": "Dumbbell Single Leg Split Squat",
+    "setup": "bench",
+    "target": "Quads",
+    "art": "bulgarian-split-squat"
+  },
+  {
+    "name": "Dumbbell Squat To A Bench",
+    "setup": "bench",
+    "target": "Quadriceps"
+  },
+  {
+    "name": "Dumbbell Standing One Arm Curl Over Incline Bench",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Standing Preacher Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Standing Zottman Preacher Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Dumbbell Step-up",
+    "setup": "bench",
+    "target": "Glutes",
+    "art": "step-up"
+  },
+  {
+    "name": "Dumbbell Step-up Split Squat",
+    "setup": "bench",
+    "target": "Quads"
+  },
+  {
+    "name": "Dumbbell Straight Arm Pullover",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Dumbbell Tate Press",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Tricep Extension -Pronated Grip",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell Twisting Bench Press",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Dumbbell W-press",
+    "setup": "bench",
+    "target": "Delts"
+  },
+  {
+    "name": "Dumbbell Zottman Preacher Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "External Rotation",
+    "setup": "bench",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Flexor Incline Dumbbell Curls",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "Front Incline Dumbbell Raise",
+    "setup": "bench",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Hammer Grip Incline DB Bench Press",
+    "setup": "bench",
+    "target": "Chest"
+  },
+  {
+    "name": "Hyght Dumbbell Fly",
+    "setup": "bench",
+    "target": "Pectorals"
+  },
+  {
+    "name": "Incline Dumbbell Bench With Palms Facing In",
+    "setup": "bench",
+    "target": "Chest"
+  },
+  {
+    "name": "Incline Dumbbell Flyes",
+    "setup": "bench",
+    "target": "Chest"
+  },
+  {
+    "name": "Incline Dumbbell Flyes - With A Twist",
+    "setup": "bench",
+    "target": "Chest"
+  },
+  {
+    "name": "Incline Dumbbell Press",
+    "setup": "bench",
+    "target": "Chest",
+    "art": "incline-dumbbell-press"
+  },
+  {
+    "name": "Lying One-Arm Lateral Raise",
+    "setup": "bench",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Lying Rear Delt Raise",
+    "setup": "bench",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Middle Back Shrug",
+    "setup": "bench",
+    "target": "Middle Back"
+  },
+  {
+    "name": "One Arm Dumbbell Bench Press",
+    "setup": "bench",
+    "target": "Chest"
+  },
+  {
+    "name": "One Arm Dumbbell Preacher Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  },
+  {
+    "name": "One Arm Pronated Dumbbell Triceps Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "One Arm Supinated Dumbbell Triceps Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "One-Arm Dumbbell Row",
+    "setup": "bench",
+    "target": "Middle Back",
+    "art": "one-arm-dumbbell-row"
+  },
+  {
+    "name": "One-Arm Flat Bench Dumbbell Flye",
+    "setup": "bench",
+    "target": "Chest"
+  },
+  {
+    "name": "One-Arm Side Laterals",
+    "setup": "bench",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Palms-Down Dumbbell Wrist Curl Over A Bench",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Palms-Up Dumbbell Wrist Curl Over A Bench",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Reverse Flyes",
+    "setup": "bench",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Reverse Flyes With External Rotation",
+    "setup": "bench",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Seated Bent-Over One-Arm Dumbbell Triceps Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Seated Bent-Over Rear Delt Raise",
+    "setup": "bench",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Seated Bent-Over Two-Arm Dumbbell Triceps Extension",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Seated Dumbbell Palms-Down Wrist Curl",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Seated Dumbbell Press",
+    "setup": "bench",
+    "target": "Shoulders",
+    "art": "seated-dumbbell-press"
+  },
+  {
+    "name": "Seated One-Arm Dumbbell Palms-Down Wrist Curl",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Seated One-Arm Dumbbell Palms-Up Wrist Curl",
+    "setup": "bench",
+    "target": "Forearms"
+  },
+  {
+    "name": "Seated Side Lateral Raise",
+    "setup": "bench",
+    "target": "Shoulders"
+  },
+  {
+    "name": "Seated Triceps Press",
+    "setup": "bench",
+    "target": "Triceps"
+  },
+  {
+    "name": "Two-Arm Dumbbell Preacher Curl",
+    "setup": "bench",
+    "target": "Biceps"
+  }
+]

@@ -1,0 +1,4 @@
+<resources>
+    <!-- Noirly graphite, so the window does not flash white before the app draws. -->
+    <color name="noirly_background">#141415</color>
+</resources>
