@@ -1,0 +1,483 @@
+{
+  "tabs": {
+    "workout": "Workout",
+    "exercises": "Exercises",
+    "progress": "Progress",
+    "more": "More"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "clear": "Clear",
+    "delete": "Delete",
+    "done": "Done",
+    "close": "Close",
+    "edit": "Edit",
+    "remove": "Remove",
+    "save": "Save",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Your changes weren't saved. Please try again."
+  },
+  "boot": {
+    "error": "Noirly Gym couldn't open its database: {{error}}"
+  },
+  "units": {
+    "kgValue": "{{value}} kg",
+    "lbValue": "{{value}} lb",
+    "kg": "kg",
+    "lb": "lb"
+  },
+  "time": {
+    "minutes": "{{m}} min",
+    "hoursMinutes": "{{h}} h {{m}} min"
+  },
+  "muscles": {
+    "chest": "Chest",
+    "frontDelts": "Front delts",
+    "sideDelts": "Side delts",
+    "rearDelts": "Rear delts",
+    "traps": "Traps",
+    "lats": "Lats",
+    "upperBack": "Upper back",
+    "lowerBack": "Lower back",
+    "biceps": "Biceps",
+    "triceps": "Triceps",
+    "forearms": "Forearms",
+    "abs": "Abs",
+    "obliques": "Obliques",
+    "glutes": "Glutes",
+    "quads": "Quads",
+    "hamstrings": "Hamstrings",
+    "calves": "Calves",
+    "adductors": "Adductors"
+  },
+  "bodyMap": {
+    "front": "Front",
+    "back": "Back"
+  },
+  "equipment": {
+    "Barbell": "Barbell",
+    "Dumbbell": "Dumbbell",
+    "Machine": "Machine",
+    "Cable": "Cable",
+    "Bodyweight": "Bodyweight",
+    "Cardio": "Cardio",
+    "Plate": "Plate",
+    "Kettlebell": "Kettlebell",
+    "Pull-up Bar": "Pull-up bar",
+    "Bench": "Bench",
+    "Wall": "Wall",
+    "Chair": "Chair",
+    "Doorway": "Doorway",
+    "Towel": "Towel",
+    "Box": "Box",
+    "Stability Ball": "Stability ball",
+    "Resistance Band": "Resistance band"
+  },
+  "bench": {
+    "none": "No bench",
+    "flat": "Flat bench",
+    "incline": "Incline bench",
+    "decline": "Decline bench",
+    "upright": "Upright bench"
+  },
+  "exerciseType": {
+    "weight_reps": "Weight and reps",
+    "bodyweight_reps": "Bodyweight reps",
+    "duration": "Time",
+    "distance_duration": "Distance and time",
+    "assisted_bodyweight": "Assisted bodyweight"
+  },
+  "setType": {
+    "normal": "Working set",
+    "warmup": "Warm-up",
+    "drop": "Drop set",
+    "failure": "To failure",
+    "short": {
+      "normal": "",
+      "warmup": "W",
+      "drop": "D",
+      "failure": "F"
+    }
+  },
+  "range": {
+    "4w": "4 weeks",
+    "3m": "3 months",
+    "1y": "1 year",
+    "all": "All time"
+  },
+  "languages": {
+    "en": "English"
+  },
+  "art": {
+    "label": "Illustration of {{name}}",
+    "none": "No picture yet"
+  },
+  "chart": {
+    "noData": "Nothing logged in this period yet.",
+    "summary": "Chart of {{count}} points. First {{first}}, latest {{last}}, best {{best}}."
+  },
+  "library": {
+    "search": "Search exercises",
+    "hideBodyMap": "Hide body map",
+    "tapMuscles": "Tap muscles to filter the list.",
+    "myGym": "My gym",
+    "count_one": "{{count}} exercise",
+    "count_other": "{{count}} exercises",
+    "addCustom": "Create custom exercise",
+    "emptyTitle": "No exercises match",
+    "emptyBody": "Try removing a filter.",
+    "filters": "Filters",
+    "filtersCount": "Filters ({{count}})",
+    "muscleSection": "Muscle",
+    "equipmentSection": "Equipment",
+    "clearAll": "Clear all",
+    "bodyMap": "Pick on body map",
+    "removeFilter": "Remove {{name}} filter",
+    "showResults_one": "Show {{count}} exercise",
+    "showResults_other": "Show {{count}} exercises"
+  },
+  "picker": {
+    "title": "Add exercises",
+    "add_one": "Add {{count}} exercise",
+    "add_other": "Add {{count}} exercises"
+  },
+  "exercise": {
+    "muscles": "Muscles",
+    "secondary": "Also works",
+    "noMuscles": "No muscle data",
+    "instructions": "How to do it",
+    "noInstructions": "No written steps for this exercise yet. Follow the pictures above, or add your own steps to a custom exercise.",
+    "records": "Personal records",
+    "noRecords": "Log a set to start tracking records.",
+    "history": "Recent sessions",
+    "noHistory": "You haven't logged this exercise yet.",
+    "charts": "Charts",
+    "historyLine": "Top set {{top}} · e1RM {{e1rm}} · volume {{volume}}",
+    "floor": "Floor",
+    "unilateral": "One side at a time",
+    "archived": "Archived",
+    "archive": "Archive exercise",
+    "restore": "Restore exercise",
+    "archiveTitle": "Archive this exercise?",
+    "archiveBody": "It will be hidden from the library and the picker. Your history stays.",
+    "restoreTitle": "Restore this exercise?",
+    "restoreBody": "It will show in the library again."
+  },
+  "media": {
+    "add": "Use my own photo or video",
+    "change": "Change picture",
+    "remove": "Remove picture",
+    "resetDefault": "Reset to default",
+    "errorTitle": "Couldn't add that file",
+    "errorBody": "Please pick a photo, GIF or short video.",
+    "type": {
+      "image": "photo",
+      "gif": "GIF",
+      "video": "video"
+    }
+  },
+  "custom": {
+    "title": "New exercise",
+    "editTitle": "Edit exercise",
+    "name": "Name",
+    "muscles": "Muscles",
+    "primary": "Main muscles",
+    "secondary": "Also works",
+    "musclesHint": "Pick a mode, then tap muscles on the body.",
+    "noneSelected": "No main muscle picked yet",
+    "equipment": "Equipment",
+    "details": "Type",
+    "bench": "Bench",
+    "instructions": "Steps (optional)",
+    "instructionsHint": "One step per line",
+    "media": "Picture (optional)",
+    "mediaHint": "Add a photo, GIF or video from your phone. It stays on this device.",
+    "mediaPicked": "A {{type}} will be attached when you save.",
+    "errors": {
+      "name": "Give the exercise a name.",
+      "nameLong": "Keep the name under 80 characters.",
+      "muscles": "Pick at least one main muscle."
+    }
+  },
+  "pr": {
+    "bestE1rm": "Best estimated 1RM",
+    "repLabel_one": "{{count}} rep",
+    "repLabel_other": "{{count}} reps",
+    "repCell": "Best for {{reps}} reps: {{value}}",
+    "none": "none yet"
+  },
+  "workout": {
+    "startEmpty": "Start an empty workout",
+    "routines": "Routines",
+    "emptyName": "Workout",
+    "activeTitle": "A workout is already running",
+    "activeBody": "Finish or discard it before starting another.",
+    "resumeTitle": "Workout in progress",
+    "resumeBody": "{{name}}, started {{duration}} ago.",
+    "resume": "Resume",
+    "discard": "Discard",
+    "discardTitle": "Discard this workout?",
+    "discardBody": "Every set in it will be deleted. This can't be undone."
+  },
+  "routine": {
+    "new": "New routine",
+    "newTitle": "New routine",
+    "editTitle": "Edit routine",
+    "name": "Name",
+    "notes": "Notes",
+    "exercises": "Exercises",
+    "addExercises": "Add exercises",
+    "start": "Start",
+    "sets": "Sets",
+    "reps": "Reps",
+    "sameForAll": "Same sets, reps and rest for every exercise",
+    "sameForAllHint": "These apply to every exercise in this routine, including ones you add later.",
+    "summary": "{{sets}} × {{reps}} · {{rest}} rest",
+    "rest": "Rest",
+    "seconds_one": "{{count}} s",
+    "seconds_other": "{{count}} s",
+    "superset": "Superset",
+    "linkSuperset": "Superset with next",
+    "unlinkSuperset": "Unlink superset",
+    "missingExercise": "Exercise not found",
+    "noExercises": "No exercises yet",
+    "duplicate": "Duplicate",
+    "copyName": "{{name}} (copy)",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteBody": "Past workouts from this routine stay in your history.",
+    "emptyTitle": "No routines yet",
+    "emptyBody": "Create one, or start an empty workout and add exercises as you go.",
+    "options": "Options for {{name}}",
+    "moveUp": "Move {{name}} up",
+    "moveDown": "Move {{name}} down",
+    "removeExercise": "Remove {{name}}",
+    "errors": {
+      "name": "Give the routine a name."
+    }
+  },
+  "session": {
+    "title": "Workout",
+    "finish": "Finish",
+    "menuTitle": "Workout options",
+    "finishTitle": "Finish workout?",
+    "finishBody": "Your sets will be saved to history.",
+    "finishOpenSets_one": "{{count}} set isn't ticked and will be left out.",
+    "finishOpenSets_other": "{{count}} sets aren't ticked and will be left out.",
+    "nothingTitle": "No sets ticked yet",
+    "nothingBody": "Tick at least one set to save this workout, or discard it.",
+    "elapsed": "Elapsed time {{time}}",
+    "setsDone_one": "{{count}} set done",
+    "setsDone_other": "{{count}} sets done",
+    "emptyHint": "Add an exercise to get started.",
+    "addExercise": "Add exercise",
+    "addSet": "Add set",
+    "removeExerciseTitle": "Remove {{name}} from this workout?",
+    "target_one": "{{count}} rep",
+    "target_other": "{{count}} reps",
+    "restFor": "rest {{time}}",
+    "prE1rm": "New record! {{name}}: best estimated 1RM, {{value}} × {{reps}}",
+    "prReps": "New record! {{name}}: most weight for {{reps}} reps, {{value}}"
+  },
+  "set": {
+    "colSet": "SET",
+    "colPrevious": "PREVIOUS",
+    "colReps": "REPS",
+    "colRpe": "RPE",
+    "previous": "{{weight}} × {{reps}}",
+    "previousReps": "{{reps}} reps",
+    "repsShort": "reps",
+    "rpeShort": "RPE",
+    "typeButton": "Set {{label}}, {{type}}",
+    "typeHint": "Tap to change the set type. Long-press to delete the set.",
+    "weightLabel": "Set {{label}} weight in {{unit}}",
+    "repsLabel": "Set {{label}} reps",
+    "rpeLabel": "Set {{label}} RPE",
+    "doneLabel": "Set {{label}} done",
+    "pr": "Personal record",
+    "needRepsTitle": "Enter reps first",
+    "needRepsBody": "Type how many reps you did, then tick the set.",
+    "deleteTitle": "Delete this set?"
+  },
+  "rest": {
+    "label": "Rest",
+    "remaining": "Rest, {{time}} left",
+    "minus15": "−15 s",
+    "plus15": "+15 s",
+    "skip": "Skip",
+    "channelName": "Rest timer",
+    "doneTitle": "Rest is over",
+    "doneBody": "Time for your next set.",
+    "doneBodyNext": "Next up: {{name}}"
+  },
+  "summary": {
+    "title": "Workout done",
+    "headline": "Nice work!",
+    "duration": "Duration",
+    "volume": "Volume",
+    "sets": "Sets",
+    "prs": "Records",
+    "newRecords": "New records",
+    "prLine": "{{name}}: {{weight}} × {{reps}}",
+    "musclesWorked": "Muscles worked",
+    "addJournal": "Write a journal entry"
+  },
+  "progress": {
+    "last7Days": "Last 7 days",
+    "workouts": "Workouts",
+    "exerciseCharts": "Exercise charts",
+    "noLogged": "Charts show up here once you've logged an exercise."
+  },
+  "history": {
+    "title": "History",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "dayLabel_one": "Day {{day}}, {{count}} workout",
+    "dayLabel_other": "Day {{day}}, {{count}} workouts",
+    "emptyTitle": "No workouts",
+    "emptyMonth": "Nothing logged this month.",
+    "emptyDay": "Nothing logged on this day.",
+    "line": "{{date}} · {{duration}} · {{sets}} sets · {{volume}}"
+  },
+  "sessionDetail": {
+    "title": "Workout",
+    "name": "Name",
+    "notes": "Notes",
+    "when": "{{date}} at {{time}}, {{duration}}",
+    "deleteTitle": "Delete this workout?",
+    "deleteBody": "All its sets will be removed and records recalculated."
+  },
+  "exerciseProgress": {
+    "title": "Progress",
+    "e1rm": "Best estimated 1RM ({{unit}})",
+    "topSet": "Top set weight ({{unit}})",
+    "volume": "Volume ({{unit}})",
+    "sessions_one": "{{count}} session logged. Best e1RM {{best}}.",
+    "sessions_other": "{{count}} sessions logged. Best e1RM {{best}}."
+  },
+  "prBoard": {
+    "title": "Personal records",
+    "search": "Search",
+    "lastDone": "Last done {{date}}",
+    "emptyTitle": "No records yet",
+    "emptyBody": "Finish a workout and your records will show here."
+  },
+  "muscleVolume": {
+    "title": "Weekly muscle volume",
+    "setsPerMuscle": "Sets per muscle",
+    "explainer": "Working sets in the last 7 days. A muscle that helps but isn't the main target counts as half a set."
+  },
+  "bodyWeight": {
+    "title": "Body weight",
+    "today": "Log today",
+    "inputLabel": "Today's body weight in {{unit}}",
+    "invalid": "Enter a weight like 72.5",
+    "delete": "Delete the entry for {{date}}",
+    "deleteTitle": "Delete this entry?"
+  },
+  "journal": {
+    "title": "Training journal",
+    "new": "New entry",
+    "newTitle": "New entry",
+    "editTitle": "Edit entry",
+    "entry": "Entry",
+    "entryTitle": "Title (optional)",
+    "mood": "Mood",
+    "moodValue": "mood {{mood}} of 5",
+    "linked": "linked to a workout",
+    "linkedWorkout": "Linked workout",
+    "noLink": "Not linked to a workout.",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "delete": "Delete entry",
+    "deleteTitle": "Delete this entry?",
+    "emptyTitle": "No entries yet",
+    "emptyBody": "Note how training felt, what to change, or anything else.",
+    "errors": {
+      "body": "Write something first."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "units": "Weight unit",
+    "theme": "Theme",
+    "themes": {
+      "dark": "Dark",
+      "light": "Light",
+      "system": "Match phone"
+    },
+    "exerciseDefaults": "Sets, reps and rest",
+    "exerciseDefaultsHint": "New exercises in routines and workouts start with these.",
+    "checkReminders": "Check rest alerts",
+    "notificationsOff": "Notifications are off",
+    "notificationsOffBody": "Turn on notifications for Noirly Gym in your phone settings to get an alert when rest is over.",
+    "exactOff": "Alerts may be late",
+    "exactOffBody": "Allow Noirly Gym to set alarms and reminders so the rest alert arrives on time.",
+    "openSettings": "Open settings",
+    "remindersOk": "Rest alerts are set up.",
+    "myGymHint": "My gym shows only exercises you can do with the equipment below.",
+    "myGymOnByDefault": "On by default",
+    "hideFloor": "Hide floor exercises",
+    "language": "Language",
+    "systemLanguage": "Match phone"
+  },
+  "about": {
+    "title": "About",
+    "version": "Version {{version}}",
+    "tagline": "{{name}} is a free gym log that works offline and needs no account.",
+    "privacyTitle": "Your data stays here",
+    "privacyBody": "{{name}} has no accounts, ads or analytics. Everything you log is stored only on this phone. The only thing that uses the internet is the Shed It videos, which play in YouTube's own player."
+  },
+  "credits": {
+    "title": "Credits",
+    "openSource": "Open-source software ({{count}})",
+    "openSourceHint": "Tap a package to read its license.",
+    "packageLabel": "{{name}} version {{version}}, {{license}} license",
+    "noText": "No license file ships with this package. It is published under {{license}}."
+  },
+  "muscleGroups": {
+    "chest": "Chest",
+    "back": "Back",
+    "shoulders": "Shoulders",
+    "biceps": "Biceps",
+    "triceps": "Triceps",
+    "forearms": "Forearms",
+    "core": "Core",
+    "glutes": "Glutes",
+    "quads": "Quads",
+    "hamstrings": "Hamstrings",
+    "calves": "Calves",
+    "adductors": "Adductors"
+  },
+  "shedIt": {
+    "sectionTitle": "Programs",
+    "cardTitle": "Shed It, weeks 1 and 2",
+    "cardBody": "cult.fit's 30-minute home program, with a video for each exercise we could match exactly.",
+    "title": "Shed It",
+    "eyebrow": "cult.fit · with {{coach}}",
+    "intro": "Two weeks of 30-minute bodyweight sessions. Pick a day to see its blocks and watch each exercise.",
+    "week": "Week {{week}}",
+    "weekDay": "Week {{week}}, day {{day}}",
+    "dayTitle": "Day {{day}} · {{focus}}",
+    "dayMeta": "{{minutes}} min · {{blocks}} blocks · {{count}} exercises",
+    "restBody": "Rest day.",
+    "focus": {
+      "upper": "Upper body",
+      "lower": "Lower body",
+      "full": "Full body",
+      "rest": "Rest"
+    },
+    "sessionMeta": "{{minutes}} min · {{session}}",
+    "blockCircuit": "Block {{n}} · circuit · {{work}} s on, {{rest}} s off",
+    "blockTabata": "Block {{n}} · Tabata",
+    "videoCult": "cult.fit video",
+    "videoOther": "YouTube video",
+    "noVideo": "No exact video found",
+    "fromChannel": "Tutorial from cult.fit's YouTube channel, {{channel}}.",
+    "otherNote": "From another YouTube channel. cult.fit's channel has no video of this exercise.",
+    "position": "Exercise {{n}} of {{total}} · block {{block}}",
+    "previous": "Previous",
+    "next": "Next",
+    "missingDay": "This day isn't in the program.",
+    "source": "Program from cult.fit's free Shed It page. Videos play in YouTube's own player and need an internet connection."
+  }
+}
