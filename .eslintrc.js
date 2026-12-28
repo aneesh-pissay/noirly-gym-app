@@ -8,8 +8,6 @@ module.exports = {
     'android/',
     'ios/',
     'coverage/',
-    'src/db/migrations/',
-    'src/data/*.generated.*',
   ],
   rules: {
     'no-restricted-globals': [

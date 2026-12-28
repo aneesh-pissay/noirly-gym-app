@@ -1,0 +1,51 @@
+# Noirly Gym: mobile design
+
+Read this before changing any screen. It follows
+[mobile-taste-skill](https://github.com/draftbit/mobile-taste-skill).
+
+## App Read
+
+Fitness app for people training at home with adjustable dumbbells (2.5 to 24 kg) and one
+adjustable bench (upright to decline). Calm, plain language, image led.
+
+- Stack: bare React Native, React Navigation native stack, `StyleSheet` tokens.
+- Platforms: Android first class, iOS best effort, web none.
+- Posture: unified brand, with native headers and transitions.
+- Offline: N/A. Everything ships inside the app and it makes no network calls.
+- Dials: expression 5, motion 3, density 3.
+
+## Nav Read
+
+```
+tabs: none. There are only two top-level places, so exercises open from the header.
+Level        first run, full screen (which root is shown depends on the saved level)
+Home         → push Workout/:id, push Exercises
+  Workout    → push Exercise/:id, full-screen Player/:id
+  Exercises  → push Exercise/:id
+  Player     full screen, X to close
+entry points: Exercises ← "All exercises" (Home header)
+sheets: none
+android back: default pop; Player confirms once a set is done
+max taps to any core screen: 2
+```
+
+## Design system
+
+- **Signature:** the 3D man stands directly in the screen. The page colour equals the video
+  background (`#1D1B1F`), so there is no card around him. In light mode he gets a dark band.
+- **Colour:** one graphite ramp, one accent (Noirly gold). Gold marks the one main action and the
+  muscles an exercise trains. Nothing else is gold.
+- **Type:** Hanken Grotesk only. Roles: display, title, body, caption, plus the player's timer.
+- **Shape:** buttons and controls 12, pictures 12. No shadows, gradients or blur.
+- **Grouping:** space and hairlines, not cards.
+- **Spacing:** 4, 8, 12, 16, 20, 24, 32. Side padding is always 20.
+- **Touch:** at least 48 dp. Presses scale to 0.98, or not at all with reduced motion.
+- **Haptics:** light on a finished set, success at the end of a workout and when rest ends.
+- **Missing video:** show the body figure with the trained muscles lit. Never show a video of a
+  different movement.
+
+## Risks taken
+
+- No tab bar. Gain: more room for the picture. Cost: revisit it if progress tracking comes back.
+- Page colour tied to the video background. Gain: no frame around him. Cost: new videos must be
+  rendered on `#1C1C1E`, as `art/blender/render_exercise.py` does.

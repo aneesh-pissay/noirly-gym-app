@@ -1,8 +1,8 @@
 # Releasing Noirly Gym (Android)
 
-The app id is `com.noirly.gym`. Release builds keep only the `INTERNET` permission, for the Shed
-It videos in YouTube's embed player; `ACCESS_NETWORK_STATE` is removed in the release variant
-(`android/app/src/release/AndroidManifest.xml`). App code makes no network calls of its own.
+The app id is `com.noirly.gym`. Release builds ask for no network permission:
+`INTERNET` is only in the debug variant, for the Metro dev server, and the release variant removes
+both network permissions if a library adds them.
 
 ## What CI builds
 
@@ -74,8 +74,7 @@ variables the build is signed with the debug key, for testing only.
 ## Offline check
 
 `scripts/check-release-manifest.sh` reads the merged release manifest and fails if it contains
-`android.permission.ACCESS_NETWORK_STATE` (`INTERNET` is allowed for the Shed It videos). When `aapt2` is
-installed it also dumps the permissions from the built APK. CI runs it after every release
+`INTERNET` or `ACCESS_NETWORK_STATE`. When `aapt2` is installed it also dumps the permissions from the built APK. CI runs it after every release
 build. To check by hand:
 
 ```sh
@@ -93,6 +92,5 @@ $ANDROID_HOME/build-tools/<version>/aapt2 dump permissions android/app/build/out
 ## iOS (not set up yet)
 
 The bundle id is `com.noirly.gym` and the display name is Noirly Gym. Before a TestFlight build:
-run `pod install`, set a development team and signing in Xcode, add an app icon, and test the
-notification and photo-library permissions on a device. The Xcode project and target are still
+run `pod install`, set a development team and signing in Xcode, add an app icon, and test it on a device. The Xcode project and target are still
 named `RepLog` internally.

@@ -6,7 +6,6 @@ module.exports = {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
   transformIgnorePatterns: [
-    'node_modules/(?!((jest-)?react-native|@react-native(-community)?|@react-navigation|react-native-.*|@shopify/flash-list|@bryllim/workout-guide|@op-engineering|@dr.pogodin|drizzle-orm|i18next|nitro-core|react-native-nitro-modules|react-native-mmkv|react-i18next)/)',
+    'node_modules/(?!((jest-)?react-native|@react-native(-community)?|@react-navigation|react-native-.*)/)',
   ],
-  testPathIgnorePatterns: ['/node_modules/', '/e2e/'],
 };

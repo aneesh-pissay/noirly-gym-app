@@ -1,0 +1,54 @@
+import React from 'react';
+import { Alert } from 'react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import App from '../../../App';
+import { usePlan } from '@/storage/plan';
+
+beforeEach(() => {
+  jest.useFakeTimers();
+  usePlan.setState({ level: null, next: {} });
+});
+afterEach(() => jest.useRealTimers());
+
+const press = async (el: Parameters<typeof fireEvent.press>[0]) => {
+  await fireEvent.press(el);
+  await act(async () => {
+    jest.advanceTimersByTime(600);
+  });
+};
+
+test('first run asks for a level, then opens its next workout', async () => {
+  await render(<App />);
+  expect(screen.getByText('Choose your level')).toBeTruthy();
+  await press(screen.getByTestId('level-intermediate'));
+  expect(usePlan.getState().level).toBe('intermediate');
+  await press(screen.getByTestId('open-next'));
+  expect(screen.getByText('Lying extension')).toBeTruthy();
+});
+
+test('player: rest runs out by itself, leaving asks first, finishing moves the plan on', async () => {
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  usePlan.setState({ level: 'beginner' });
+  await render(<App />);
+  await press(screen.getByTestId('open-next'));
+  await press(screen.getByTestId('start'));
+  expect(screen.getByText('Set 1 of 3')).toBeTruthy();
+
+  await press(screen.getByTestId('set-done'));
+  expect(screen.getByText('Rest')).toBeTruthy();
+  await act(async () => {
+    jest.advanceTimersByTime(91_000);
+  });
+  expect(screen.getByText('Set 2 of 3')).toBeTruthy();
+
+  await press(screen.getByLabelText('End workout'));
+  expect(alert).toHaveBeenCalledTimes(1);
+
+  for (let i = 0; i < 6; i++) {
+    await press(screen.getByTestId('skip'));
+  }
+  expect(screen.getByText('Workout ended')).toBeTruthy();
+  expect(usePlan.getState().next.beginner).toBe(1);
+  await press(screen.getByTestId('finish'));
+  expect(screen.getByText('Full body B')).toBeTruthy();
+});

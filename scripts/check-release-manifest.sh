@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
-# Fails if the release build asks for network permissions beyond INTERNET.
-# INTERNET is allowed only for the Shed It videos, which play in YouTube's own embed player
-# inside Noirly Gym's native video view (docs/decisions.md, "Shed It videos").
+# Fails if the release build asks for any network permission. The app works fully offline.
 # Run after `./gradlew assembleRelease` (or bundleRelease) from the repo root.
 set -euo pipefail
 
-forbidden='android.permission.ACCESS_NETWORK_STATE'
+forbidden='android.permission.(ACCESS_NETWORK_STATE|INTERNET)'
 status=0
 
 # Prefer the final packaged manifest (merged_manifests), then the main merged one.
@@ -25,7 +23,7 @@ if grep -Eq "$forbidden" "$manifest"; then
   grep -En "$forbidden" "$manifest" >&2
   status=1
 else
-  echo "OK: no network permissions beyond INTERNET in the merged release manifest."
+  echo "OK: no network permissions in the merged release manifest."
 fi
 
 # Double-check the packaged APK when aapt2 is available.

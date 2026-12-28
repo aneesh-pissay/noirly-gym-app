@@ -130,8 +130,6 @@ android {
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
-    // Animated GIF support for custom exercise media (version matches React Native's Fresco).
-    implementation("com.facebook.fresco:animated-gif:3.9.0")
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

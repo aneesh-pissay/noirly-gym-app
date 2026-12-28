@@ -1,7 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- Logging works fully offline. INTERNET stays only so the Shed It exercise videos can play in
-         YouTube's own embed player (see docs/decisions.md, "Shed It videos"). App code still
-         makes no network calls of its own. -->
+    <!-- The app works fully offline. Libraries may ask for these, so remove them. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
 </manifest>
