@@ -120,4 +120,59 @@ export const CLIPS: Record<string, Clip> = {
     light: require('@/assets/exercises/side-bend-light.mp4'),
     still: require('@/assets/exercises/side-bend-still.webp'),
   },
+  lunge: {
+    dark: require('@/assets/exercises/lunge-dark.mp4'),
+    light: require('@/assets/exercises/lunge-light.mp4'),
+    still: require('@/assets/exercises/lunge-still.webp'),
+  },
+  'step-up': {
+    dark: require('@/assets/exercises/step-up-dark.mp4'),
+    light: require('@/assets/exercises/step-up-light.mp4'),
+    still: require('@/assets/exercises/step-up-still.webp'),
+  },
+  pullover: {
+    dark: require('@/assets/exercises/pullover-dark.mp4'),
+    light: require('@/assets/exercises/pullover-light.mp4'),
+    still: require('@/assets/exercises/pullover-still.webp'),
+  },
+  'bent-over-row': {
+    dark: require('@/assets/exercises/bent-over-row-dark.mp4'),
+    light: require('@/assets/exercises/bent-over-row-light.mp4'),
+    still: require('@/assets/exercises/bent-over-row-still.webp'),
+  },
+  'arnold-press': {
+    dark: require('@/assets/exercises/arnold-press-dark.mp4'),
+    light: require('@/assets/exercises/arnold-press-light.mp4'),
+    still: require('@/assets/exercises/arnold-press-still.webp'),
+  },
+  'front-raise': {
+    dark: require('@/assets/exercises/front-raise-dark.mp4'),
+    light: require('@/assets/exercises/front-raise-light.mp4'),
+    still: require('@/assets/exercises/front-raise-still.webp'),
+  },
+  'rear-raise': {
+    dark: require('@/assets/exercises/rear-raise-dark.mp4'),
+    light: require('@/assets/exercises/rear-raise-light.mp4'),
+    still: require('@/assets/exercises/rear-raise-still.webp'),
+  },
+  'concentration-curl': {
+    dark: require('@/assets/exercises/concentration-curl-dark.mp4'),
+    light: require('@/assets/exercises/concentration-curl-light.mp4'),
+    still: require('@/assets/exercises/concentration-curl-still.webp'),
+  },
+  'lying-extension': {
+    dark: require('@/assets/exercises/lying-extension-dark.mp4'),
+    light: require('@/assets/exercises/lying-extension-light.mp4'),
+    still: require('@/assets/exercises/lying-extension-still.webp'),
+  },
+  kickback: {
+    dark: require('@/assets/exercises/kickback-dark.mp4'),
+    light: require('@/assets/exercises/kickback-light.mp4'),
+    still: require('@/assets/exercises/kickback-still.webp'),
+  },
+  'wrist-curl': {
+    dark: require('@/assets/exercises/wrist-curl-dark.mp4'),
+    light: require('@/assets/exercises/wrist-curl-light.mp4'),
+    still: require('@/assets/exercises/wrist-curl-still.webp'),
+  },
 };
