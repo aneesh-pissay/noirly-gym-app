@@ -33,6 +33,13 @@ if kind:   # fit the whole movement, bench and dumbbells into the square with a 
     lo=Vector((min(p.x for p in pts),min(p.y for p in pts))); hi=Vector((max(p.x for p in pts),max(p.y for p in pts))); m=(lo+hi)/2; c.location=c.matrix_world@Vector((m.x,m.y,0)); c.data.ortho_scale=max(hi-lo)*1.07; print('FIT',nm,round(c.data.ortho_scale,2))
 # strong edge lights: his hair and the dumbbells are nearly as dark as the app's card
 edge=.3 if frm[1]>0 else 1   # seen from behind they would wash his skin out
+if kind and kind[0] in('across','behind','sit'):   # from this side the back lights shine white on the smooth pad
+    for m in bpy.data.materials:
+        if m.name.startswith('Vinyl'):
+            b=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+            for k,v in(('Roughness',.9),('Coat Weight',0),('Specular IOR Level',.08)):
+                for l in list(b.inputs[k].links): m.node_tree.links.remove(l)
+                b.inputs[k].default_value=v
 area('Edge L',(-3,2.6,2.8),(0,0,1.1),1.6,260*edge); area('Edge R',(3,2.2,2.4),(0,0,1.0),1.6,220*edge)
 sc.render.resolution_x=sc.render.resolution_y=720; sc.render.resolution_percentage=100; sc.cycles.samples=24; sc.render.use_persistent_data=True; sc.render.film_transparent=True
 sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGBA'; sc.frame_start,sc.frame_end,sc.frame_step=1,act.get('frames',31),int(os.environ.get('STEP',1))

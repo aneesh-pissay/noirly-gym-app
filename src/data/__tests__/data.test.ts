@@ -42,8 +42,8 @@ test('every video belongs to an exercise and its file and still exist', () => {
   expect(files.length).toBe(Object.keys(CLIPS).length * 3);
 });
 
-test('every beginner and intermediate exercise has a video', () => {
-  const missing = EXERCISES.filter(e => e.level !== 'advanced' && !CLIPS[e.id]);
+test('every exercise has a video', () => {
+  const missing = EXERCISES.filter(e => !CLIPS[e.id]);
   expect(missing.map(e => e.id)).toEqual([]);
 });
 
