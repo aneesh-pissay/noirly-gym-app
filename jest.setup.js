@@ -34,7 +34,11 @@ jest.mock('react-native-image-picker', () => ({
   launchImageLibrary: jest.fn(async () => ({ didCancel: true })),
 }));
 
-jest.mock('react-native-video', () => 'Video');
+jest.mock('react-native-video', () => ({
+  __esModule: true,
+  default: 'Video',
+  ViewType: { TEXTURE: 0, SURFACE: 1, SURFACE_SECURE: 2 },
+}));
 
 // MMKV v4 uses its own in-memory mock under Jest; only the native Nitro loader needs stubbing.
 jest.mock('react-native-nitro-modules', () => ({

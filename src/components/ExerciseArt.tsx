@@ -1,6 +1,7 @@
 /**
  * Shows an exercise's picture: the user's own media if they attached some,
- * otherwise the linked workout-guide frames animated 1 → 2 → 3 → 2 (every ~600 ms).
+ * otherwise Noirly Gym's own 3D video loop where one exists, otherwise the linked
+ * workout-guide frames animated 1 → 2 → 3 → 2 (every ~600 ms).
  * The workout-guide art (white line art) is shown unmodified on a dark card.
  * Built-in exercises without workout-guide art show Noirly Gym's own figure drawing,
  * animated the same way.
@@ -8,9 +9,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Image, StyleSheet, View, type ViewStyle } from 'react-native';
 import { SvgXml } from 'react-native-svg';
-import Video from 'react-native-video';
+import Video, { ViewType } from 'react-native-video';
 import { useTranslation } from 'react-i18next';
 import { WG_FRAMES } from '@/data/wg-assets.generated';
+import { EXERCISE_VIDEOS } from '@/data/exercise-videos';
 import { artSlugFor } from '@/domain/catalog';
 import { figureFramesFor } from '@/domain/figure';
 import { ART_CARD, ART_CARD_BORDER } from '@/theme/tokens';
@@ -34,11 +36,13 @@ export function ExerciseArt({ exercise, size = 280, active = true, style }: Prop
   const { t } = useTranslation();
   const { colors, radius } = useTheme();
   const reduceMotion = useReduceMotion();
+  const clip = exercise.slug ? EXERCISE_VIDEOS[exercise.slug] : undefined;
+  const [failedVideo, setFailedVideo] = useState<number>();
   const artSlug = artSlugFor(exercise.slug);
-  const frames = artSlug ? WG_FRAMES[artSlug] : undefined;
+  const frames = !clip && artSlug ? WG_FRAMES[artSlug] : undefined;
   const figure = useMemo(
-    () => (frames ? undefined : figureFramesFor(exercise.slug)),
-    [frames, exercise.slug],
+    () => (clip || frames ? undefined : figureFramesFor(exercise.slug)),
+    [clip, frames, exercise.slug],
   );
   const animate = active && !reduceMotion && !!(frames || figure) && !exercise.customMediaUri;
   const [step, setStep] = useState(0);
@@ -79,6 +83,30 @@ export function ExerciseArt({ exercise, size = 280, active = true, style }: Prop
           resizeMode="contain"
           accessibilityLabel={label}
         />
+      </View>
+    );
+  }
+
+  if (clip) {
+    // The still sits under the video, so there is a picture while the video loads. If the phone
+    // cannot play the video, taking the player away leaves the still instead of a black box.
+    // The default surface view showed the video's dark background too light; a texture matches.
+    return (
+      <View style={[box, styles.artCard]} accessible accessibilityLabel={label} testID="video-art">
+        <Image source={clip.still} style={styles.fill} resizeMode="contain" fadeDuration={0} />
+        {active && !reduceMotion && failedVideo !== clip.video ? (
+          <Video
+            source={clip.video}
+            style={styles.fill}
+            resizeMode="contain"
+            muted
+            repeat
+            disableFocus
+            shutterColor="transparent"
+            viewType={ViewType.TEXTURE}
+            onError={() => setFailedVideo(clip.video)}
+          />
+        ) : null}
       </View>
     );
   }
@@ -131,4 +159,5 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
   },
   frame: { width: '100%', height: '100%' },
+  fill: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
 });
