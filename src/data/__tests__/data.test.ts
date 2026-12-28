@@ -42,6 +42,11 @@ test('every video belongs to an exercise and its file and still exist', () => {
   expect(files.length).toBe(Object.keys(CLIPS).length * 3);
 });
 
+test('every beginner exercise has a video', () => {
+  const missing = EXERCISES.filter(e => e.level === 'beginner' && !CLIPS[e.id]);
+  expect(missing.map(e => e.id)).toEqual([]);
+});
+
 test('reps and length read well', () => {
   expect(repsText(exerciseById('lunge'), 'intermediate')).toBe('10 reps each leg');
   expect(repsText(exerciseById('calf-raise'), 'advanced')).toBe('15 reps');

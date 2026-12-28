@@ -75,4 +75,49 @@ export const CLIPS: Record<string, Clip> = {
     light: require('@/assets/exercises/decline-fly-light.mp4'),
     still: require('@/assets/exercises/decline-fly-still.webp'),
   },
+  'goblet-squat': {
+    dark: require('@/assets/exercises/goblet-squat-dark.mp4'),
+    light: require('@/assets/exercises/goblet-squat-light.mp4'),
+    still: require('@/assets/exercises/goblet-squat-still.webp'),
+  },
+  'romanian-deadlift': {
+    dark: require('@/assets/exercises/romanian-deadlift-dark.mp4'),
+    light: require('@/assets/exercises/romanian-deadlift-light.mp4'),
+    still: require('@/assets/exercises/romanian-deadlift-still.webp'),
+  },
+  'calf-raise': {
+    dark: require('@/assets/exercises/calf-raise-dark.mp4'),
+    light: require('@/assets/exercises/calf-raise-light.mp4'),
+    still: require('@/assets/exercises/calf-raise-still.webp'),
+  },
+  'one-arm-row': {
+    dark: require('@/assets/exercises/one-arm-row-dark.mp4'),
+    light: require('@/assets/exercises/one-arm-row-light.mp4'),
+    still: require('@/assets/exercises/one-arm-row-still.webp'),
+  },
+  shrug: {
+    dark: require('@/assets/exercises/shrug-dark.mp4'),
+    light: require('@/assets/exercises/shrug-light.mp4'),
+    still: require('@/assets/exercises/shrug-still.webp'),
+  },
+  'side-raise': {
+    dark: require('@/assets/exercises/side-raise-dark.mp4'),
+    light: require('@/assets/exercises/side-raise-light.mp4'),
+    still: require('@/assets/exercises/side-raise-still.webp'),
+  },
+  'hammer-curl': {
+    dark: require('@/assets/exercises/hammer-curl-dark.mp4'),
+    light: require('@/assets/exercises/hammer-curl-light.mp4'),
+    still: require('@/assets/exercises/hammer-curl-still.webp'),
+  },
+  'overhead-extension': {
+    dark: require('@/assets/exercises/overhead-extension-dark.mp4'),
+    light: require('@/assets/exercises/overhead-extension-light.mp4'),
+    still: require('@/assets/exercises/overhead-extension-still.webp'),
+  },
+  'side-bend': {
+    dark: require('@/assets/exercises/side-bend-dark.mp4'),
+    light: require('@/assets/exercises/side-bend-light.mp4'),
+    still: require('@/assets/exercises/side-bend-still.webp'),
+  },
 };

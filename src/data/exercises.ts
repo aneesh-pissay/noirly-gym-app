@@ -68,7 +68,7 @@ export const EXERCISES: Exercise[] = [
       'Sit your hips down between your knees until your thighs are about level with the floor.',
       'Push through your whole foot to stand back up.',
     ],
-    cue: 'Keep the dumbbell touching your chest the whole time.',
+    cue: 'Keep the dumbbell close to your chest the whole time.',
   },
   {
     id: 'romanian-deadlift',
