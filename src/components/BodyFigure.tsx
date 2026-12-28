@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import Svg, { Circle, Path } from 'react-native-svg';
 import type { Muscle } from '@/data/muscles';
-import { dark } from '@/theme/tokens';
+import { useTheme } from '@/theme/theme';
 import { BACK_REGIONS, FRONT_REGIONS, HEAD, SILHOUETTE } from './shapes';
 
 const FRONT = new Set(FRONT_REGIONS.map(r => r.region));
@@ -25,8 +25,9 @@ type Props = {
   crop?: string;
 };
 
-/** Body outline with the trained muscles lit. Always drawn on the dark stage. */
+/** Body outline with the trained muscles lit. */
 export const BodyFigure = memo(function Figure({ muscles, side, height, crop }: Props) {
+  const { colors } = useTheme();
   return (
     <Svg
       width={crop ? height : height / 2}
@@ -34,11 +35,13 @@ export const BodyFigure = memo(function Figure({ muscles, side, height, crop }: 
       viewBox={crop ?? '0 0 200 400'}
       accessible={false}
     >
-      <Circle cx={HEAD.cx} cy={HEAD.cy} r={HEAD.r} fill={dark.line} />
-      <Path d={SILHOUETTE} fill={dark.line} />
+      <Circle cx={HEAD.cx} cy={HEAD.cy} r={HEAD.r} fill={colors.body} />
+      <Path d={SILHOUETTE} fill={colors.body} />
       {(side === 'front' ? FRONT_REGIONS : BACK_REGIONS)
         .filter(r => muscles.includes(r.region))
-        .flatMap(r => r.paths.map((d, i) => <Path key={r.region + i} d={d} fill={dark.accent} />))}
+        .flatMap(r =>
+          r.paths.map((d, i) => <Path key={r.region + i} d={d} fill={colors.muscle} />),
+        )}
     </Svg>
   );
 });

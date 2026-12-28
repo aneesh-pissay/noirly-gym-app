@@ -34,5 +34,5 @@ permission check and the iOS to-do list are in [docs/release.md](docs/release.md
 - `src/components/`, `src/theme/`: the UI kit and its tokens
 - `src/storage/`: the chosen level and the next workout, saved on the phone
 
-To add a video, put `<exercise id>.mp4` and `<exercise id>-still.webp` in `src/assets/exercises/` and
+To add a video, put `<exercise id>-dark.mp4`, `-light.mp4` and `-still.webp` in `src/assets/exercises/` and
 list the id in `src/data/videos.ts`.

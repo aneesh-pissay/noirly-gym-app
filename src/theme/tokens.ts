@@ -1,35 +1,41 @@
 /** Design tokens. The reasons are in MOBILE-DESIGN.md. */
 
-/** What the exercise videos' background looks like on screen; the dark page uses the same colour. */
-export const STAGE = '#1D1B1F';
-
 export type Colors = {
+  /** The exercise videos' background, as phones show it, so he has no box around him. */
   background: string;
   raised: string;
   line: string;
   text: string;
   muted: string;
   accent: string;
+  /** Trained muscles on the body figure. */
+  muscle: string;
+  /** The body figure itself. */
+  body: string;
   onAccent: string;
 };
 
 export const dark: Colors = {
-  background: STAGE,
+  background: '#1D1B1F',
   raised: '#2C2A2F',
   line: '#3B383F',
   text: '#F2F0F3',
   muted: '#ABA7AF',
   accent: '#FFE66D',
+  muscle: '#FFE66D',
+  body: '#3B383F',
   onAccent: '#1D1B1F',
 };
 
 export const light: Colors = {
-  background: '#F8F7F9',
+  background: '#F8F6FA',
   raised: '#E9E7EB',
   line: '#D6D3D9',
   text: '#1D1B1F',
   muted: '#625E67',
   accent: '#FFE66D',
+  muscle: '#C99700',
+  body: '#D6D3D9',
   onAccent: '#1D1B1F',
 };
 

@@ -31,8 +31,8 @@ max taps to any core screen: 2
 
 ## Design system
 
-- **Signature:** the 3D man stands directly in the screen. The page colour equals the video
-  background (`#1D1B1F`), so there is no card around him. In light mode he gets a dark band.
+- **Signature:** the 3D man stands directly in the screen. Each video comes in a dark and a
+  light version on that mode's page colour, so there is no box around him in either.
 - **Colour:** one graphite ramp, one accent (Noirly gold). Gold marks the one main action and the
   muscles an exercise trains. Nothing else is gold.
 - **Type:** Hanken Grotesk only. Roles: display, title, body, caption, plus the player's timer.
@@ -47,5 +47,5 @@ max taps to any core screen: 2
 ## Risks taken
 
 - No tab bar. Gain: more room for the picture. Cost: revisit it if progress tracking comes back.
-- Page colour tied to the video background. Gain: no frame around him. Cost: new videos must be
-  rendered on `#1C1C1E`, as `art/blender/render_exercise.py` does.
+- Page colours tied to the video backgrounds. Gain: no frame around him. Cost: changing a page colour
+  means running `art/blender/encode_exercise.sh` again for every video.

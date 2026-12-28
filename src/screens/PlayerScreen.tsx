@@ -14,18 +14,10 @@ import { levelInfo, repsText, workoutById } from '@/data/workouts';
 import type { ScreenProps } from '@/navigation/types';
 import { haptics } from '@/services/haptics';
 import { usePlan } from '@/storage/plan';
-import { DarkScreen, useTheme } from '@/theme/theme';
+import { useTheme } from '@/theme/theme';
 import { GUTTER, TOUCH } from '@/theme/tokens';
 
 const EXTRA_REST_SEC = 15;
-
-export function PlayerScreen(props: ScreenProps<'Player'>) {
-  return (
-    <DarkScreen>
-      <Player {...props} />
-    </DarkScreen>
-  );
-}
 
 /** Seconds left until `endsAt`. Reads the clock, so it stays right after the app was away. */
 function useSecondsLeft(endsAt: number | null, onEnd: () => void): number {
@@ -47,7 +39,7 @@ function useSecondsLeft(endsAt: number | null, onEnd: () => void): number {
   return endsAt === null ? 0 : (endsAt - now) / 1000;
 }
 
-function Player({ navigation, route }: ScreenProps<'Player'>) {
+export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
   const workout = workoutById(route.params.id);
   const { sets, restSec } = levelInfo(workout.level);
   const count = workout.exercises.length;
@@ -99,7 +91,7 @@ function Player({ navigation, route }: ScreenProps<'Player'>) {
     return (
       <View style={[styles.screen, { backgroundColor: colors.background }]}>
         <View style={styles.done}>
-          <Icon name="check" color={colors.accent} size={56} />
+          <Icon name="check" color={colors.text} size={56} />
           <Text variant="display" accessibilityRole="header">
             {all ? 'Workout done' : 'Workout ended'}
           </Text>

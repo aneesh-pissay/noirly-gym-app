@@ -8,18 +8,10 @@ import { Text } from '@/components/Text';
 import { exerciseById } from '@/data/exercises';
 import { LEVELS } from '@/data/workouts';
 import { usePlan } from '@/storage/plan';
-import { DarkScreen, useTheme } from '@/theme/theme';
+import { useTheme } from '@/theme/theme';
 import { GUTTER, RADIUS } from '@/theme/tokens';
 
 export function LevelScreen() {
-  return (
-    <DarkScreen>
-      <Content />
-    </DarkScreen>
-  );
-}
-
-function Content() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();

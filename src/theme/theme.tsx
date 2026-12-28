@@ -20,14 +20,4 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** For full-screen moments that are dark in both modes because he fills the screen. */
-export function DarkScreen({ children }: { children: React.ReactNode }) {
-  return (
-    <ThemeContext.Provider value={DARK}>
-      <StatusBar barStyle="light-content" />
-      {children}
-    </ThemeContext.Provider>
-  );
-}
-
 export const useTheme = () => useContext(ThemeContext);

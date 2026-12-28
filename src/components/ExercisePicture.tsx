@@ -5,7 +5,7 @@ import type { Exercise } from '@/data/exercises';
 import { muscleList } from '@/data/muscles';
 import { CLIPS } from '@/data/videos';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
-import { RADIUS, STAGE } from '@/theme/tokens';
+import { useTheme } from '@/theme/theme';
 import { BodyFigure, closeUp, sideFor } from './BodyFigure';
 
 /** Small picture for lists. */
@@ -39,6 +39,7 @@ type StageProps = {
  * Without a video it shows the muscles, never a video of another movement.
  */
 export function Stage({ exercise, height, active = true }: StageProps) {
+  const { dark } = useTheme();
   const reduceMotion = useReduceMotion();
   const [failed, setFailed] = useState<number>();
   const clip = CLIPS[exercise.id];
@@ -55,6 +56,7 @@ export function Stage({ exercise, height, active = true }: StageProps) {
       </View>
     );
   }
+  const video = dark ? clip.dark : clip.light;
   // The still sits under the video, so there is a picture while it loads or if it cannot play.
   // A texture view keeps the video's background the same colour as the page.
   return (
@@ -65,10 +67,10 @@ export function Stage({ exercise, height, active = true }: StageProps) {
       accessibilityLabel={`${exercise.name}, shown in 3D`}
     >
       <Image source={clip.still} style={styles.fill} resizeMode="contain" fadeDuration={0} />
-      {active && !reduceMotion && failed !== clip.video ? (
+      {active && !reduceMotion && failed !== video ? (
         <Video
-          key={exercise.id}
-          source={clip.video}
+          key={video}
+          source={video}
           style={styles.fill}
           resizeMode="contain"
           muted
@@ -76,7 +78,7 @@ export function Stage({ exercise, height, active = true }: StageProps) {
           disableFocus
           shutterColor="transparent"
           viewType={ViewType.TEXTURE}
-          onError={() => setFailed(clip.video)}
+          onError={() => setFailed(video)}
         />
       ) : null}
     </View>
@@ -85,13 +87,10 @@ export function Stage({ exercise, height, active = true }: StageProps) {
 
 const styles = StyleSheet.create({
   thumb: {
-    backgroundColor: STAGE,
-    borderRadius: RADIUS,
-    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stage: { width: '100%', backgroundColor: STAGE },
+  stage: { width: '100%' },
   figures: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 32 },
   fill: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
 });

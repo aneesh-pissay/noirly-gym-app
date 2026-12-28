@@ -35,9 +35,11 @@ test('every video belongs to an exercise and its file and still exist', () => {
   const files = fs.readdirSync(path.join(__dirname, '../../assets/exercises'));
   Object.keys(CLIPS).forEach(id => {
     expect(ids).toContain(id);
-    expect(files).toEqual(expect.arrayContaining([`${id}.mp4`, `${id}-still.webp`]));
+    expect(files).toEqual(
+      expect.arrayContaining([`${id}-dark.mp4`, `${id}-light.mp4`, `${id}-still.webp`]),
+    );
   });
-  expect(files.length).toBe(Object.keys(CLIPS).length * 2);
+  expect(files.length).toBe(Object.keys(CLIPS).length * 3);
 });
 
 test('reps and length read well', () => {
