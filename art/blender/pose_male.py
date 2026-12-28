@@ -61,11 +61,12 @@ def both(c,u,back,side,pole,depth=0):
     return miss
 FRONT=lambda x,z,r=.04:V[(abs(V[:,0]-x)<r)&(abs(V[:,2]-z)<r),1].min()
 # ---- benches: 'flat' has its head end toward +Y; the others lie left to right with their middle at y=ACROSS
-BC={}; ACROSS={'across':-.02,'wrist':-.295,'behind':.90,'sit':.47,'thrust':.55}
+BC={}; PREACH=-.87; ACROSS={'across':-.02,'wrist':-.295,'behind':.90,'sit':.47,'thrust':.55,'dip':.35}
 def bench_for(kind):
     if kind and kind not in BC:
-        c=bpy.data.collections.new('Bench '+kind); sc.collection.children.link(c); e=bench.build_decline(c) if kind=='decline' else bench.build(c,*((35,3) if kind=='prone' else (0,5)))
+        c=bpy.data.collections.new('Bench '+kind); sc.collection.children.link(c); e=bench.build_decline(c) if kind=='decline' else bench.build(c,*{'prone':(35,3),'preacher':(55,3)}.get(kind,(0,5)))
         if kind in('flat','decline'): e.rotation_euler.z=math.pi/2
+        elif kind=='preacher': e.rotation_euler.z=math.pi/2; e.location=(0,PREACH,0)   # he stands behind the raised pad
         elif kind=='prone': e.rotation_euler.z=-math.pi/2   # head end toward -Y: he leans on it face down
         else: e.location=(-.772,ACROSS[kind],0)
         BC[kind]=c; upd()
@@ -110,6 +111,20 @@ def floorarms():   # arms beside him, palms on the floor
 def flat(L,f,inward):   # open hand on the floor, thumb beside the fingers
     fingers(L,(18,24,14),False); f=Vector(f).normalized()
     for i,k in enumerate((.9,.6,.4)): point(f'{N}{L}HandThumb{i+1}',f+Vector(inward)*k+Vector((0,0,(.75,.15,0)[i])))
+TOP=.4745; toes=lambda L: setrot(N+L+'ToeBase',a.bones[N+L+'ToeBase'].matrix_local.to_3x3())   # height of the pads; toes flat
+def lie():
+    place(N+'Hips',Vector((0,.13,.612)),X(-90)@P[N+'Hips'].bone.matrix_local.to_3x3()); turn(N+'Neck',X(-4))
+    for s,L in SIDES: foot(L,(s*.33,-.13,FA[L].z),Matrix.Rotation(rad(s*24),3,'Z')); knee(L,(s*.62,-.75,.95))
+R_=rad(35); PD=Vector((0,-math.cos(R_),math.sin(R_))); PN=Vector((0,math.sin(R_),math.cos(R_))); PQ=Vector((0,-.372,.393))+PN*.0815; PRONE=[]
+def prone():   # chest on the 35 degree pad, feet either side of the seat
+    def body(pos):
+        clear(); place(N+'Hips',pos,X(55)@P[N+'Hips'].bone.matrix_local.to_3x3()); turn(N+'Neck',X(-14))
+        for s,L in SIDES: tiptoe(L,(s*.37,.10,BALL[L].z),38); toes(L); knee(L,(s*.75,-.75,.35))
+    pos=PRONE[0] if PRONE else PQ+PN*.12+PD*.26; body(pos)
+    if not PRONE:
+        k=np.isin(main,('Spine','Spine1','Spine2'))
+        for _ in range(4): C=mesh()[k]; pos=pos+PN*(-.014-((C-np.array(PQ))@np.array(PN)).min()); body(pos)
+        PRONE.append(pos); print('PRONE hips',[round(v,3) for v in pos])
 def run(MOVES,blend,first,full={}):
     """full: {name: frames} for loops whose way back differs; there t runs 0 to 1 once and t=0 is the still picture"""
     def pose(nm,t): clear(); return MOVES[nm][0](t)

@@ -13,11 +13,13 @@ import { GUTTER } from '@/theme/tokens';
 const BENCH: Record<NonNullable<Exercise['bench']>, string> = {
   flat: 'Dumbbells and a flat bench',
   incline: 'Dumbbells and the bench at 30 to 45 degrees',
+  steep: 'Dumbbells and the bench at about 60 degrees',
   decline: 'Dumbbells and the bench on decline',
 };
 const BENCH_ONLY: typeof BENCH = {
   flat: 'A flat bench',
   incline: 'The bench at 30 to 45 degrees',
+  steep: 'The bench at about 60 degrees',
   decline: 'The bench on decline',
 };
 

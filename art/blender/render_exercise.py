@@ -21,6 +21,9 @@ VIEW={'Biceps Curl':((-.75,-1,.12),.97,2.12),'Shoulder Press':((-.45,-1,.05),1.1
  # legs: open male-legs.blend
  'Glute Bridge':(CO,.4,2,'floor'),'Sumo Squat':((-.45,-1,.10),.97,2,'floor'),'Floor Split Squat':((-1,-.5,.10),.97,2,'floor'),'Seated Calf Raise':((-1,-.7,.20),(0,.2,.75),2,'flat'),'Hip Thrust':(CO,(0,.1,.45),2,'thrust'),'Front Squat':((-.8,-1,.10),.97,2,'floor'),
  'Side Lunge':((-.3,-1,.08),.97,2,'floor'),'Single-Leg Calf Raise':((-1,-.6,.08),.97,2,'floor'),'Kickstand Deadlift':((-1,-.5,.12),.97,2,'floor'),
+ # arms: open male-arms.blend
+ 'Cross-Body Curl':((-.45,-1,.08),.97,2,'floor'),'Close-Grip Press':(LOW,(0,.36,.62),1.8,'flat'),'Reverse Curl':((-.6,-1,.10),.97,2,'floor'),'Preacher Curl':((-1,-.7,.25),(0,-.2,.85),2,'preacher'),'One-Arm Extension':((-1,.28,.10),1.1,2,'floor'),
+ 'Bench Dip':((-1,-.6,.22),(0,0,.6),2,'dip'),'Reverse Wrist Curl':((-1,-.8,.40),(0,0,.5),1.7,'wrist'),'Spider Curl':((-1,-.55,.25),.8,2,'prone'),
  'Seated Shoulder Press':((-.8,-1,.22),(0,.22,.86),2.05,'seated'),'Seated Curl':((-.8,-1,.22),(0,.22,.72),1.74,'seated'),'Incline Curl':((-1,-.75,.25),(0,.32,.70),1.72,'recline')}
 frm,mid,scale,*kind=VIEW[nm]; mid=mid if isinstance(mid,tuple) else (0,0,mid)
 for x in bpy.data.collections:
@@ -39,7 +42,7 @@ if kind:   # fit the whole movement, bench and dumbbells into the square with a 
     lo=Vector((min(p.x for p in pts),min(p.y for p in pts))); hi=Vector((max(p.x for p in pts),max(p.y for p in pts))); m=(lo+hi)/2; c.location=c.matrix_world@Vector((m.x,m.y,0)); c.data.ortho_scale=max(hi-lo)*1.07; print('FIT',nm,round(c.data.ortho_scale,2))
 # strong edge lights: his hair and the dumbbells are nearly as dark as the app's card
 edge=.3 if frm[1]>0 else 1   # seen from behind they would wash his skin out
-if kind and (kind[0] in('across','behind','sit','thrust') or nm in('Seated Calf Raise','Bench Leg Pull-In','Decline Crunch')):   # from this side the back lights shine white on the smooth pad
+if kind and (kind[0] in('across','behind','sit','thrust','dip','preacher') or nm in('Reverse Wrist Curl','Seated Calf Raise','Bench Leg Pull-In','Decline Crunch')):   # from this side the back lights shine white on the smooth pad
     for m in bpy.data.materials:
         if m.name.startswith('Vinyl'):
             b=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')

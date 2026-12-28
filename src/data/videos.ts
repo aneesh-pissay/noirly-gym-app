@@ -335,4 +335,44 @@ export const CLIPS: Record<string, Clip> = {
     light: require('@/assets/exercises/kickstand-deadlift-light.mp4'),
     still: require('@/assets/exercises/kickstand-deadlift-still.webp'),
   },
+  'cross-body-curl': {
+    dark: require('@/assets/exercises/cross-body-curl-dark.mp4'),
+    light: require('@/assets/exercises/cross-body-curl-light.mp4'),
+    still: require('@/assets/exercises/cross-body-curl-still.webp'),
+  },
+  'close-grip-press': {
+    dark: require('@/assets/exercises/close-grip-press-dark.mp4'),
+    light: require('@/assets/exercises/close-grip-press-light.mp4'),
+    still: require('@/assets/exercises/close-grip-press-still.webp'),
+  },
+  'reverse-curl': {
+    dark: require('@/assets/exercises/reverse-curl-dark.mp4'),
+    light: require('@/assets/exercises/reverse-curl-light.mp4'),
+    still: require('@/assets/exercises/reverse-curl-still.webp'),
+  },
+  'preacher-curl': {
+    dark: require('@/assets/exercises/preacher-curl-dark.mp4'),
+    light: require('@/assets/exercises/preacher-curl-light.mp4'),
+    still: require('@/assets/exercises/preacher-curl-still.webp'),
+  },
+  'one-arm-extension': {
+    dark: require('@/assets/exercises/one-arm-extension-dark.mp4'),
+    light: require('@/assets/exercises/one-arm-extension-light.mp4'),
+    still: require('@/assets/exercises/one-arm-extension-still.webp'),
+  },
+  'bench-dip': {
+    dark: require('@/assets/exercises/bench-dip-dark.mp4'),
+    light: require('@/assets/exercises/bench-dip-light.mp4'),
+    still: require('@/assets/exercises/bench-dip-still.webp'),
+  },
+  'reverse-wrist-curl': {
+    dark: require('@/assets/exercises/reverse-wrist-curl-dark.mp4'),
+    light: require('@/assets/exercises/reverse-wrist-curl-light.mp4'),
+    still: require('@/assets/exercises/reverse-wrist-curl-still.webp'),
+  },
+  'spider-curl': {
+    dark: require('@/assets/exercises/spider-curl-dark.mp4'),
+    light: require('@/assets/exercises/spider-curl-light.mp4'),
+    still: require('@/assets/exercises/spider-curl-still.webp'),
+  },
 };

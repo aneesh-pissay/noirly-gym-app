@@ -3,11 +3,6 @@ The advanced exercises. Dev mode draws <work>/<OUT>.png (ONLY=a,b picks some); -
 male-adv.blend (check with check_floor.py, render with render_exercise.py)."""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pose_male import *
-TOP=.4745; toes=lambda L: setrot(N+L+'ToeBase',a.bones[N+L+'ToeBase'].matrix_local.to_3x3())
-SH=lambda L:P[N+L+'Arm'].matrix.translation.copy()
-def lie():
-    place(N+'Hips',Vector((0,.13,.612)),X(-90)@P[N+'Hips'].bone.matrix_local.to_3x3()); turn(N+'Neck',X(-4))
-    for s,L in SIDES: foot(L,(s*.33,-.13,FA[L].z),Matrix.Rotation(rad(s*24),3,'Z')); knee(L,(s*.62,-.75,.95))
 # ---- there and back: t runs 0 to 1 and back; t=1 is the still picture
 def split(t):   # top of the left foot on the bench behind him
     hips(.215+.17*t,-.032-.29*t,6*t); foot('Left',(.20,.745,TOP+.052),X(150)); knee('Left',(.22,-.2,-.6)); knee('Right',(-.26,-.60,.60)); arms((.36+.10*t,-.03,-1),(.18+.08*t,-.06,-1),(-1,0,0))
@@ -18,16 +13,6 @@ def oneleg(t):   # tips over the right leg, left leg goes back in line with his 
     hips(.10*t,-.035*t-.006,76*t,-.045); turn(N+'Spine2',X(3*t)); turn(N+'Neck',X(-24*t)); foot('Right',(-.135,FA['Right'].y,FA['Right'].z)); knee('Right',(-.17,-.6,.6)); upd()
     th=rad(4+76*t); h=P[N+'LeftUpLeg'].matrix.translation.copy(); d=Vector((.05,math.sin(th),-math.cos(th))).normalized(); foot('Left',h+d*(.63+.123*ease(t*1.7)),X(math.degrees(th)*1.12+6)); knee('Left',h+d*.35+Vector((.05,-math.cos(th),-math.sin(th)))*.6)
     for s,L in SIDES: g=Vector((s*.185-.03,-.263,.80)).lerp(SH(L)+Vector((0,-.01,-.555)),ease(t*1.6)); reach(L,g,(0,.05,-1),(0,1,0),(s,.6,0)); grip(L)
-R_=rad(35); PD=Vector((0,-math.cos(R_),math.sin(R_))); PN=Vector((0,math.sin(R_),math.cos(R_))); PQ=Vector((0,-.372,.393))+PN*.0815; PRONE=[]
-def prone():   # chest on the 35 degree pad, feet either side of the seat
-    def body(pos):
-        clear(); place(N+'Hips',pos,X(55)@P[N+'Hips'].bone.matrix_local.to_3x3()); turn(N+'Neck',X(-14))
-        for s,L in SIDES: tiptoe(L,(s*.37,.10,BALL[L].z),38); toes(L); knee(L,(s*.75,-.75,.35))
-    pos=PRONE[0] if PRONE else PQ+PN*.12+PD*.26; body(pos)
-    if not PRONE:
-        k=np.isin(main,('Spine','Spine1','Spine2'))
-        for _ in range(4): C=mesh()[k]; pos=pos+PN*(-.014-((C-np.array(PQ))@np.array(PN)).min()); body(pos)
-        PRONE.append(pos); print('PRONE hips',[round(v,3) for v in pos])
 def irow(t):
     prone()
     for s,L in SIDES: sh=SH(L); lo=sh+Vector((s*.055,0,-.560)); hi=sh+Vector((s*.075,.235,-.215)); reach(L,lo.lerp(hi,t)+Vector((0,-.02,-.02))*math.sin(math.pi*t),(0,-.10*t,-1),(-s,0,0),(s*.3,1,.45)); grip(L)

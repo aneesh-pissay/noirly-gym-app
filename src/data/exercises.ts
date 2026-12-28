@@ -34,7 +34,7 @@ export type Exercise = {
   /** Done without dumbbells. */
   bodyweight?: true;
   /** What to set up besides the dumbbells. */
-  bench?: 'flat' | 'incline' | 'decline';
+  bench?: 'flat' | 'incline' | 'steep' | 'decline';
   /** Reps count for each arm or leg. */
   perSide?: 'arm' | 'leg' | 'side';
   /** Reps, when the level's usual number does not suit it. */
@@ -967,6 +967,123 @@ export const EXERCISES: Exercise[] = [
       'Push your hips forward to stand up. Finish one leg, then switch.',
     ],
     cue: 'Keep almost all your weight on your front foot.',
+  },
+
+  // More for arms
+  {
+    id: 'cross-body-curl',
+    name: 'Cross-body curl',
+    level: 'beginner',
+    area: 'Biceps',
+    muscles: ['biceps', 'forearms'],
+    perSide: 'arm',
+    steps: [
+      'Stand tall with a dumbbell in each hand and your palms facing in.',
+      'Curl one dumbbell across your body toward the opposite shoulder.',
+      'Lower it slowly. Finish one arm, then switch.',
+    ],
+    cue: 'Keep your upper arm still and your body facing forward.',
+  },
+  {
+    id: 'close-grip-press',
+    name: 'Close-grip press',
+    level: 'beginner',
+    area: 'Triceps',
+    muscles: ['triceps', 'chest'],
+    bench: 'flat',
+    steps: [
+      'Lie on the bench and hold the dumbbells side by side over your chest, palms facing each other.',
+      'Lower them to your chest with your elbows close to your ribs.',
+      'Press them straight up until your arms are straight.',
+    ],
+    cue: 'Keep the dumbbells close together the whole time.',
+  },
+  {
+    id: 'reverse-curl',
+    name: 'Reverse curl',
+    level: 'intermediate',
+    area: 'Forearms',
+    muscles: ['forearms', 'biceps'],
+    steps: [
+      'Stand tall and hold the dumbbells in front of your thighs with your palms facing back.',
+      'Curl them up with your palms facing down.',
+      'Stop at chest height, then lower slowly.',
+    ],
+    cue: 'Keep your wrists straight. Use less weight than for a normal curl.',
+  },
+  {
+    id: 'preacher-curl',
+    name: 'One-arm curl over the bench',
+    level: 'intermediate',
+    area: 'Biceps',
+    muscles: ['biceps'],
+    bench: 'steep',
+    perSide: 'arm',
+    steps: [
+      'Set the bench steep, stand behind it and rest the back of your upper arm over the top of the pad.',
+      'Lower the dumbbell until your arm is almost straight.',
+      'Curl it back up. Finish one arm, then switch.',
+    ],
+    cue: 'Keep your upper arm on the pad and lower slowly.',
+  },
+  {
+    id: 'one-arm-extension',
+    name: 'One-arm overhead extension',
+    level: 'intermediate',
+    area: 'Triceps',
+    muscles: ['triceps'],
+    perSide: 'arm',
+    steps: [
+      'Stand tall and hold one dumbbell straight up over your shoulder.',
+      'Bend your elbow and lower the dumbbell behind your head.',
+      'Straighten your arm again. Finish one arm, then switch.',
+    ],
+    cue: 'Keep your elbow pointing up and your ribs down.',
+  },
+  {
+    id: 'bench-dip',
+    name: 'Bench dip',
+    level: 'intermediate',
+    area: 'Triceps',
+    muscles: ['triceps', 'chest', 'frontDelts'],
+    bodyweight: true,
+    bench: 'flat',
+    reps: 12,
+    steps: [
+      'Sit on the side of the bench, hold the edge beside your hips and slide your hips off the front.',
+      'Bend your elbows and lower your hips until your upper arms are about level with the floor.',
+      'Push through your hands until your arms are straight.',
+    ],
+    cue: 'Keep your back close to the bench. Stop if your shoulders hurt.',
+  },
+  {
+    id: 'reverse-wrist-curl',
+    name: 'Reverse wrist curl',
+    level: 'intermediate',
+    area: 'Forearms',
+    muscles: ['forearms'],
+    bench: 'flat',
+    reps: 15,
+    steps: [
+      'Kneel beside the bench with your forearms on the pad, palms down and hands past the edge.',
+      'Let your wrists bend down under the weight.',
+      'Lift the backs of your hands as far as they go, then lower slowly.',
+    ],
+    cue: 'Use a lighter weight than for the wrist curl.',
+  },
+  {
+    id: 'spider-curl',
+    name: 'Spider curl',
+    level: 'advanced',
+    area: 'Biceps',
+    muscles: ['biceps'],
+    bench: 'incline',
+    steps: [
+      'Lie face down on an incline bench with your arms hanging straight down, palms forward.',
+      'Curl the dumbbells up without moving your upper arms.',
+      'Squeeze at the top, then lower slowly until your arms are straight.',
+    ],
+    cue: 'Keep your upper arms pointing at the floor.',
   },
 ];
 

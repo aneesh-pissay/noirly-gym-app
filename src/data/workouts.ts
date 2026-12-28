@@ -258,7 +258,7 @@ export const WORKOUTS: Workout[] = [
     id: 'beginner-arms',
     level: 'beginner',
     type: 'arms',
-    name: 'Arms',
+    name: 'Arms A',
     exercises: ['biceps-curl', 'overhead-extension', 'hammer-curl', 'seated-curl'],
   },
   {
@@ -335,7 +335,7 @@ export const WORKOUTS: Workout[] = [
     id: 'intermediate-arms',
     level: 'intermediate',
     type: 'arms',
-    name: 'Arms',
+    name: 'Arms A',
     exercises: ['incline-curl', 'lying-extension', 'concentration-curl', 'kickback', 'wrist-curl'],
   },
   {
@@ -377,7 +377,7 @@ export const WORKOUTS: Workout[] = [
     id: 'advanced-arms',
     level: 'advanced',
     type: 'arms',
-    name: 'Arms',
+    name: 'Arms A',
     exercises: ['lying-extension', 'incline-curl', 'tate-press', 'zottman-curl', 'wrist-curl'],
   },
   {
@@ -429,6 +429,39 @@ export const WORKOUTS: Workout[] = [
       'hip-thrust',
       'side-lunge',
       'single-leg-calf-raise',
+    ],
+  },
+  {
+    id: 'beginner-arms-b',
+    level: 'beginner',
+    type: 'arms',
+    name: 'Arms B',
+    exercises: ['close-grip-press', 'cross-body-curl', 'overhead-extension', 'hammer-curl'],
+  },
+  {
+    id: 'intermediate-arms-b',
+    level: 'intermediate',
+    type: 'arms',
+    name: 'Arms B',
+    exercises: [
+      'bench-dip',
+      'preacher-curl',
+      'one-arm-extension',
+      'reverse-curl',
+      'reverse-wrist-curl',
+    ],
+  },
+  {
+    id: 'advanced-arms-b',
+    level: 'advanced',
+    type: 'arms',
+    name: 'Arms B',
+    exercises: [
+      'close-grip-press',
+      'spider-curl',
+      'one-arm-extension',
+      'reverse-curl',
+      'reverse-wrist-curl',
     ],
   },
 ];
