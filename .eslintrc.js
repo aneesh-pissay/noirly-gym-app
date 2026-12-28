@@ -3,12 +3,7 @@ const offlineMessage = 'Noirly Gym is fully offline: no network APIs are allowed
 module.exports = {
   root: true,
   extends: '@react-native',
-  ignorePatterns: [
-    'node_modules/',
-    'android/',
-    'ios/',
-    'coverage/',
-  ],
+  ignorePatterns: ['node_modules/', 'android/', 'ios/', 'coverage/'],
   rules: {
     'no-restricted-globals': [
       'error',
