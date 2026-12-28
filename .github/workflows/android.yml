@@ -3,7 +3,7 @@ name: Android
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: ['**']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # A pull request from this repo is already built by its push; only forks need a run of their own.
   checks:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -118,18 +120,19 @@ jobs:
           retention-days: 30
 
   publish:
-    # Puts the release APK and AAB on a GitHub release so they can be downloaded without
-    # signing in to Actions. Test-signed builds are prereleases; a build signed with the real
+    # Puts the release APK on a GitHub release so it can be downloaded without signing in to
+    # Actions. The AAB is only for the Play Store and stays in the run's artifact. Test-signed builds are prereleases; a build signed with the real
     # keystore from main is a full release.
     runs-on: ubuntu-latest
     needs: release
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name != 'pull_request'
     permissions:
       contents: write
     env:
       HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
       GH_TOKEN: ${{ github.token }}
-      TARGET_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      TARGET_SHA: ${{ github.sha }}
+      BRANCH: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -146,14 +149,12 @@ jobs:
           tag="v${version}-build.${build}"
           if [ "$HAS_KEYSTORE" = "true" ]; then signing="signed with the release key"; else signing="test-signed with the debug key"; fi
           apk=$(find dist -name '*.apk' | head -n 1)
-          aab=$(find dist -name '*.aab' | head -n 1)
           cp "$apk" "noirly-gym-${version}-build${build}.apk"
-          cp "$aab" "noirly-gym-${version}-build${build}.aab"
           cat > notes.md <<NOTES
           Noirly Gym ${version}, build ${build}, ${signing}.
 
           Install on Android: download \`noirly-gym-${version}-build${build}.apk\` on the phone and open it.
-          The \`.aab\` file is for the Play Store.
+          Built from the branch ${BRANCH}.
 
           Commit: ${TARGET_SHA}
           NOTES
@@ -161,7 +162,6 @@ jobs:
           if [ "$HAS_KEYSTORE" = "true" ] && [ "${{ github.ref }}" = "refs/heads/main" ] && [ "${{ github.event_name }}" = "push" ]; then flags=(--latest); fi
           gh release create "$tag" \
             "noirly-gym-${version}-build${build}.apk" \
-            "noirly-gym-${version}-build${build}.aab" \
             --repo "${{ github.repository }}" \
             --target "$TARGET_SHA" \
             --title "Noirly Gym ${version} (build ${build})" \

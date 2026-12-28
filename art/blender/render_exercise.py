@@ -1,0 +1,39 @@
+"""blender -b male-rigged.blend -P render_exercise.py -- "<action>" <out folder>
+Transparent frames of one exercise loop. The second half of each loop mirrors the first, so only frames 1-31 are rendered."""
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from common import *
+nm,out=sys.argv[-2:]
+LOW=(-1,-.85,.42)
+VIEW={'Biceps Curl':((-.75,-1,.12),.97,2.12),'Shoulder Press':((-.45,-1,.05),1.14,2.52),'Dumbbell Squat':((-1,-.8,.10),.97,2.12),
+ # bench work: open male-bench.blend
+ 'Bench Press':(LOW,(0,.36,.62),1.72,'flat'),'Dumbbell Fly':(LOW,(0,.36,.62),1.86,'flat'),'Incline Press':(LOW,(0,.34,.78),1.86,'incline'),'Incline Fly':(LOW,(0,.34,.78),1.90,'incline'),'Decline Press':(LOW,(0,.42,.60),1.80,'decline'),'Decline Fly':(LOW,(0,.42,.60),1.92,'decline'),
+ # on his feet: open male-floor.blend
+ 'Goblet Squat':((-.8,-1,.12),.97,2,'floor'),'Romanian Deadlift':((-1,-.55,.1),.97,2,'floor'),'Calf Raise':((-1,-.6,.08),.97,2,'floor'),'One-Arm Row':((-1,-.6,.14),.8,2,'floor'),'Shrug':((-.45,-1,.06),.97,2,'floor'),'Side Raise':((-.45,-1,.06),.97,2,'floor'),'Hammer Curl':((-.75,-1,.12),.97,2,'floor'),'Overhead Extension':((-1,.28,.10),1.1,2,'floor'),'Side Bend':((-.3,-1,.05),.97,2,'floor'),
+ # intermediate: open male-mid.blend
+ 'Lunge':((-1,-.5,.10),.97,2,'floor'),'Step-Up':((-1,-.75,.18),1.1,2.5,'across'),'Bent-Over Row':((-1,-.6,.14),.8,2,'floor'),'Front Raise':((-1,-.7,.10),.97,2,'floor'),'Rear Raise':((-.7,-1,.16),.8,2,'floor'),'Kickback':((-1,-.55,.12),.8,2,'floor'),
+ 'Pullover':(LOW,(0,.36,.62),1.8,'flat'),'Lying Extension':(LOW,(0,.36,.62),1.8,'flat'),'Arnold Press':((-.8,-1,.22),(0,.22,.86),2,'flat'),'Concentration Curl':((-.7,-1,.20),(0,.22,.72),2,'flat'),'Wrist Curl':((-1,-.8,.40),(0,0,.5),1.7,'wrist'),
+ # advanced: open male-adv.blend
+ 'Split Squat':((-1,-.6,.14),.97,2,'behind'),'Single-Leg Squat':((-1,-.6,.14),.97,2,'sit'),'Single-Leg Deadlift':((-1,-.5,.12),.97,2,'floor'),'Incline Row':((-1,-.55,.25),.8,2,'prone'),'Incline Y-Raise':((-1,-.55,.25),.8,2,'prone'),'Push Press':((-.45,-1,.05),1.1,2.5,'floor'),'Zottman Curl':((-.45,-1,.08),.97,2,'floor'),
+ 'Tate Press':((-.8,-1,.55),(0,.36,.62),1.8,'flat'),'Clean':((-1,-.6,.12),.97,2,'floor'),'One-Arm Snatch':((-.8,-1,.10),1.1,2.5,'floor'),'Burpee':((-1,-.45,.18),.9,2,'floor'),
+ 'Seated Shoulder Press':((-.8,-1,.22),(0,.22,.86),2.05,'seated'),'Seated Curl':((-.8,-1,.22),(0,.22,.72),1.74,'seated'),'Incline Curl':((-1,-.75,.25),(0,.32,.70),1.72,'recline')}
+frm,mid,scale,*kind=VIEW[nm]; mid=mid if isinstance(mid,tuple) else (0,0,mid)
+for x in bpy.data.collections:
+    if x.name.startswith('Bench '): x.hide_render=x.hide_viewport=x.name!='Bench '+(kind or [''])[0]
+A=bpy.data.objects['Male rig']; act=bpy.data.actions[nm]; A.animation_data.action=act; A.animation_data.action_slot=act.slots[0]
+for n in('Left','Right','Prop') if 'dumbbells' in act else ():
+    for x in bpy.data.objects['Dumbbell '+n].children_recursive: x.hide_render=x.hide_viewport=n not in act['dumbbells'].split(',')
+sc=bpy.context.scene; c=sc.camera; c.location=Vector(mid)+Vector(frm).normalized()*8; aim(c,mid); c.data.type='ORTHO'; c.data.ortho_scale=scale
+if kind:   # fit the whole movement, bench and dumbbells into the square with a small margin
+    c.rotation_mode='XYZ'; bpy.context.view_layer.update(); inv=c.matrix_world.inverted(); pts=[]
+    for f in range(1,act.get('frames',31)+1,5):
+        sc.frame_set(f); dg=bpy.context.evaluated_depsgraph_get()
+        for x in sc.objects:
+            if x.type!='MESH' or x.is_shadow_catcher or any(u.hide_render for u in x.users_collection) or x.hide_render: continue
+            e=x.evaluated_get(dg); pts+=[(inv@e.matrix_world@v.co).to_2d() for v in list(e.data.vertices)[::7 if len(e.data.vertices)>2000 else 1]]
+    lo=Vector((min(p.x for p in pts),min(p.y for p in pts))); hi=Vector((max(p.x for p in pts),max(p.y for p in pts))); m=(lo+hi)/2; c.location=c.matrix_world@Vector((m.x,m.y,0)); c.data.ortho_scale=max(hi-lo)*1.07; print('FIT',nm,round(c.data.ortho_scale,2))
+# strong edge lights: his hair and the dumbbells are nearly as dark as the app's card
+edge=.3 if frm[1]>0 else 1   # seen from behind they would wash his skin out
+area('Edge L',(-3,2.6,2.8),(0,0,1.1),1.6,260*edge); area('Edge R',(3,2.2,2.4),(0,0,1.0),1.6,220*edge)
+sc.render.resolution_x=sc.render.resolution_y=720; sc.render.resolution_percentage=100; sc.cycles.samples=24; sc.render.use_persistent_data=True; sc.render.film_transparent=True
+sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGBA'; sc.frame_start,sc.frame_end,sc.frame_step=1,act.get('frames',31),int(os.environ.get('STEP',1))
+sc.render.filepath=os.path.join(out,'f_'); bpy.ops.render.render(animation=True)

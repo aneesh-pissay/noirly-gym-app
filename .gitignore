@@ -73,3 +73,21 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# App builds: CI puts the APK on the GitHub release page
+*.apk
+*.aab
+*.apks
+*.jks
+
+# Large 3D work files. Only the small scripts that make them are kept.
+/art/*
+!/art/blender/
+/art/blender/*
+!/art/blender/*.py
+!/art/blender/*.sh
+*.blend
+*.blend1
+
+# Reference pictures that may not be shared (CC BY-NC)
+/repdb-preview/

@@ -6,8 +6,8 @@ both network permissions if a library adds them.
 
 ## What CI builds
 
-The `release` job in `.github/workflows/android.yml` runs on every pull request, on pushes to
-`main` and on demand (Actions → Android → Run workflow). It builds, for all CPU architectures:
+The `release` job in `.github/workflows/android.yml` runs on every push to any branch and on
+demand (Actions → Android → Run workflow). It builds, for all CPU architectures:
 
 - `app-release.apk`: install directly on a phone.
 - `app-release.aab`: upload to Google Play.
@@ -18,9 +18,9 @@ uploads `noirly-gym-release-test-signed`. That APK installs on any phone for tes
 won't accept the AAB. Android won't update an app signed with one key by an APK signed with
 another, so uninstall the test-signed app before installing the first properly signed build.
 
-After the build passes, the `publish` job puts both files on a GitHub release tagged
+After the build passes, the `publish` job puts the APK on a GitHub release tagged
 `v<version>-build.<run number>` (Releases on the repo page), named
-`noirly-gym-<version>-build<run number>.apk` and `.aab`. Test-signed builds are marked as
+`noirly-gym-<version>-build<run number>.apk`. The AAB stays in the run's artifact on the Actions page. Test-signed builds are marked as
 prereleases. A build signed with the real key from a push to `main` is published as the latest
 release. Pull requests from forks don't publish.
 
