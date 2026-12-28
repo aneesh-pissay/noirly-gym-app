@@ -167,7 +167,7 @@ export const WORKOUTS: Workout[] = [
     id: 'advanced-legs',
     level: 'advanced',
     type: 'legs',
-    name: 'Legs',
+    name: 'Legs A',
     exercises: [
       'squat',
       'split-squat',
@@ -216,7 +216,7 @@ export const WORKOUTS: Workout[] = [
     id: 'beginner-legs',
     level: 'beginner',
     type: 'legs',
-    name: 'Legs',
+    name: 'Legs A',
     exercises: ['goblet-squat', 'romanian-deadlift', 'squat', 'calf-raise'],
   },
   {
@@ -279,7 +279,7 @@ export const WORKOUTS: Workout[] = [
     id: 'intermediate-legs',
     level: 'intermediate',
     type: 'legs',
-    name: 'Legs',
+    name: 'Legs A',
     exercises: ['goblet-squat', 'lunge', 'romanian-deadlift', 'step-up', 'calf-raise'],
   },
   {
@@ -403,6 +403,33 @@ export const WORKOUTS: Workout[] = [
     name: 'Core',
     restSec: 45,
     exercises: ['decline-crunch', 'bench-leg-pull-in', 'russian-twist', 'v-up', 'side-plank'],
+  },
+  {
+    id: 'beginner-legs-b',
+    level: 'beginner',
+    type: 'legs',
+    name: 'Legs B',
+    exercises: ['sumo-squat', 'floor-split-squat', 'glute-bridge', 'seated-calf-raise'],
+  },
+  {
+    id: 'intermediate-legs-b',
+    level: 'intermediate',
+    type: 'legs',
+    name: 'Legs B',
+    exercises: ['front-squat', 'hip-thrust', 'side-lunge', 'single-leg-calf-raise'],
+  },
+  {
+    id: 'advanced-legs-b',
+    level: 'advanced',
+    type: 'legs',
+    name: 'Legs B',
+    exercises: [
+      'front-squat',
+      'kickstand-deadlift',
+      'hip-thrust',
+      'side-lunge',
+      'single-leg-calf-raise',
+    ],
   },
 ];
 

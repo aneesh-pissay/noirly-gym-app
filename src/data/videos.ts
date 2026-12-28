@@ -290,4 +290,49 @@ export const CLIPS: Record<string, Clip> = {
     light: require('@/assets/exercises/v-up-light.mp4'),
     still: require('@/assets/exercises/v-up-still.webp'),
   },
+  'glute-bridge': {
+    dark: require('@/assets/exercises/glute-bridge-dark.mp4'),
+    light: require('@/assets/exercises/glute-bridge-light.mp4'),
+    still: require('@/assets/exercises/glute-bridge-still.webp'),
+  },
+  'sumo-squat': {
+    dark: require('@/assets/exercises/sumo-squat-dark.mp4'),
+    light: require('@/assets/exercises/sumo-squat-light.mp4'),
+    still: require('@/assets/exercises/sumo-squat-still.webp'),
+  },
+  'floor-split-squat': {
+    dark: require('@/assets/exercises/floor-split-squat-dark.mp4'),
+    light: require('@/assets/exercises/floor-split-squat-light.mp4'),
+    still: require('@/assets/exercises/floor-split-squat-still.webp'),
+  },
+  'seated-calf-raise': {
+    dark: require('@/assets/exercises/seated-calf-raise-dark.mp4'),
+    light: require('@/assets/exercises/seated-calf-raise-light.mp4'),
+    still: require('@/assets/exercises/seated-calf-raise-still.webp'),
+  },
+  'hip-thrust': {
+    dark: require('@/assets/exercises/hip-thrust-dark.mp4'),
+    light: require('@/assets/exercises/hip-thrust-light.mp4'),
+    still: require('@/assets/exercises/hip-thrust-still.webp'),
+  },
+  'front-squat': {
+    dark: require('@/assets/exercises/front-squat-dark.mp4'),
+    light: require('@/assets/exercises/front-squat-light.mp4'),
+    still: require('@/assets/exercises/front-squat-still.webp'),
+  },
+  'side-lunge': {
+    dark: require('@/assets/exercises/side-lunge-dark.mp4'),
+    light: require('@/assets/exercises/side-lunge-light.mp4'),
+    still: require('@/assets/exercises/side-lunge-still.webp'),
+  },
+  'single-leg-calf-raise': {
+    dark: require('@/assets/exercises/single-leg-calf-raise-dark.mp4'),
+    light: require('@/assets/exercises/single-leg-calf-raise-light.mp4'),
+    still: require('@/assets/exercises/single-leg-calf-raise-still.webp'),
+  },
+  'kickstand-deadlift': {
+    dark: require('@/assets/exercises/kickstand-deadlift-dark.mp4'),
+    light: require('@/assets/exercises/kickstand-deadlift-light.mp4'),
+    still: require('@/assets/exercises/kickstand-deadlift-still.webp'),
+  },
 };

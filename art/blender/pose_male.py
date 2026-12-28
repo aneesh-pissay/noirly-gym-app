@@ -61,7 +61,7 @@ def both(c,u,back,side,pole,depth=0):
     return miss
 FRONT=lambda x,z,r=.04:V[(abs(V[:,0]-x)<r)&(abs(V[:,2]-z)<r),1].min()
 # ---- benches: 'flat' has its head end toward +Y; the others lie left to right with their middle at y=ACROSS
-BC={}; ACROSS={'across':-.02,'wrist':-.295,'behind':.90,'sit':.47}
+BC={}; ACROSS={'across':-.02,'wrist':-.295,'behind':.90,'sit':.47,'thrust':.55}
 def bench_for(kind):
     if kind and kind not in BC:
         c=bpy.data.collections.new('Bench '+kind); sc.collection.children.link(c); e=bench.build_decline(c) if kind=='decline' else bench.build(c,*((35,3) if kind=='prone' else (0,5)))
@@ -85,6 +85,31 @@ def track(p,*keys):
     for (a_,x),(b_,y) in zip(keys,keys[1:]):
         if a_<=p<=b_: k=ease((p-a_)/(b_-a_)); return x+(y-x)*k
     return keys[-1][1]
+# ---- lying and sitting. Angles are turns about X: 0 is how he stands, -90 is flat on his back with his head toward +Y, 90 is face down
+HR=P[N+'Hips'].bone.matrix_local.to_3x3(); H0=P[N+'Hips'].bone.head_local.copy(); BACK=np.isin(main,('Hips','Spine','Spine1','Spine2','LeftShoulder','RightShoulder')); REST={}
+SH=lambda L:P[N+L+'Arm'].matrix.translation.copy(); D=lambda th,x=0:Vector((x,math.sin(rad(th)),-math.cos(rad(th)))).normalized()
+def curl(*k):   # rounds the back, from the waist up to the neck
+    for n,d in zip(('Spine','Spine1','Spine2','Neck'),k): turn(N+n,X(d))
+def settle(key,y,pitch,curls=(),z=.137,press=.006,n=Vector((0,0,1)),q=Vector()):
+    """puts his back or seat on the floor (or on the pad through q with normal n)"""
+    pos=REST.get(key)
+    def body(p):
+        for n_ in('Spine','Spine1','Spine2','Neck'): P[N+n_].matrix_basis=Matrix()
+        place(N+'Hips',p,X(pitch)@HR); curl(*curls)
+    if pos is None:
+        pos=Vector((0,y,z)); body(pos)
+        for _ in range(3): pos=pos+n*(-press-((mesh()[BACK]-np.array(q))@np.array(n)).min()); body(pos)
+        REST[key]=pos
+    else: body(pos)
+def leg(L,th,sh,pt=12,x=.10):   # thigh and shin angles; pt points the toes
+    s=1 if L=='Left' else -1; upd(); h=P[N+L+'UpLeg'].matrix.translation.copy(); k=h+D(th,s*x)*.327; foot(L,k+D(sh,s*x*.6)*.43,X(sh+pt)); knee(L,k+Vector((s*.05,-math.cos(rad(th)),-math.sin(rad(th))))*.5)
+def floorarms():   # arms beside him, palms on the floor
+    m=[]
+    for s,L in SIDES: h=SH(L); m.append(reach(L,(s*.36,h.y-.51,.054),(s*.06,-1,0),(0,0,-1),(s,.1,.35),'mc')); flat(L,(s*.06,-1,0),(-s,0,0))
+    return [round(v) for v in m]
+def flat(L,f,inward):   # open hand on the floor, thumb beside the fingers
+    fingers(L,(18,24,14),False); f=Vector(f).normalized()
+    for i,k in enumerate((.9,.6,.4)): point(f'{N}{L}HandThumb{i+1}',f+Vector(inward)*k+Vector((0,0,(.75,.15,0)[i])))
 def run(MOVES,blend,first,full={}):
     """full: {name: frames} for loops whose way back differs; there t runs 0 to 1 once and t=0 is the still picture"""
     def pose(nm,t): clear(); return MOVES[nm][0](t)
