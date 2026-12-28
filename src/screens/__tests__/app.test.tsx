@@ -26,6 +26,17 @@ test('first run asks for a level, then opens its next workout', async () => {
   expect(screen.getByText('Lying extension')).toBeTruthy();
 });
 
+test('a type can be picked, and doing it leaves the plan where it was', async () => {
+  usePlan.setState({ level: 'beginner' });
+  await render(<App />);
+  await press(screen.getByTestId('type-arms'));
+  expect(screen.getByText('Beginner workout')).toBeTruthy();
+  await press(screen.getByTestId('open-next'));
+  expect(screen.getByText('Seated curl')).toBeTruthy();
+  usePlan.getState().finish('beginner', 'beginner-arms');
+  expect(usePlan.getState().next.beginner).toBeUndefined();
+});
+
 test('player: rest runs out by itself, leaving asks first, finishing moves the plan on', async () => {
   const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
   usePlan.setState({ level: 'beginner' });

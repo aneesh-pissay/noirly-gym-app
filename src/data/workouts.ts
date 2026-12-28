@@ -1,6 +1,35 @@
 import { exerciseById, type Exercise, type Level } from './exercises';
 
-export type Workout = { id: string; level: Level; name: string; exercises: string[] };
+export type WorkoutType =
+  | 'full'
+  | 'upper'
+  | 'legs'
+  | 'push'
+  | 'pull'
+  | 'chest'
+  | 'back'
+  | 'shoulders'
+  | 'arms';
+
+export const TYPES: { id: WorkoutType; name: string }[] = [
+  { id: 'full', name: 'Full body' },
+  { id: 'upper', name: 'Upper body' },
+  { id: 'legs', name: 'Legs' },
+  { id: 'push', name: 'Push' },
+  { id: 'pull', name: 'Pull' },
+  { id: 'chest', name: 'Chest' },
+  { id: 'back', name: 'Back' },
+  { id: 'shoulders', name: 'Shoulders' },
+  { id: 'arms', name: 'Arms' },
+];
+
+export type Workout = {
+  id: string;
+  level: Level;
+  type: WorkoutType;
+  name: string;
+  exercises: string[];
+};
 
 export type LevelInfo = {
   id: Level;
@@ -49,12 +78,14 @@ export const WORKOUTS: Workout[] = [
   {
     id: 'beginner-a',
     level: 'beginner',
+    type: 'full',
     name: 'Full body A',
     exercises: ['squat', 'bench-press', 'one-arm-row', 'side-raise', 'biceps-curl', 'calf-raise'],
   },
   {
     id: 'beginner-b',
     level: 'beginner',
+    type: 'full',
     name: 'Full body B',
     exercises: [
       'seated-press',
@@ -68,6 +99,7 @@ export const WORKOUTS: Workout[] = [
   {
     id: 'beginner-c',
     level: 'beginner',
+    type: 'full',
     name: 'Full body C',
     exercises: [
       'incline-press',
@@ -81,6 +113,7 @@ export const WORKOUTS: Workout[] = [
   {
     id: 'intermediate-a',
     level: 'intermediate',
+    type: 'full',
     name: 'Full body A',
     exercises: [
       'decline-press',
@@ -94,12 +127,14 @@ export const WORKOUTS: Workout[] = [
   {
     id: 'intermediate-b',
     level: 'intermediate',
+    type: 'full',
     name: 'Full body B',
     exercises: ['fly', 'step-up', 'pullover', 'rear-raise', 'concentration-curl', 'kickback'],
   },
   {
     id: 'intermediate-c',
     level: 'intermediate',
+    type: 'full',
     name: 'Full body C',
     exercises: [
       'bench-press',
@@ -113,6 +148,7 @@ export const WORKOUTS: Workout[] = [
   {
     id: 'advanced-push',
     level: 'advanced',
+    type: 'push',
     name: 'Chest, shoulders, triceps',
     exercises: [
       'push-press',
@@ -126,6 +162,7 @@ export const WORKOUTS: Workout[] = [
   {
     id: 'advanced-legs',
     level: 'advanced',
+    type: 'legs',
     name: 'Legs',
     exercises: [
       'squat',
@@ -139,6 +176,7 @@ export const WORKOUTS: Workout[] = [
   {
     id: 'advanced-pull',
     level: 'advanced',
+    type: 'pull',
     name: 'Back and biceps',
     exercises: [
       'one-arm-snatch',
@@ -152,12 +190,205 @@ export const WORKOUTS: Workout[] = [
   {
     id: 'advanced-whole',
     level: 'advanced',
-    name: 'Whole body',
+    type: 'full',
+    name: 'Full body',
     exercises: ['clean', 'standing-press', 'split-squat', 'incline-row', 'burpee'],
+  },
+  {
+    id: 'beginner-upper',
+    level: 'beginner',
+    type: 'upper',
+    name: 'Upper body',
+    exercises: [
+      'bench-press',
+      'one-arm-row',
+      'seated-press',
+      'side-raise',
+      'biceps-curl',
+      'overhead-extension',
+    ],
+  },
+  {
+    id: 'beginner-legs',
+    level: 'beginner',
+    type: 'legs',
+    name: 'Legs',
+    exercises: ['goblet-squat', 'romanian-deadlift', 'squat', 'calf-raise'],
+  },
+  {
+    id: 'beginner-push',
+    level: 'beginner',
+    type: 'push',
+    name: 'Chest, shoulders, triceps',
+    exercises: ['bench-press', 'seated-press', 'incline-press', 'side-raise', 'overhead-extension'],
+  },
+  {
+    id: 'beginner-pull',
+    level: 'beginner',
+    type: 'pull',
+    name: 'Back and biceps',
+    exercises: ['one-arm-row', 'shrug', 'biceps-curl', 'hammer-curl'],
+  },
+  {
+    id: 'beginner-chest',
+    level: 'beginner',
+    type: 'chest',
+    name: 'Chest and triceps',
+    exercises: ['bench-press', 'incline-press', 'overhead-extension'],
+  },
+  {
+    id: 'beginner-back',
+    level: 'beginner',
+    type: 'back',
+    name: 'Back',
+    exercises: ['romanian-deadlift', 'one-arm-row', 'shrug'],
+  },
+  {
+    id: 'beginner-shoulders',
+    level: 'beginner',
+    type: 'shoulders',
+    name: 'Shoulders',
+    exercises: ['seated-press', 'side-raise', 'shrug'],
+  },
+  {
+    id: 'beginner-arms',
+    level: 'beginner',
+    type: 'arms',
+    name: 'Arms',
+    exercises: ['biceps-curl', 'overhead-extension', 'hammer-curl', 'seated-curl'],
+  },
+  {
+    id: 'intermediate-upper',
+    level: 'intermediate',
+    type: 'upper',
+    name: 'Upper body',
+    exercises: [
+      'bench-press',
+      'bent-over-row',
+      'standing-press',
+      'rear-raise',
+      'incline-curl',
+      'lying-extension',
+    ],
+  },
+  {
+    id: 'intermediate-legs',
+    level: 'intermediate',
+    type: 'legs',
+    name: 'Legs',
+    exercises: ['goblet-squat', 'lunge', 'romanian-deadlift', 'step-up', 'calf-raise'],
+  },
+  {
+    id: 'intermediate-push',
+    level: 'intermediate',
+    type: 'push',
+    name: 'Chest, shoulders, triceps',
+    exercises: [
+      'decline-press',
+      'arnold-press',
+      'fly',
+      'side-raise',
+      'lying-extension',
+      'kickback',
+    ],
+  },
+  {
+    id: 'intermediate-pull',
+    level: 'intermediate',
+    type: 'pull',
+    name: 'Back and biceps',
+    exercises: [
+      'bent-over-row',
+      'one-arm-row',
+      'rear-raise',
+      'shrug',
+      'incline-curl',
+      'hammer-curl',
+    ],
+  },
+  {
+    id: 'intermediate-chest',
+    level: 'intermediate',
+    type: 'chest',
+    name: 'Chest',
+    exercises: ['bench-press', 'decline-press', 'fly', 'pullover'],
+  },
+  {
+    id: 'intermediate-back',
+    level: 'intermediate',
+    type: 'back',
+    name: 'Back',
+    exercises: ['bent-over-row', 'one-arm-row', 'pullover', 'shrug'],
+  },
+  {
+    id: 'intermediate-shoulders',
+    level: 'intermediate',
+    type: 'shoulders',
+    name: 'Shoulders',
+    exercises: ['standing-press', 'side-raise', 'front-raise', 'rear-raise'],
+  },
+  {
+    id: 'intermediate-arms',
+    level: 'intermediate',
+    type: 'arms',
+    name: 'Arms',
+    exercises: ['incline-curl', 'lying-extension', 'concentration-curl', 'kickback', 'wrist-curl'],
+  },
+  {
+    id: 'advanced-upper',
+    level: 'advanced',
+    type: 'upper',
+    name: 'Upper body',
+    exercises: [
+      'push-press',
+      'decline-press',
+      'incline-row',
+      'incline-fly',
+      'zottman-curl',
+      'tate-press',
+    ],
+  },
+  {
+    id: 'advanced-chest',
+    level: 'advanced',
+    type: 'chest',
+    name: 'Chest',
+    exercises: ['bench-press', 'incline-press', 'decline-fly', 'incline-fly', 'pullover'],
+  },
+  {
+    id: 'advanced-back',
+    level: 'advanced',
+    type: 'back',
+    name: 'Back',
+    exercises: ['incline-row', 'one-arm-row', 'pullover', 'incline-y-raise', 'shrug'],
+  },
+  {
+    id: 'advanced-shoulders',
+    level: 'advanced',
+    type: 'shoulders',
+    name: 'Shoulders',
+    exercises: ['push-press', 'arnold-press', 'side-raise', 'rear-raise', 'incline-y-raise'],
+  },
+  {
+    id: 'advanced-arms',
+    level: 'advanced',
+    type: 'arms',
+    name: 'Arms',
+    exercises: ['lying-extension', 'incline-curl', 'tate-press', 'zottman-curl', 'wrist-curl'],
   },
 ];
 
-export const workoutsFor = (level: Level): Workout[] => WORKOUTS.filter(w => w.level === level);
+/** The workouts each level goes through in turn. */
+const PLAN: Record<Level, string[]> = {
+  beginner: ['beginner-a', 'beginner-b', 'beginner-c'],
+  intermediate: ['intermediate-a', 'intermediate-b', 'intermediate-c'],
+  advanced: ['advanced-push', 'advanced-legs', 'advanced-pull', 'advanced-whole'],
+};
+
+export const planFor = (level: Level): Workout[] => PLAN[level].map(workoutById);
+
+export const workoutsFor = (level: Level, type?: WorkoutType): Workout[] =>
+  WORKOUTS.filter(w => w.level === level && (type === undefined || w.type === type));
 
 export function workoutById(id: string): Workout {
   const found = WORKOUTS.find(w => w.id === id);

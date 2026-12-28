@@ -4,7 +4,7 @@ import path from 'path';
 import { exerciseById, EXERCISES } from '../exercises';
 import { endRest, clock, finishSet, skipExercise, START, type Session } from '../session';
 import { CLIPS } from '../videos';
-import { LEVELS, minutesFor, repsText, WORKOUTS, workoutsFor } from '../workouts';
+import { LEVELS, minutesFor, planFor, repsText, TYPES, WORKOUTS, workoutsFor } from '../workouts';
 
 const ids = EXERCISES.map(e => e.id);
 
@@ -31,6 +31,14 @@ test('every exercise is used at its own level, and none comes too early', () => 
   });
 });
 
+test('every level has every type of workout, and a plan', () => {
+  expect(new Set(WORKOUTS.map(w => w.id)).size).toBe(WORKOUTS.length);
+  LEVELS.forEach(l => {
+    TYPES.forEach(t => expect(workoutsFor(l.id, t.id).length).toBeGreaterThan(0));
+    planFor(l.id).forEach(w => expect(w.level).toBe(l.id));
+  });
+});
+
 test('every video belongs to an exercise and its file and still exist', () => {
   const files = fs.readdirSync(path.join(__dirname, '../../assets/exercises'));
   Object.keys(CLIPS).forEach(id => {
@@ -51,7 +59,7 @@ test('reps and length read well', () => {
   expect(repsText(exerciseById('lunge'), 'intermediate')).toBe('10 reps each leg');
   expect(repsText(exerciseById('calf-raise'), 'advanced')).toBe('15 reps');
   WORKOUTS.forEach(w => {
-    expect(minutesFor(w)).toBeGreaterThanOrEqual(25);
+    expect(minutesFor(w)).toBeGreaterThanOrEqual(15);
     expect(minutesFor(w)).toBeLessThanOrEqual(60);
   });
 });

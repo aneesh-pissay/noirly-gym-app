@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { Level } from '@/data/exercises';
-import { LEVELS, workoutsFor } from '@/data/workouts';
+import { LEVELS, planFor } from '@/data/workouts';
 import { getJson, setJson } from './kv';
 
 const LEVEL = 'plan.level';
@@ -12,7 +12,7 @@ type Plan = {
   /** Position of the next workout, per level. */
   next: Partial<Record<Level, number>>;
   setLevel: (level: Level) => void;
-  /** After a finished workout, puts the one after it up next. */
+  /** After a finished workout from the plan, puts the one after it up next. */
   finish: (level: Level, workoutId: string) => void;
 };
 
@@ -26,11 +26,12 @@ export const usePlan = create<Plan>((set, get) => ({
     set({ level });
   },
   finish: (level, workoutId) => {
-    const list = workoutsFor(level);
-    const next = {
-      ...get().next,
-      [level]: (list.findIndex(w => w.id === workoutId) + 1) % list.length,
-    };
+    const plan = planFor(level);
+    const done = plan.findIndex(w => w.id === workoutId);
+    if (done < 0) {
+      return;
+    }
+    const next = { ...get().next, [level]: (done + 1) % plan.length };
     setJson(NEXT, next);
     set({ next });
   },

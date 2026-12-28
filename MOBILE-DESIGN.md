@@ -18,6 +18,7 @@ adjustable bench (upright to decline). Calm, plain language, image led.
 
 ```
 tabs: none. There are only two top-level places, so exercises open from the header.
+Home         a level switch, then a row of types (My plan, Full body, Legs, ...)
 Level        first run, full screen (which root is shown depends on the saved level)
 Home         → push Workout/:id, push Exercises
   Workout    → push Exercise/:id, full-screen Player/:id

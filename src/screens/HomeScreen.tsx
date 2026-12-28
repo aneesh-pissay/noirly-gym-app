@@ -1,4 +1,4 @@
-import React, { useLayoutEffect } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,9 +8,17 @@ import { LevelSwitch } from '@/components/LevelSwitch';
 import { Press } from '@/components/Press';
 import { Hairline, Row } from '@/components/Row';
 import { Text } from '@/components/Text';
+import { TypePicker } from '@/components/TypePicker';
 import { exerciseById } from '@/data/exercises';
 import { CLIPS } from '@/data/videos';
-import { levelInfo, minutesFor, workoutsFor, type Workout } from '@/data/workouts';
+import {
+  levelInfo,
+  minutesFor,
+  planFor,
+  workoutsFor,
+  type Workout,
+  type WorkoutType,
+} from '@/data/workouts';
 import type { ScreenProps } from '@/navigation/types';
 import { usePlan } from '@/storage/plan';
 import { GUTTER, TOUCH } from '@/theme/tokens';
@@ -24,6 +32,7 @@ export function HomeScreen({ navigation }: ScreenProps<'Home'>) {
   const level = usePlan(s => s.level) ?? 'beginner';
   const nextIndex = usePlan(s => s.next[level] ?? 0);
   const setLevel = usePlan(s => s.setLevel);
+  const [type, setType] = useState<WorkoutType | null>(null);
   const focused = useIsFocused();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
@@ -40,14 +49,17 @@ export function HomeScreen({ navigation }: ScreenProps<'Home'>) {
     });
   }, [navigation]);
 
-  const workouts = workoutsFor(level);
-  const next = workouts[nextIndex] ?? workouts[0];
+  const workouts = type ? workoutsFor(level, type) : planFor(level);
+  const next = (type ? null : workouts[nextIndex]) ?? workouts[0];
   const others = workouts.filter(w => w !== next);
   const open = (w: Workout) => navigation.navigate('Workout', { id: w.id });
 
   return (
     <ScrollView contentContainerStyle={{ paddingTop: 8, paddingBottom: insets.bottom + 24 }}>
       <LevelSwitch value={level} onChange={setLevel} />
+      <View style={styles.types}>
+        <TypePicker value={type} onChange={setType} />
+      </View>
       <View style={styles.stage}>
         <Stage
           exercise={coverFor(next)}
@@ -56,7 +68,7 @@ export function HomeScreen({ navigation }: ScreenProps<'Home'>) {
         />
       </View>
       <View style={styles.next}>
-        <Text tone="muted">Next workout</Text>
+        <Text tone="muted">{type ? `${levelInfo(level).name} workout` : 'Next workout'}</Text>
         <Text variant="display" accessibilityRole="header">
           {next.name}
         </Text>
@@ -65,14 +77,18 @@ export function HomeScreen({ navigation }: ScreenProps<'Home'>) {
         </Text>
         <Button label="View workout" onPress={() => open(next)} testID="open-next" />
       </View>
-      <View style={styles.section}>
-        <Text variant="title" accessibilityRole="header">
-          After that
-        </Text>
-        <Text variant="caption" tone="muted">
-          Train {levelInfo(level).week}.
-        </Text>
-      </View>
+      {others.length > 0 ? (
+        <View style={styles.section}>
+          <Text variant="title" accessibilityRole="header">
+            {type ? 'More like this' : 'After that'}
+          </Text>
+          {type ? null : (
+            <Text variant="caption" tone="muted">
+              Train {levelInfo(level).week}.
+            </Text>
+          )}
+        </View>
+      ) : null}
       {others.map((w, i) => (
         <React.Fragment key={w.id}>
           {i > 0 ? <Hairline /> : null}
@@ -85,6 +101,7 @@ export function HomeScreen({ navigation }: ScreenProps<'Home'>) {
 
 const styles = StyleSheet.create({
   headerLink: { minHeight: TOUCH, justifyContent: 'center', paddingHorizontal: 4 },
+  types: { marginTop: 12 },
   stage: { marginTop: 12 },
   next: { paddingHorizontal: GUTTER, paddingTop: 16 },
   length: { marginTop: 4, marginBottom: 20 },
