@@ -58,6 +58,8 @@ test('every exercise has a video', () => {
 test('reps and length read well', () => {
   expect(repsText(exerciseById('lunge'), 'intermediate')).toBe('10 reps each leg');
   expect(repsText(exerciseById('calf-raise'), 'advanced')).toBe('15 reps');
+  expect(repsText(exerciseById('plank'), 'beginner')).toBe('30 seconds');
+  expect(repsText(exerciseById('side-plank'), 'advanced')).toBe('30 seconds each side');
   WORKOUTS.forEach(w => {
     expect(minutesFor(w)).toBeGreaterThanOrEqual(15);
     expect(minutesFor(w)).toBeLessThanOrEqual(60);

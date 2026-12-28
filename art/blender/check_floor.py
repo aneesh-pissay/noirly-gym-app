@@ -28,7 +28,7 @@ for nm in sys.argv[-1].split('|'):
     def bump(k,mm,f):
         if mm>worst.get(k,(0,0))[0]: worst[k]=(round(mm,1),f)
     for f in range(1,act.get('frames',31)+1,3):
-        sc.frame_set(f); ev=o.evaluated_get(dg()); c=np.empty(len(ev.data.vertices)*3); ev.data.vertices.foreach_get('co',c); bump('below floor',-1000*c[2::3].min(),f); toes.append([P[N+L+'ToeBase'].matrix.translation.copy() for L in('Left','Right')])
+        sc.frame_set(f); ev=o.evaluated_get(dg()); c=np.empty(len(ev.data.vertices)*3); ev.data.vertices.foreach_get('co',c); low=c[2::3].argmin(); bump(main[low]+' below floor',-1000*c[2::3][low],f); toes.append([P[N+L+'ToeBase'].matrix.translation.copy() for L in('Left','Right')])
         bv=BVHTree.FromObject(o,dg()); fv=[p.vertices[0] for p in ev.data.polygons]; pts={}
         for n,x in parts:
             q=[x.matrix_world@v.co for v in list(x.data.vertices)[::5]]; pts.setdefault(n,[]).extend(q)

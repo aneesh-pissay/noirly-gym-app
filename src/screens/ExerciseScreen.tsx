@@ -15,6 +15,18 @@ const BENCH: Record<NonNullable<Exercise['bench']>, string> = {
   incline: 'Dumbbells and the bench at 30 to 45 degrees',
   decline: 'Dumbbells and the bench on decline',
 };
+const BENCH_ONLY: typeof BENCH = {
+  flat: 'A flat bench',
+  incline: 'The bench at 30 to 45 degrees',
+  decline: 'The bench on decline',
+};
+
+function needs({ bench, bodyweight }: Exercise): string {
+  if (bodyweight) {
+    return bench ? BENCH_ONLY[bench] : 'Only the floor';
+  }
+  return bench ? BENCH[bench] : 'Dumbbells';
+}
 
 export function ExerciseScreen({ route }: ScreenProps<'Exercise'>) {
   const exercise = exerciseById(route.params.id);
@@ -26,7 +38,7 @@ export function ExerciseScreen({ route }: ScreenProps<'Exercise'>) {
     <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}>
       <Stage exercise={exercise} height={Math.min(width, height * 0.46)} active={focused} />
       <View style={styles.content}>
-        <Fact label="You need" value={exercise.bench ? BENCH[exercise.bench] : 'Dumbbells'} />
+        <Fact label="You need" value={needs(exercise)} />
         <Fact label="Works" value={muscleList(exercise.muscles)} />
         <Text variant="title" accessibilityRole="header" style={styles.heading}>
           How to do it

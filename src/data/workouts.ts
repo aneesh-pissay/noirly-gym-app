@@ -9,7 +9,8 @@ export type WorkoutType =
   | 'chest'
   | 'back'
   | 'shoulders'
-  | 'arms';
+  | 'arms'
+  | 'core';
 
 export const TYPES: { id: WorkoutType; name: string }[] = [
   { id: 'full', name: 'Full body' },
@@ -21,6 +22,7 @@ export const TYPES: { id: WorkoutType; name: string }[] = [
   { id: 'back', name: 'Back' },
   { id: 'shoulders', name: 'Shoulders' },
   { id: 'arms', name: 'Arms' },
+  { id: 'core', name: 'Core' },
 ];
 
 export type Workout = {
@@ -28,6 +30,8 @@ export type Workout = {
   level: Level;
   type: WorkoutType;
   name: string;
+  /** Rest between sets, when the level's usual rest does not suit it. */
+  restSec?: number;
   exercises: string[];
 };
 
@@ -376,6 +380,30 @@ export const WORKOUTS: Workout[] = [
     name: 'Arms',
     exercises: ['lying-extension', 'incline-curl', 'tate-press', 'zottman-curl', 'wrist-curl'],
   },
+  {
+    id: 'beginner-core',
+    level: 'beginner',
+    type: 'core',
+    name: 'Core',
+    restSec: 45,
+    exercises: ['dead-bug', 'crunch', 'reverse-crunch', 'side-bend', 'plank'],
+  },
+  {
+    id: 'intermediate-core',
+    level: 'intermediate',
+    type: 'core',
+    name: 'Core',
+    restSec: 45,
+    exercises: ['leg-raise', 'russian-twist', 'bicycle-crunch', 'mountain-climber', 'side-plank'],
+  },
+  {
+    id: 'advanced-core',
+    level: 'advanced',
+    type: 'core',
+    name: 'Core',
+    restSec: 45,
+    exercises: ['decline-crunch', 'bench-leg-pull-in', 'russian-twist', 'v-up', 'side-plank'],
+  },
 ];
 
 /** The workouts each level goes through in turn. */
@@ -398,12 +426,17 @@ export function workoutById(id: string): Workout {
   return found;
 }
 
+export const restFor = (workout: Workout): number =>
+  workout.restSec ?? levelInfo(workout.level).restSec;
+
 export const repsFor = (exercise: Exercise, level: Level): number =>
   exercise.reps ?? levelInfo(level).reps;
 
-/** "10 reps" or "10 reps each leg". */
+/** "10 reps", "10 reps each leg" or "30 seconds". */
 export function repsText(exercise: Exercise, level: Level): string {
-  const reps = `${repsFor(exercise, level)} reps`;
+  const reps = exercise.seconds
+    ? `${exercise.seconds} seconds`
+    : `${repsFor(exercise, level)} reps`;
   return exercise.perSide ? `${reps} each ${exercise.perSide}` : reps;
 }
 
@@ -414,9 +447,11 @@ const SECONDS_PER_REP = 4;
 
 /** Rough length to the nearest 5 minutes: lifting time plus rest. */
 export function minutesFor(workout: Workout): number {
-  const { sets, restSec } = levelInfo(workout.level);
+  const { sets } = levelInfo(workout.level);
+  const restSec = restFor(workout);
   const seconds = workout.exercises.map(exerciseById).reduce((sum, e) => {
-    const lifting = repsFor(e, workout.level) * SECONDS_PER_REP * (e.perSide ? 2 : 1);
+    const once = e.seconds ?? repsFor(e, workout.level) * SECONDS_PER_REP;
+    const lifting = once * (e.perSide ? 2 : 1);
     return sum + sets * (lifting + restSec);
   }, 0);
   return Math.round(seconds / 300) * 5;

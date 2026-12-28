@@ -3,7 +3,7 @@ Transparent frames of one exercise loop. The second half of each loop mirrors th
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
 nm,out=sys.argv[-2:]
-LOW=(-1,-.85,.42)
+LOW=(-1,-.85,.42); CO=(-1,-.55,.28)
 VIEW={'Biceps Curl':((-.75,-1,.12),.97,2.12),'Shoulder Press':((-.45,-1,.05),1.14,2.52),'Dumbbell Squat':((-1,-.8,.10),.97,2.12),
  # bench work: open male-bench.blend
  'Bench Press':(LOW,(0,.36,.62),1.72,'flat'),'Dumbbell Fly':(LOW,(0,.36,.62),1.86,'flat'),'Incline Press':(LOW,(0,.34,.78),1.86,'incline'),'Incline Fly':(LOW,(0,.34,.78),1.90,'incline'),'Decline Press':(LOW,(0,.42,.60),1.80,'decline'),'Decline Fly':(LOW,(0,.42,.60),1.92,'decline'),
@@ -15,6 +15,9 @@ VIEW={'Biceps Curl':((-.75,-1,.12),.97,2.12),'Shoulder Press':((-.45,-1,.05),1.1
  # advanced: open male-adv.blend
  'Split Squat':((-1,-.6,.14),.97,2,'behind'),'Single-Leg Squat':((-1,-.6,.14),.97,2,'sit'),'Single-Leg Deadlift':((-1,-.5,.12),.97,2,'floor'),'Incline Row':((-1,-.55,.25),.8,2,'prone'),'Incline Y-Raise':((-1,-.55,.25),.8,2,'prone'),'Push Press':((-.45,-1,.05),1.1,2.5,'floor'),'Zottman Curl':((-.45,-1,.08),.97,2,'floor'),
  'Tate Press':((-.8,-1,.55),(0,.36,.62),1.8,'flat'),'Clean':((-1,-.6,.12),.97,2,'floor'),'One-Arm Snatch':((-.8,-1,.10),1.1,2.5,'floor'),'Burpee':((-1,-.45,.18),.9,2,'floor'),
+ # core: open male-core.blend
+ 'Crunch':(CO,.3,2,'floor'),'Reverse Crunch':(CO,.3,2,'floor'),'Plank':((-1,-.35,.2),.3,2,'floor'),'Dead Bug':(CO,.3,2,'floor'),'Russian Twist':((-.8,-1,.25),.4,2,'floor'),'Leg Raise':(CO,.4,2,'floor'),'Side Plank':((-.25,-1,.2),.3,2,'floor'),'Bicycle Crunch':(CO,.3,2,'floor'),
+ 'Mountain Climber':((-1,-.35,.2),.3,2,'floor'),'Decline Crunch':(CO,(0,.42,.6),1.9,'decline'),'Bench Leg Pull-In':(CO,(0,.3,.7),2,'flat'),'V-Up':(CO,.4,2,'floor'),
  'Seated Shoulder Press':((-.8,-1,.22),(0,.22,.86),2.05,'seated'),'Seated Curl':((-.8,-1,.22),(0,.22,.72),1.74,'seated'),'Incline Curl':((-1,-.75,.25),(0,.32,.70),1.72,'recline')}
 frm,mid,scale,*kind=VIEW[nm]; mid=mid if isinstance(mid,tuple) else (0,0,mid)
 for x in bpy.data.collections:
@@ -33,7 +36,7 @@ if kind:   # fit the whole movement, bench and dumbbells into the square with a 
     lo=Vector((min(p.x for p in pts),min(p.y for p in pts))); hi=Vector((max(p.x for p in pts),max(p.y for p in pts))); m=(lo+hi)/2; c.location=c.matrix_world@Vector((m.x,m.y,0)); c.data.ortho_scale=max(hi-lo)*1.07; print('FIT',nm,round(c.data.ortho_scale,2))
 # strong edge lights: his hair and the dumbbells are nearly as dark as the app's card
 edge=.3 if frm[1]>0 else 1   # seen from behind they would wash his skin out
-if kind and kind[0] in('across','behind','sit'):   # from this side the back lights shine white on the smooth pad
+if kind and (kind[0] in('across','behind','sit') or nm in('Bench Leg Pull-In','Decline Crunch')):   # from this side the back lights shine white on the smooth pad
     for m in bpy.data.materials:
         if m.name.startswith('Vinyl'):
             b=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')

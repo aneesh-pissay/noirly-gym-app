@@ -31,12 +31,16 @@ export type Exercise = {
   level: Level;
   area: Area;
   muscles: Muscle[];
+  /** Done without dumbbells. */
+  bodyweight?: true;
   /** What to set up besides the dumbbells. */
   bench?: 'flat' | 'incline' | 'decline';
   /** Reps count for each arm or leg. */
   perSide?: 'arm' | 'leg' | 'side';
   /** Reps, when the level's usual number does not suit it. */
   reps?: number;
+  /** How long to hold it, for exercises that are held instead of repeated. */
+  seconds?: number;
   steps: string[];
   /** The one thing to watch. */
   cue: string;
@@ -648,6 +652,191 @@ export const EXERCISES: Exercise[] = [
       'Bring your feet back in and stand up with the dumbbells.',
     ],
     cue: 'Use dumbbells that will not roll.',
+  },
+
+  // Core
+  {
+    id: 'dead-bug',
+    name: 'Dead bug',
+    level: 'beginner',
+    area: 'Core',
+    muscles: ['abs'],
+    bodyweight: true,
+    perSide: 'side',
+    steps: [
+      'Lie on your back with your arms straight up and your knees bent above your hips.',
+      'Slowly lower one arm behind you and straighten the opposite leg, without touching the floor.',
+      'Bring them back in, then do the other arm and leg.',
+    ],
+    cue: 'Keep your lower back pressed into the floor.',
+  },
+  {
+    id: 'crunch',
+    name: 'Crunch',
+    level: 'beginner',
+    area: 'Core',
+    muscles: ['abs'],
+    bodyweight: true,
+    reps: 12,
+    steps: [
+      'Lie on your back with your knees bent, feet flat and fingertips behind your ears.',
+      'Curl your head and shoulders off the floor, bringing your ribs toward your hips.',
+      'Lower back down slowly.',
+    ],
+    cue: 'Do not pull on your head with your hands.',
+  },
+  {
+    id: 'reverse-crunch',
+    name: 'Reverse crunch',
+    level: 'beginner',
+    area: 'Core',
+    muscles: ['abs'],
+    bodyweight: true,
+    reps: 12,
+    steps: [
+      'Lie on your back with your arms by your sides, knees bent and feet just off the floor.',
+      'Pull your knees toward your chest until your hips lift off the floor.',
+      'Lower your hips and feet slowly.',
+    ],
+    cue: 'Curl your hips up with your abs. Do not swing your legs.',
+  },
+  {
+    id: 'plank',
+    name: 'Plank',
+    level: 'beginner',
+    area: 'Core',
+    muscles: ['abs', 'obliques'],
+    bodyweight: true,
+    seconds: 30,
+    steps: [
+      'Rest on your forearms with your elbows under your shoulders and your toes on the floor.',
+      'Lift your hips so your body makes one straight line from head to heels.',
+      'Hold it there and keep breathing.',
+    ],
+    cue: 'Stop when your hips start to sag.',
+  },
+  {
+    id: 'russian-twist',
+    name: 'Russian twist',
+    level: 'intermediate',
+    area: 'Core',
+    muscles: ['obliques', 'abs'],
+    perSide: 'side',
+    steps: [
+      'Sit on the floor and hold one dumbbell with both hands in front of you.',
+      'Lean back a little and lift your feet off the floor.',
+      'Turn your chest to one side, then to the other.',
+    ],
+    cue: 'Turn your whole upper body, not just your arms.',
+  },
+  {
+    id: 'leg-raise',
+    name: 'Lying leg raise',
+    level: 'intermediate',
+    area: 'Core',
+    muscles: ['abs'],
+    bodyweight: true,
+    steps: [
+      'Lie on your back with your legs straight and your hands flat on the floor beside you.',
+      'Raise both legs together until they point straight up.',
+      'Lower them slowly and stop just above the floor.',
+    ],
+    cue: 'If your lower back lifts off the floor, do not go as low.',
+  },
+  {
+    id: 'side-plank',
+    name: 'Side plank',
+    level: 'intermediate',
+    area: 'Core',
+    muscles: ['obliques', 'abs'],
+    bodyweight: true,
+    perSide: 'side',
+    seconds: 30,
+    steps: [
+      'Lie on your side with your elbow under your shoulder and your feet stacked.',
+      'Lift your hips so your body makes one straight line.',
+      'Hold it there, then do the other side.',
+    ],
+    cue: 'Keep your hips high and your chest facing forward.',
+  },
+  {
+    id: 'bicycle-crunch',
+    name: 'Bicycle crunch',
+    level: 'intermediate',
+    area: 'Core',
+    muscles: ['abs', 'obliques'],
+    bodyweight: true,
+    perSide: 'side',
+    reps: 12,
+    steps: [
+      'Lie on your back with your fingertips behind your ears and lift your shoulders and feet.',
+      'Bring one knee in and turn the opposite elbow toward it while the other leg straightens.',
+      'Switch sides in one smooth movement.',
+    ],
+    cue: 'Go slowly and turn from your ribs.',
+  },
+  {
+    id: 'mountain-climber',
+    name: 'Mountain climber',
+    level: 'intermediate',
+    area: 'Core',
+    muscles: ['abs', 'quads'],
+    bodyweight: true,
+    perSide: 'leg',
+    reps: 15,
+    steps: [
+      'Start in a push-up position with your hands under your shoulders.',
+      'Bring one knee in toward your chest.',
+      'Switch legs quickly, as if you were running on the spot.',
+    ],
+    cue: 'Keep your shoulders over your hands.',
+  },
+  {
+    id: 'decline-crunch',
+    name: 'Decline crunch',
+    level: 'advanced',
+    area: 'Core',
+    muscles: ['abs'],
+    bodyweight: true,
+    bench: 'decline',
+    reps: 12,
+    steps: [
+      'Hook your feet under the rollers and lie back on the decline bench.',
+      'With your fingertips behind your ears, curl your head and shoulders off the bench.',
+      'Lower back down slowly.',
+    ],
+    cue: 'Do not pull on your head with your hands.',
+  },
+  {
+    id: 'bench-leg-pull-in',
+    name: 'Bench leg pull-in',
+    level: 'advanced',
+    area: 'Core',
+    muscles: ['abs'],
+    bodyweight: true,
+    bench: 'flat',
+    reps: 12,
+    steps: [
+      'Sit on the end of the bench, lean back and hold its edges behind you.',
+      'Straighten your legs out in front of you, off the floor.',
+      'Pull your knees toward your chest, then straighten your legs again.',
+    ],
+    cue: 'Lean back only as far as you can keep your back firm.',
+  },
+  {
+    id: 'v-up',
+    name: 'V-up',
+    level: 'advanced',
+    area: 'Core',
+    muscles: ['abs'],
+    bodyweight: true,
+    reps: 10,
+    steps: [
+      'Lie flat with your arms behind your head and your legs straight.',
+      'Lift your chest and legs at the same time and reach for your feet.',
+      'Lower both slowly to the floor.',
+    ],
+    cue: 'Keep it smooth. If you have to jerk, bend your knees a little.',
   },
 ];
 

@@ -64,8 +64,8 @@ FRONT=lambda x,z,r=.04:V[(abs(V[:,0]-x)<r)&(abs(V[:,2]-z)<r),1].min()
 BC={}; ACROSS={'across':-.02,'wrist':-.295,'behind':.90,'sit':.47}
 def bench_for(kind):
     if kind and kind not in BC:
-        c=bpy.data.collections.new('Bench '+kind); sc.collection.children.link(c); e=bench.build(c,*((35,3) if kind=='prone' else (0,5)))
-        if kind=='flat': e.rotation_euler.z=math.pi/2
+        c=bpy.data.collections.new('Bench '+kind); sc.collection.children.link(c); e=bench.build_decline(c) if kind=='decline' else bench.build(c,*((35,3) if kind=='prone' else (0,5)))
+        if kind in('flat','decline'): e.rotation_euler.z=math.pi/2
         elif kind=='prone': e.rotation_euler.z=-math.pi/2   # head end toward -Y: he leans on it face down
         else: e.location=(-.772,ACROSS[kind],0)
         BC[kind]=c; upd()

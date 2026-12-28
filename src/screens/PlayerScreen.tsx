@@ -10,7 +10,7 @@ import { Press } from '@/components/Press';
 import { Text } from '@/components/Text';
 import { exerciseById } from '@/data/exercises';
 import { clock, endRest, finishSet, skipExercise, START, type Session } from '@/data/session';
-import { levelInfo, repsText, workoutById } from '@/data/workouts';
+import { levelInfo, repsText, restFor, workoutById } from '@/data/workouts';
 import type { ScreenProps } from '@/navigation/types';
 import { haptics } from '@/services/haptics';
 import { usePlan } from '@/storage/plan';
@@ -41,7 +41,8 @@ function useSecondsLeft(endsAt: number | null, onEnd: () => void): number {
 
 export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
   const workout = workoutById(route.params.id);
-  const { sets, restSec } = levelInfo(workout.level);
+  const { sets } = levelInfo(workout.level);
+  const restSec = restFor(workout);
   const count = workout.exercises.length;
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();

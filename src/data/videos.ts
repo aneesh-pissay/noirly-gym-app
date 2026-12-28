@@ -230,4 +230,64 @@ export const CLIPS: Record<string, Clip> = {
     light: require('@/assets/exercises/burpee-light.mp4'),
     still: require('@/assets/exercises/burpee-still.webp'),
   },
+  'dead-bug': {
+    dark: require('@/assets/exercises/dead-bug-dark.mp4'),
+    light: require('@/assets/exercises/dead-bug-light.mp4'),
+    still: require('@/assets/exercises/dead-bug-still.webp'),
+  },
+  crunch: {
+    dark: require('@/assets/exercises/crunch-dark.mp4'),
+    light: require('@/assets/exercises/crunch-light.mp4'),
+    still: require('@/assets/exercises/crunch-still.webp'),
+  },
+  'reverse-crunch': {
+    dark: require('@/assets/exercises/reverse-crunch-dark.mp4'),
+    light: require('@/assets/exercises/reverse-crunch-light.mp4'),
+    still: require('@/assets/exercises/reverse-crunch-still.webp'),
+  },
+  plank: {
+    dark: require('@/assets/exercises/plank-dark.mp4'),
+    light: require('@/assets/exercises/plank-light.mp4'),
+    still: require('@/assets/exercises/plank-still.webp'),
+  },
+  'russian-twist': {
+    dark: require('@/assets/exercises/russian-twist-dark.mp4'),
+    light: require('@/assets/exercises/russian-twist-light.mp4'),
+    still: require('@/assets/exercises/russian-twist-still.webp'),
+  },
+  'leg-raise': {
+    dark: require('@/assets/exercises/leg-raise-dark.mp4'),
+    light: require('@/assets/exercises/leg-raise-light.mp4'),
+    still: require('@/assets/exercises/leg-raise-still.webp'),
+  },
+  'side-plank': {
+    dark: require('@/assets/exercises/side-plank-dark.mp4'),
+    light: require('@/assets/exercises/side-plank-light.mp4'),
+    still: require('@/assets/exercises/side-plank-still.webp'),
+  },
+  'bicycle-crunch': {
+    dark: require('@/assets/exercises/bicycle-crunch-dark.mp4'),
+    light: require('@/assets/exercises/bicycle-crunch-light.mp4'),
+    still: require('@/assets/exercises/bicycle-crunch-still.webp'),
+  },
+  'mountain-climber': {
+    dark: require('@/assets/exercises/mountain-climber-dark.mp4'),
+    light: require('@/assets/exercises/mountain-climber-light.mp4'),
+    still: require('@/assets/exercises/mountain-climber-still.webp'),
+  },
+  'decline-crunch': {
+    dark: require('@/assets/exercises/decline-crunch-dark.mp4'),
+    light: require('@/assets/exercises/decline-crunch-light.mp4'),
+    still: require('@/assets/exercises/decline-crunch-still.webp'),
+  },
+  'bench-leg-pull-in': {
+    dark: require('@/assets/exercises/bench-leg-pull-in-dark.mp4'),
+    light: require('@/assets/exercises/bench-leg-pull-in-light.mp4'),
+    still: require('@/assets/exercises/bench-leg-pull-in-still.webp'),
+  },
+  'v-up': {
+    dark: require('@/assets/exercises/v-up-dark.mp4'),
+    light: require('@/assets/exercises/v-up-light.mp4'),
+    still: require('@/assets/exercises/v-up-still.webp'),
+  },
 };
