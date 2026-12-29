@@ -9,6 +9,7 @@ Home checks this repo's GitHub releases when the app opens or comes back to the 
 10 minutes), and when the build line at the bottom is tapped. The highest `-build.N` above the
 installed `versionCode` is offered as "Update available". The app downloads that APK, compares its
 SHA-256 with the one GitHub lists, and opens Android's installer. The person always confirms there.
+The downloaded APK is deleted as soon as the update is installed.
 
 - Every push to any branch publishes a release, so every push reaches phones once CI has passed.
 - All builds must be signed with the same key. Changing the key means uninstalling the app once.

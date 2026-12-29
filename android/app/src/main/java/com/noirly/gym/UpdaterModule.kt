@@ -1,5 +1,7 @@
 package com.noirly.gym
 
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
 import androidx.core.content.FileProvider
@@ -17,13 +19,32 @@ import java.net.URL
 import java.security.MessageDigest
 import kotlin.concurrent.thread
 
+private fun updatesFolder(context: Context) = File(context.cacheDir, "updates")
+
+/** Android calls this as soon as an update is installed, even if the app is not opened. */
+class UpdatedReceiver : BroadcastReceiver() {
+  override fun onReceive(context: Context, intent: Intent) {
+    if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
+      updatesFolder(context).deleteRecursively()
+    }
+  }
+}
+
 /**
  * Downloads a newer APK from the GitHub releases and hands it to Android's installer. Android
  * itself refuses an APK that is older or signed with a different key.
  */
 class UpdaterModule(private val context: ReactApplicationContext) : NativeUpdaterSpec(context) {
-  private val folder = File(context.cacheDir, "updates")
+  private val folder = updatesFolder(context)
   private val apk = File(folder, "noirly-gym.apk")
+  private val part = File(folder, "noirly-gym.part")
+
+  init {
+    // Frees the space of a download that was cut off, and of an APK from before the last install.
+    part.delete()
+    val installed = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+    if (apk.lastModified() < installed) apk.delete()
+  }
 
   override fun getTypedExportedConstants(): Map<String, Any> =
       mapOf("build" to BuildConfig.VERSION_CODE.toDouble())
@@ -36,16 +57,13 @@ class UpdaterModule(private val context: ReactApplicationContext) : NativeUpdate
         // A finished download is only ever renamed into place, so a cut-off one is never installed.
         if (!apk.exists() || hash(apk) != sha256) {
           apk.delete()
-          val part = File(folder, "noirly-gym.part")
           fetch(url, part)
-          if (hash(part) != sha256) {
-            part.delete()
-            throw IOException("The file is not the published one")
-          }
+          if (hash(part) != sha256) throw IOException("The file is not the published one")
           if (!part.renameTo(apk)) throw IOException("Could not save the file")
         }
         promise.resolve(null)
       } catch (e: Exception) {
+        part.delete()
         promise.reject("download_failed", e)
       }
     }
