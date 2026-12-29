@@ -19,6 +19,7 @@ import type { ScreenProps } from '@/navigation/types';
 import { haptics } from '@/services/haptics';
 import { usePlan } from '@/storage/plan';
 import { useSchedule } from '@/storage/schedule';
+import { useSettings } from '@/storage/settings';
 import { useTheme } from '@/theme/theme';
 import { GUTTER } from '@/theme/tokens';
 
@@ -35,7 +36,8 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
   const finish = usePlan(s => s.finish);
   const finishDay = useSchedule(s => s.finish);
 
-  const [warm, setWarm] = useState(false);
+  const warmUp = useSettings(s => s.warmUp);
+  const [warm, setWarm] = useState(!warmUp);
   const [session, setSession] = useState<Session>(START);
   const [restEndsAt, setRestEndsAt] = useState<number | null>(null);
   const [startedAt] = useState(Date.now);
@@ -100,11 +102,7 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
           </Text>
         </View>
         <Footer>
-          <Button
-            label="Back to workouts"
-            testID="finish"
-            onPress={() => navigation.popTo('Home')}
-          />
+          <Button label="Done" testID="finish" onPress={() => navigation.popTo('Tabs')} />
         </Footer>
       </View>
     );

@@ -266,7 +266,7 @@ export function QuestionScreen({ navigation, route }: ScreenProps<'Question'>) {
     if (alone) {
       navigation.goBack();
     } else {
-      navigation.popTo('Home');
+      navigation.popTo('Tabs', { screen: 'Today' });
     }
   };
 

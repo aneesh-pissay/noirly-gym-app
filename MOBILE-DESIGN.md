@@ -18,23 +18,22 @@ adjustable bench (upright to decline). Calm, plain language, image led.
 ## Nav Read
 
 ```
-tabs: none. There are only two top-level places, so exercises open from the header.
-Home         a row of types (My plan, Full body, Legs, Core, ...)
-             My plan: this week, the picked day and what comes next. Before there is a plan:
-             the next workout of the level, and "Plan your week"
-             a level switch, except on My plan once there is a plan
-Level        first run, full screen (which root is shown depends on the saved level)
-Home         → push Workout/:id, push Exercises, push Question/1, push Calendar, push Day/:date
-  Question   one question per screen; the last one makes the plan and returns to Home
-  Calendar   → push Day/:date, push Workout/:id, push PlanSettings
-  PlanSettings → push Question (one, with Save)
-  Workout    → push Exercise/:id, full-screen Player/:id
-  Exercises  → push Exercise/:id
-  Player     full screen, X to close; a timed warm-up first, with one tap to skip it
-entry points: Exercises ← "All exercises" (Home header)
+tabs (5):    Today · Calendar · Workouts · Exercises · Settings
+Level        first run, full screen, before there are tabs
+Today        with a plan: this week, the picked day, what comes next
+             without: the next workout, and "Plan your week"
+Calendar     month, the picked day; without a plan only what was done
+Workouts     level switch (only for looking) and type chips over the list
+Exercises    body part chips over the list
+Settings     My plan (one row per answer), Workouts, Appearance, App (updates)
+over the tabs, with a back button and no tab bar:
+  Workout/:id → Exercise/:id, full-screen Player/:id
+  Day/:date   change one day, from Today and Calendar
+  Question    one question per screen; the last one opens Today. From Settings: one, with Save
+  Player      full screen, X to close; a timed warm-up first (Settings can turn it off)
 sheets: none
-android back: default pop; Player confirms once a set is done
-max taps to any core screen: 2
+android back: default pop, from another tab to Today; Player confirms once a set is done
+max taps to any core screen: 1
 ```
 
 ## Design system
@@ -47,6 +46,8 @@ max taps to any core screen: 2
 - **Shape:** buttons and controls 12, pictures 12. No shadows, gradients or blur.
 - **Grouping:** space and hairlines, not cards.
 - **Spacing:** 4, 8, 12, 16, 20, 24, 32. Side padding is always 20.
+- **Tab bar:** the picked tab has a filled pill behind its icon and brighter words, never gold.
+- **Placement:** big title top left, filters under it, content below, the main action at the bottom.
 - **Touch:** at least 48 dp. Presses scale to 0.98, or not at all with reduced motion.
 - **Haptics:** light on a finished set, success at the end of a workout and when rest ends.
 - **Days:** a check is done, a dot is training, a ring is missed, no mark is rest. Today has a
@@ -57,6 +58,6 @@ max taps to any core screen: 2
 
 ## Risks taken
 
-- No tab bar. Gain: more room for the picture. Cost: revisit it if progress tracking comes back.
+- Five tabs, the most a phone bar holds. Another top-level place has to go inside one of them.
 - Page colours tied to the video backgrounds. Gain: no frame around him. Cost: changing a page colour
   means running `art/blender/encode_exercise.sh` again for every video.

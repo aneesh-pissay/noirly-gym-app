@@ -2,23 +2,22 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { addDays, dayName, monthName, weekOf, type DateKey } from '@/data/dates';
+import { addDays, dayName, weekOf, type DateKey } from '@/data/dates';
 import { exerciseById } from '@/data/exercises';
 import { daysOf, planWorkout, type Plan } from '@/data/schedule';
 import { coverFor, minutesFor } from '@/data/workouts';
 import type { Routes } from '@/navigation/types';
 import { useSchedule } from '@/storage/schedule';
-import { GUTTER, TOUCH } from '@/theme/tokens';
+import { GUTTER } from '@/theme/tokens';
 import { Week, WeekdayNames } from './DayCells';
 import { DayDetail } from './DayDetail';
 import { Stage } from './ExercisePicture';
-import { Press } from './Press';
 import { Hairline, Row } from './Row';
 import { Text } from './Text';
 
 const COMING = 5;
 
-/** Home once the questions are answered: this week, the picked day and what comes after it. */
+/** Today once the questions are answered: this week, the picked day and what comes after it. */
 export function MyPlan({ plan, today }: { plan: Plan; today: DateKey }) {
   const history = useSchedule(s => s.history);
   const navigation = useNavigation<NativeStackNavigationProp<Routes>>();
@@ -39,18 +38,6 @@ export function MyPlan({ plan, today }: { plan: Plan; today: DateKey }) {
   return (
     <>
       <View style={styles.week}>
-        <View style={styles.head}>
-          <Text variant="title" accessibilityRole="header">
-            {monthName(selected.slice(0, 7))}
-          </Text>
-          <Press
-            testID="open-calendar"
-            onPress={() => navigation.navigate('Calendar')}
-            style={styles.link}
-          >
-            <Text variant="strong">Calendar</Text>
-          </Press>
-        </View>
         <WeekdayNames />
         <Week
           days={days.slice(0, week.length)}
@@ -100,9 +87,7 @@ export function MyPlan({ plan, today }: { plan: Plan; today: DateKey }) {
 }
 
 const styles = StyleSheet.create({
-  week: { paddingHorizontal: GUTTER, paddingTop: 8, gap: 4 },
-  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  link: { minHeight: TOUCH, justifyContent: 'center', paddingLeft: 16 },
+  week: { paddingHorizontal: GUTTER, gap: 4 },
   stage: { marginTop: 12 },
   section: { paddingHorizontal: GUTTER, paddingTop: 32, paddingBottom: 8 },
 });

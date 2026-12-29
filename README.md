@@ -31,8 +31,8 @@ the permission check and the iOS to-do list are in [docs/release.md](docs/releas
 
 - `MOBILE-DESIGN.md`: the design rules. Read it before changing a screen.
 - `src/data/`: exercises, workouts, levels, videos and the workout steps
-- `src/screens/`: Level, Home, Question, Calendar, Day, PlanSettings, Workout, Exercise,
-  Exercises, Player
+- `src/navigation/`: the five tabs and what opens over them
+- `src/screens/`: one file per screen
 - `src/components/`, `src/theme/`: the UI kit and its tokens
 - `src/storage/`: the chosen level, the plan and the finished workouts, saved on the phone
 

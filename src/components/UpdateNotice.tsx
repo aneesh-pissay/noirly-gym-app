@@ -6,7 +6,7 @@ import { Button } from './Button';
 import { Press } from './Press';
 import { Text } from './Text';
 
-/** Shown at the top of Home while a newer build is waiting on GitHub. */
+/** Shown at the top of Today and Settings while a newer build is waiting on GitHub. */
 export function UpdateNotice() {
   const { update, step, progress, check, start } = useUpdates();
 
@@ -51,7 +51,7 @@ export function UpdateNotice() {
   );
 }
 
-/** The last line of Home: which build this is, and a check by hand. */
+/** In Settings: which build this is, and a check by hand. */
 export function BuildLine() {
   const { build, update, checking, check } = useUpdates();
   if (build === null) {
@@ -65,7 +65,7 @@ export function BuildLine() {
   }[checking];
   return (
     <Press onPress={() => check(true)} style={styles.build} testID="check-updates">
-      <Text variant="caption" tone="muted">
+      <Text tone="muted">
         Build {build}. {state}.
       </Text>
     </Press>
@@ -86,6 +86,5 @@ const styles = StyleSheet.create({
     minHeight: TOUCH,
     justifyContent: 'center',
     paddingHorizontal: GUTTER,
-    marginTop: 16,
   },
 });

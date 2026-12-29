@@ -1,33 +1,34 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
-import { TYPES, type WorkoutType } from '@/data/workouts';
 import { useTheme } from '@/theme/theme';
 import { GUTTER, RADIUS, SANS_MEDIUM, TOUCH } from '@/theme/tokens';
 import { Text } from './Text';
 
-/** null stands for the plan. */
-type Choice = WorkoutType | null;
-type Props = { value: Choice; onChange: (type: Choice) => void };
+type Props<T extends string> = {
+  options: { id: T; name: string }[];
+  /** null shows everything. */
+  value: T | null;
+  onChange: (id: T | null) => void;
+};
 
-const CHOICES: { id: Choice; name: string }[] = [{ id: null, name: 'My plan' }, ...TYPES];
-
-export function TypePicker({ value, onChange }: Props) {
+/** Narrows a list down. Scrolls sideways when there are more than fit. */
+export function Chips<T extends string>({ options, value, onChange }: Props<T>) {
   const { colors } = useTheme();
   return (
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      accessibilityRole="tablist"
+      style={styles.row}
       contentContainerStyle={styles.content}
     >
-      {CHOICES.map(({ id, name }) => {
+      {[{ id: null, name: 'All' }, ...options].map(({ id, name }) => {
         const on = id === value;
         return (
           <Pressable
             key={name}
-            testID={`type-${id ?? 'plan'}`}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
+            testID={`only-${id ?? 'all'}`}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: on }}
             onPress={() => onChange(id)}
             style={({ pressed }) => [
               styles.item,
@@ -51,6 +52,7 @@ export function TypePicker({ value, onChange }: Props) {
 }
 
 const styles = StyleSheet.create({
+  row: { flexGrow: 0 },
   content: { paddingHorizontal: GUTTER, gap: 8 },
   item: {
     minHeight: TOUCH,

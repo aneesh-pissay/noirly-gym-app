@@ -44,7 +44,7 @@ test('the questions make a plan, and its workouts fit the answers', async () => 
     focus: ['core', 'legs'],
     remindAt: null,
   });
-  expect(screen.getByText('December 2026')).toBeTruthy();
+  expect(screen.getByText('Monday 28 December')).toBeTruthy();
   expect(screen.getByText(/exercises, about 20 min/)).toBeTruthy();
   await press('open-next');
   expect(screen.getByText(/resting 120 seconds/)).toBeTruthy();
@@ -81,7 +81,29 @@ test('a day can be made a rest day, and a finished workout is checked off', asyn
   expect(useSchedule.getState().plan?.position).toBe(1);
   expect(screen.getByLabelText('Today, Monday 28 December, done, Full body A')).toBeTruthy();
 
-  await press('open-calendar');
+  await press('tab-Calendar');
   await fireEvent.press(screen.getByLabelText('Next month'));
   expect(screen.getByText('January 2027')).toBeTruthy();
+
+  // Without the plan, the calendar still shows what was done.
+  await act(async () => useSchedule.getState().remove());
+  await fireEvent.press(screen.getByLabelText('Previous month'));
+  expect(screen.getAllByLabelText('Today, Monday 28 December, done, Full body A').length).toBe(1);
+});
+
+test('one answer can be changed from Settings', async () => {
+  useSchedule.getState().save({
+    level: 'beginner',
+    days: [0, 2, 4],
+    minutes: 45,
+    goal: 'muscle',
+    focus: [],
+    remindAt: null,
+  });
+  await render(<App />);
+  await press('tab-Settings');
+  await press('setting-minutes');
+  await press('answer-20');
+  await press('next');
+  expect(screen.getByLabelText('Time, 20 minutes')).toBeTruthy();
 });

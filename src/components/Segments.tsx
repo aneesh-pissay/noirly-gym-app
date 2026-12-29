@@ -1,25 +1,29 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import type { Level } from '@/data/exercises';
-import { LEVELS } from '@/data/workouts';
 import { useTheme } from '@/theme/theme';
 import { GUTTER, RADIUS, SANS_MEDIUM, TOUCH } from '@/theme/tokens';
 import { Text } from './Text';
 
-type Props = { value: Level; onChange: (level: Level) => void };
+type Props<T extends string> = {
+  options: { id: T; name: string }[];
+  value: T;
+  onChange: (id: T) => void;
+};
 
-export function LevelSwitch({ value, onChange }: Props) {
+/** One of two or three short choices, all in view. */
+export function Segments<T extends string>({ options, value, onChange }: Props<T>) {
   const { colors } = useTheme();
   return (
-    <View style={[styles.track, { backgroundColor: colors.raised }]} accessibilityRole="tablist">
-      {LEVELS.map(l => {
-        const on = l.id === value;
+    <View style={[styles.track, { backgroundColor: colors.raised }]} accessibilityRole="radiogroup">
+      {options.map(({ id, name }) => {
+        const on = id === value;
         return (
           <Pressable
-            key={l.id}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
-            onPress={() => onChange(l.id)}
+            key={id}
+            testID={`choose-${id}`}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: on }}
+            onPress={() => onChange(id)}
             style={({ pressed }) => [
               styles.item,
               on && { backgroundColor: colors.background },
@@ -33,7 +37,7 @@ export function LevelSwitch({ value, onChange }: Props) {
               maxFontSizeMultiplier={1.2}
               style={styles.label}
             >
-              {l.name}
+              {name}
             </Text>
           </Pressable>
         );

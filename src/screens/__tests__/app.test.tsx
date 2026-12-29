@@ -3,6 +3,7 @@ import { Alert } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import App from '../../../App';
 import { usePlan } from '@/storage/plan';
+import { useSettings } from '@/storage/settings';
 
 beforeEach(() => {
   jest.useFakeTimers();
@@ -29,18 +30,53 @@ test('first run asks for a level, then opens its next workout', async () => {
 test('a type can be picked, and doing it leaves the plan where it was', async () => {
   usePlan.setState({ level: 'beginner' });
   await render(<App />);
-  await press(screen.getByTestId('type-arms'));
-  expect(screen.getByText('Beginner workout')).toBeTruthy();
-  await press(screen.getByTestId('open-next'));
+  await press(screen.getByTestId('tab-Workouts'));
+  await press(screen.getByTestId('only-arms'));
+  expect(screen.queryByText('Legs A')).toBeNull();
+  await press(screen.getByText('Arms A'));
   expect(screen.getByText('Seated curl')).toBeTruthy();
   usePlan.getState().finish('beginner', 'beginner-arms');
   expect(usePlan.getState().next.beginner).toBeUndefined();
 });
 
+test('looking at another level under Workouts leaves yours alone', async () => {
+  usePlan.setState({ level: 'beginner' });
+  await render(<App />);
+  await press(screen.getByTestId('tab-Workouts'));
+  await press(screen.getByTestId('choose-advanced'));
+  expect(usePlan.getState().level).toBe('beginner');
+});
+
+test('exercises can be narrowed down to one part of the body', async () => {
+  usePlan.setState({ level: 'beginner' });
+  await render(<App />);
+  await press(screen.getByTestId('tab-Exercises'));
+  await press(screen.getByTestId('only-Chest'));
+  expect(screen.getByText('Bench press')).toBeTruthy();
+  expect(screen.queryByText('Jumping jack')).toBeNull();
+});
+
+test('settings: level, look and no warm-up', async () => {
+  usePlan.setState({ level: 'beginner' });
+  await render(<App />);
+  await press(screen.getByTestId('tab-Settings'));
+  await press(screen.getByTestId('choose-intermediate'));
+  expect(usePlan.getState().level).toBe('intermediate');
+  await press(screen.getByTestId('choose-light'));
+  expect(useSettings.getState().look).toBe('light');
+  await press(screen.getByTestId('toggle-warm-up'));
+  await press(screen.getByTestId('tab-Today'));
+  await press(screen.getByTestId('open-next'));
+  expect(screen.queryByText('Warm-up')).toBeNull();
+  await press(screen.getByTestId('start'));
+  expect(screen.getByText(/^Set 1 of/)).toBeTruthy();
+  useSettings.getState().change({ look: 'system', warmUp: true });
+});
+
 test('a workout without weights does not ask for one', async () => {
   usePlan.setState({ level: 'beginner' });
   await render(<App />);
-  await press(screen.getByTestId('type-full'));
+  await press(screen.getByTestId('tab-Workouts'));
   await press(screen.getByText('Full body E, no weights'));
   expect(screen.getByText(/only need the floor/)).toBeTruthy();
   expect(screen.queryByText(/Pick a weight/)).toBeNull();

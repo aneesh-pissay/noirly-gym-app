@@ -1,58 +1,47 @@
-import React, { useLayoutEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Mark, Week, WeekdayNames } from '@/components/DayCells';
 import { DayDetail } from '@/components/DayDetail';
 import { Icon } from '@/components/Icon';
 import { Press } from '@/components/Press';
+import { PlanPrompt } from '@/components/PlanPrompt';
 import { Text } from '@/components/Text';
 import { addMonths, monthName, monthWeeks } from '@/data/dates';
-import { daysOf } from '@/data/schedule';
+import { daysOf, startAnswers, type Plan } from '@/data/schedule';
 import { useToday } from '@/hooks/useToday';
-import type { ScreenProps } from '@/navigation/types';
+import type { TabProps } from '@/navigation/types';
 import { useSchedule } from '@/storage/schedule';
 import { useTheme } from '@/theme/theme';
 import { GUTTER, TOUCH } from '@/theme/tokens';
 
 const MONTHS_AHEAD = 6;
 
-export function CalendarScreen({ navigation }: ScreenProps<'Calendar'>) {
-  const plan = useSchedule(s => s.plan);
+/** Without a plan the calendar only shows what was done. */
+const NO_PLAN: Plan = {
+  answers: { ...startAnswers('beginner'), days: [] },
+  since: '9999-12-31',
+  position: 0,
+  changes: {},
+};
+
+export function CalendarScreen({ navigation }: TabProps<'Calendar'>) {
+  const saved = useSchedule(s => s.plan);
+  const plan = saved ?? NO_PLAN;
   const history = useSchedule(s => s.history);
   const today = useToday();
   const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
   const [selected, setSelected] = useState(today);
   const [month, setMonth] = useState(today.slice(0, 7));
-
-  useLayoutEffect(() => {
-    navigation.setOptions({
-      headerRight: () => (
-        <Press
-          testID="plan-settings"
-          onPress={() => navigation.navigate('PlanSettings')}
-          style={styles.headerLink}
-        >
-          <Text variant="strong" maxFontSizeMultiplier={1.3}>
-            Edit plan
-          </Text>
-        </Press>
-      ),
-    });
-  }, [navigation]);
 
   const weeks = useMemo(() => {
     const rows = monthWeeks(month);
     const dates = rows.flat().filter(d => d !== null);
-    const days = plan ? daysOf(plan, history, today, dates[0], dates[dates.length - 1]) : [];
+    const days = daysOf(plan, history, today, dates[0], dates[dates.length - 1]);
     return rows.map(row => row.map(date => days.find(d => d.date === date) ?? null));
   }, [plan, history, today, month]);
 
-  if (!plan) {
-    return null;
-  }
   const day = daysOf(plan, history, today, selected, selected)[0];
-  const first = [plan.since, ...Object.keys(history)].sort()[0].slice(0, 7);
+  const first = [saved?.since ?? today, ...Object.keys(history)].sort()[0].slice(0, 7);
   const turn = (by: number) => {
     const next = addMonths(month, by);
     setMonth(next);
@@ -71,7 +60,12 @@ export function CalendarScreen({ navigation }: ScreenProps<'Calendar'>) {
   );
 
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
+    <ScrollView contentContainerStyle={styles.content}>
+      {saved ? null : (
+        <View style={styles.prompt}>
+          <PlanPrompt main />
+        </View>
+      )}
       <View style={styles.head}>
         {arrow('back', 'Previous month', -1, month > first)}
         <Text variant="title" accessibilityRole="header" accessibilityLiveRegion="polite">
@@ -95,20 +89,23 @@ export function CalendarScreen({ navigation }: ScreenProps<'Calendar'>) {
           ))}
         </View>
       </View>
-      <DayDetail
-        day={day}
-        plan={plan}
-        history={history}
-        today={today}
-        onOpen={id => navigation.navigate('Workout', { id, fitted: true })}
-        onChange={() => navigation.navigate('Day', { date: selected })}
-      />
+      {saved || day.kind === 'done' ? (
+        <DayDetail
+          day={day}
+          plan={plan}
+          history={history}
+          today={today}
+          onOpen={id => navigation.navigate('Workout', { id, fitted: true })}
+          onChange={() => navigation.navigate('Day', { date: selected })}
+        />
+      ) : null}
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  headerLink: { minHeight: TOUCH, justifyContent: 'center', paddingHorizontal: 4 },
+  content: { paddingBottom: 24 },
+  prompt: { paddingBottom: 16 },
   head: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -4,19 +4,16 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { exerciseById } from '@/data/exercises';
 import { workoutById } from '@/data/workouts';
 import { longDate } from '@/data/dates';
-import { CalendarScreen } from '@/screens/CalendarScreen';
 import { DayScreen } from '@/screens/DayScreen';
 import { ExerciseScreen } from '@/screens/ExerciseScreen';
-import { ExercisesScreen } from '@/screens/ExercisesScreen';
-import { HomeScreen } from '@/screens/HomeScreen';
 import { LevelScreen } from '@/screens/LevelScreen';
-import { PlanSettingsScreen } from '@/screens/PlanSettingsScreen';
 import { PlayerScreen } from '@/screens/PlayerScreen';
 import { QuestionScreen, STEPS } from '@/screens/QuestionScreen';
 import { WorkoutScreen } from '@/screens/WorkoutScreen';
 import { usePlan } from '@/storage/plan';
 import { useTheme } from '@/theme/theme';
 import { SANS_MEDIUM } from '@/theme/tokens';
+import { Tabs } from './Tabs';
 import type { Routes } from './types';
 
 const Stack = createNativeStackNavigator<Routes>();
@@ -49,18 +46,7 @@ export function Navigator() {
       >
         {hasLevel ? (
           <>
-            <Stack.Screen name="Home" component={HomeScreen} options={{ title: 'Noirly Gym' }} />
-            <Stack.Screen
-              name="Exercises"
-              component={ExercisesScreen}
-              options={{ title: 'All exercises' }}
-            />
-            <Stack.Screen name="Calendar" component={CalendarScreen} />
-            <Stack.Screen
-              name="PlanSettings"
-              component={PlanSettingsScreen}
-              options={{ title: 'Edit plan' }}
-            />
+            <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
             <Stack.Screen
               name="Question"
               component={QuestionScreen}

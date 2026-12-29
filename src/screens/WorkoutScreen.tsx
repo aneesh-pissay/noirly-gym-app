@@ -9,11 +9,13 @@ import { minutesFor, repsText, restFor, setsText } from '@/data/workouts';
 import { warmUpFor, warmUpMinutes } from '@/data/warmup';
 import { useWorkout } from '@/hooks/useWorkout';
 import type { ScreenProps } from '@/navigation/types';
+import { useSettings } from '@/storage/settings';
 import { GUTTER } from '@/theme/tokens';
 
 export function WorkoutScreen({ navigation, route }: ScreenProps<'Workout'>) {
   const workout = useWorkout(route.params);
-  const moves = warmUpFor(workout);
+  const warmUp = useSettings(s => s.warmUp);
+  const moves = warmUp ? warmUpFor(workout) : [];
   const noWeights = workout.exercises.every(id => exerciseById(id).bodyweight);
   return (
     <View style={styles.screen}>
@@ -42,14 +44,16 @@ export function WorkoutScreen({ navigation, route }: ScreenProps<'Workout'>) {
             </React.Fragment>
           );
         })}
-        <View style={styles.section}>
-          <Text variant="title" accessibilityRole="header">
-            Warm-up
-          </Text>
-          <Text variant="caption" tone="muted">
-            Comes first and takes about {warmUpMinutes(moves)} minutes. You can skip it.
-          </Text>
-        </View>
+        {warmUp ? (
+          <View style={styles.section}>
+            <Text variant="title" accessibilityRole="header">
+              Warm-up
+            </Text>
+            <Text variant="caption" tone="muted">
+              Comes first and takes about {warmUpMinutes(moves)} minutes. You can skip it.
+            </Text>
+          </View>
+        ) : null}
         {moves.map((id, i) => {
           const move = exerciseById(id);
           return (
