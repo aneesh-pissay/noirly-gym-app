@@ -12,25 +12,28 @@ import { WarmUp } from '@/components/WarmUp';
 import { exerciseById } from '@/data/exercises';
 import { clock, endRest, finishSet, skipExercise, START, type Session } from '@/data/session';
 import { warmUpFor } from '@/data/warmup';
-import { levelInfo, repsText, restFor, workoutById } from '@/data/workouts';
+import { repsText, restFor, setsFor } from '@/data/workouts';
 import { useSecondsLeft } from '@/hooks/useSecondsLeft';
+import { useWorkout } from '@/hooks/useWorkout';
 import type { ScreenProps } from '@/navigation/types';
 import { haptics } from '@/services/haptics';
 import { usePlan } from '@/storage/plan';
+import { useSchedule } from '@/storage/schedule';
 import { useTheme } from '@/theme/theme';
 import { GUTTER } from '@/theme/tokens';
 
 const EXTRA_REST_SEC = 15;
 
 export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
-  const workout = workoutById(route.params.id);
-  const { sets } = levelInfo(workout.level);
+  const workout = useWorkout(route.params);
+  const sets = setsFor(workout);
   const restSec = restFor(workout);
   const count = workout.exercises.length;
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const finish = usePlan(s => s.finish);
+  const finishDay = useSchedule(s => s.finish);
 
   const [warm, setWarm] = useState(false);
   const [session, setSession] = useState<Session>(START);
@@ -45,6 +48,7 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
       setMinutes(Math.max(1, Math.round((Date.now() - startedAt) / 60000)));
       if (next.setsDone > 0) {
         finish(workout.level, workout.id);
+        finishDay(workout.id);
         haptics.success();
       }
     }
@@ -138,7 +142,7 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
               {exercise.name}
             </Text>
             <Text variant="title" style={styles.center}>
-              {repsText(exercise, workout.level)}
+              {repsText(exercise, workout)}
             </Text>
             <Text tone="muted">
               Set {session.set} of {sets}

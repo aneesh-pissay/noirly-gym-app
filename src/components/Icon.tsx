@@ -5,6 +5,7 @@ import Svg, { Path } from 'react-native-svg';
 const PATHS = {
   check: 'M5 12.5l4.5 4.5L19 7.5',
   chevron: 'M9 5l7 7-7 7',
+  back: 'M15 5l-7 7 7 7',
   close: 'M6 6l12 12M18 6L6 18',
 } as const;
 

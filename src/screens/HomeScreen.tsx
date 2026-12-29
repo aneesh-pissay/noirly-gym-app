@@ -5,34 +5,37 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
 import { Stage } from '@/components/ExercisePicture';
 import { LevelSwitch } from '@/components/LevelSwitch';
+import { MyPlan } from '@/components/MyPlan';
 import { Press } from '@/components/Press';
 import { Hairline, Row } from '@/components/Row';
 import { Text } from '@/components/Text';
 import { TypePicker } from '@/components/TypePicker';
 import { BuildLine, UpdateNotice } from '@/components/UpdateNotice';
 import { exerciseById } from '@/data/exercises';
-import { CLIPS } from '@/data/videos';
+import { startAnswers } from '@/data/schedule';
 import {
+  coverFor,
+  lengthOf,
   levelInfo,
-  minutesFor,
   planFor,
   workoutsFor,
   type Workout,
   type WorkoutType,
 } from '@/data/workouts';
+import { useToday } from '@/hooks/useToday';
 import type { ScreenProps } from '@/navigation/types';
+import { useReminders } from '@/services/reminders';
 import { usePlan } from '@/storage/plan';
+import { useSchedule } from '@/storage/schedule';
 import { GUTTER, TOUCH } from '@/theme/tokens';
-
-/** The first exercise with a video stands for the whole workout. */
-const coverFor = (w: Workout) => exerciseById(w.exercises.find(id => CLIPS[id]) ?? w.exercises[0]);
-
-const lengthOf = (w: Workout) => `${w.exercises.length} exercises, about ${minutesFor(w)} min`;
 
 export function HomeScreen({ navigation }: ScreenProps<'Home'>) {
   const level = usePlan(s => s.level) ?? 'beginner';
   const nextIndex = usePlan(s => s.next[level] ?? 0);
   const setLevel = usePlan(s => s.setLevel);
+  const plan = useSchedule(s => s.plan);
+  const today = useToday();
+  useReminders(today);
   const [type, setType] = useState<WorkoutType | null>(null);
   const focused = useIsFocused();
   const insets = useSafeAreaInsets();
@@ -55,16 +58,29 @@ export function HomeScreen({ navigation }: ScreenProps<'Home'>) {
   const others = workouts.filter(w => w !== next);
   const open = (w: Workout) => navigation.navigate('Workout', { id: w.id });
 
-  return (
-    <ScrollView contentContainerStyle={{ paddingTop: 8, paddingBottom: insets.bottom + 24 }}>
-      <UpdateNotice />
-      <LevelSwitch value={level} onChange={setLevel} />
-      <View style={styles.types}>
-        <TypePicker value={type} onChange={setType} />
-      </View>
+  const browse = (
+    <>
+      {type ? null : (
+        <View style={styles.prompt}>
+          <View style={styles.words}>
+            <Text variant="strong">Plan your week</Text>
+            <Text variant="caption" tone="muted">
+              Answer a few questions and get a calendar with a workout for each training day.
+            </Text>
+          </View>
+          <Button
+            quiet
+            label="Start"
+            testID="make-plan"
+            onPress={() =>
+              navigation.navigate('Question', { step: 0, answers: startAnswers(level) })
+            }
+          />
+        </View>
+      )}
       <View style={styles.stage}>
         <Stage
-          exercise={coverFor(next)}
+          exercise={exerciseById(coverFor(next))}
           height={Math.min(width * 0.86, height * 0.4)}
           active={focused}
         />
@@ -94,9 +110,31 @@ export function HomeScreen({ navigation }: ScreenProps<'Home'>) {
       {others.map((w, i) => (
         <React.Fragment key={w.id}>
           {i > 0 ? <Hairline /> : null}
-          <Row picture={coverFor(w)} title={w.name} detail={lengthOf(w)} onPress={() => open(w)} />
+          <Row
+            picture={exerciseById(coverFor(w))}
+            title={w.name}
+            detail={lengthOf(w)}
+            onPress={() => open(w)}
+          />
         </React.Fragment>
       ))}
+    </>
+  );
+
+  return (
+    <ScrollView contentContainerStyle={{ paddingTop: 8, paddingBottom: insets.bottom + 24 }}>
+      <UpdateNotice />
+      {/* A plan has its own level, so there the switch is only for looking at other workouts. */}
+      {plan ? null : <LevelSwitch value={level} onChange={setLevel} />}
+      <View style={plan ? undefined : styles.types}>
+        <TypePicker value={type} onChange={setType} />
+      </View>
+      {plan && type ? (
+        <View style={styles.types}>
+          <LevelSwitch value={level} onChange={setLevel} />
+        </View>
+      ) : null}
+      {plan && !type ? <MyPlan plan={plan} today={today} /> : browse}
       <BuildLine />
     </ScrollView>
   );
@@ -105,6 +143,14 @@ export function HomeScreen({ navigation }: ScreenProps<'Home'>) {
 const styles = StyleSheet.create({
   headerLink: { minHeight: TOUCH, justifyContent: 'center', paddingHorizontal: 4 },
   types: { marginTop: 12 },
+  prompt: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+    paddingHorizontal: GUTTER,
+    paddingTop: 16,
+  },
+  words: { flex: 1 },
   stage: { marginTop: 12 },
   next: { paddingHorizontal: GUTTER, paddingTop: 16 },
   length: { marginTop: 4, marginBottom: 20 },

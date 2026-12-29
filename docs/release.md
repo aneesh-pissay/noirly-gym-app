@@ -1,7 +1,8 @@
 # Releasing Noirly Gym (Android)
 
 The app id is `com.noirly.gym`. Release builds ask for
-`INTERNET` and `REQUEST_INSTALL_PACKAGES`, only so the app can update itself.
+`INTERNET` and `REQUEST_INSTALL_PACKAGES`, only so the app can update itself, and
+`POST_NOTIFICATIONS` and `RECEIVE_BOOT_COMPLETED`, only for the training reminders.
 
 ## Updates inside the app
 

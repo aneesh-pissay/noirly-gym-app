@@ -5,13 +5,14 @@ import { Footer } from '@/components/Footer';
 import { Hairline, Row } from '@/components/Row';
 import { Text } from '@/components/Text';
 import { exerciseById } from '@/data/exercises';
-import { minutesFor, repsText, restFor, setsText, workoutById } from '@/data/workouts';
+import { minutesFor, repsText, restFor, setsText } from '@/data/workouts';
 import { warmUpFor, warmUpMinutes } from '@/data/warmup';
+import { useWorkout } from '@/hooks/useWorkout';
 import type { ScreenProps } from '@/navigation/types';
 import { GUTTER } from '@/theme/tokens';
 
 export function WorkoutScreen({ navigation, route }: ScreenProps<'Workout'>) {
-  const workout = workoutById(route.params.id);
+  const workout = useWorkout(route.params);
   const moves = warmUpFor(workout);
   const noWeights = workout.exercises.every(id => exerciseById(id).bodyweight);
   return (
@@ -35,7 +36,7 @@ export function WorkoutScreen({ navigation, route }: ScreenProps<'Workout'>) {
               <Row
                 picture={exercise}
                 title={exercise.name}
-                detail={setsText(exercise, workout.level)}
+                detail={setsText(exercise, workout)}
                 onPress={() => navigation.navigate('Exercise', { id })}
               />
             </React.Fragment>
@@ -57,7 +58,7 @@ export function WorkoutScreen({ navigation, route }: ScreenProps<'Workout'>) {
               <Row
                 picture={move}
                 title={move.name}
-                detail={repsText(move, workout.level)}
+                detail={repsText(move, workout)}
                 onPress={() => navigation.navigate('Exercise', { id })}
               />
             </React.Fragment>
@@ -68,7 +69,7 @@ export function WorkoutScreen({ navigation, route }: ScreenProps<'Workout'>) {
         <Button
           label="Start workout"
           testID="start"
-          onPress={() => navigation.navigate('Player', { id: workout.id })}
+          onPress={() => navigation.navigate('Player', route.params)}
         />
       </Footer>
     </View>

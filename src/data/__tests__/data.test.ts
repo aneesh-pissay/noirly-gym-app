@@ -79,10 +79,10 @@ test('a warm-up move gives time to get ready, and changes side half way', () => 
 });
 
 test('reps and length read well', () => {
-  expect(repsText(exerciseById('lunge'), 'intermediate')).toBe('10 reps each leg');
-  expect(repsText(exerciseById('calf-raise'), 'advanced')).toBe('15 reps');
-  expect(repsText(exerciseById('plank'), 'beginner')).toBe('30 seconds');
-  expect(repsText(exerciseById('side-plank'), 'advanced')).toBe('30 seconds each side');
+  expect(repsText(exerciseById('lunge'), { level: 'intermediate' })).toBe('10 reps each leg');
+  expect(repsText(exerciseById('calf-raise'), { level: 'advanced' })).toBe('15 reps');
+  expect(repsText(exerciseById('plank'), { level: 'beginner' })).toBe('30 seconds');
+  expect(repsText(exerciseById('side-plank'), { level: 'advanced' })).toBe('30 seconds each side');
   WORKOUTS.forEach(w => {
     expect(minutesFor(w)).toBeGreaterThanOrEqual(15);
     expect(minutesFor(w)).toBeLessThanOrEqual(60);

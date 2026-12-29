@@ -31,9 +31,10 @@ the permission check and the iOS to-do list are in [docs/release.md](docs/releas
 
 - `MOBILE-DESIGN.md`: the design rules. Read it before changing a screen.
 - `src/data/`: exercises, workouts, levels, videos and the workout steps
-- `src/screens/`: Level, Home, Workout, Exercise, Exercises, Player
+- `src/screens/`: Level, Home, Question, Calendar, Day, PlanSettings, Workout, Exercise,
+  Exercises, Player
 - `src/components/`, `src/theme/`: the UI kit and its tokens
-- `src/storage/`: the chosen level and the next workout, saved on the phone
+- `src/storage/`: the chosen level, the plan and the finished workouts, saved on the phone
 
 To add a video, put `<exercise id>-dark.mp4`, `-light.mp4` and `-still.webp` in `src/assets/exercises/` and
 list the id in `src/data/videos.ts`. If you replace a video under the same name, Gradle keeps the old one until you run

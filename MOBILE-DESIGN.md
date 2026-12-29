@@ -19,9 +19,15 @@ adjustable bench (upright to decline). Calm, plain language, image led.
 
 ```
 tabs: none. There are only two top-level places, so exercises open from the header.
-Home         a level switch, then a row of types (My plan, Full body, Legs, Core, ...)
+Home         a row of types (My plan, Full body, Legs, Core, ...)
+             My plan: this week, the picked day and what comes next. Before there is a plan:
+             the next workout of the level, and "Plan your week"
+             a level switch, except on My plan once there is a plan
 Level        first run, full screen (which root is shown depends on the saved level)
-Home         → push Workout/:id, push Exercises
+Home         → push Workout/:id, push Exercises, push Question/1, push Calendar, push Day/:date
+  Question   one question per screen; the last one makes the plan and returns to Home
+  Calendar   → push Day/:date, push Workout/:id, push PlanSettings
+  PlanSettings → push Question (one, with Save)
   Workout    → push Exercise/:id, full-screen Player/:id
   Exercises  → push Exercise/:id
   Player     full screen, X to close; a timed warm-up first, with one tap to skip it
@@ -43,6 +49,9 @@ max taps to any core screen: 2
 - **Spacing:** 4, 8, 12, 16, 20, 24, 32. Side padding is always 20.
 - **Touch:** at least 48 dp. Presses scale to 0.98, or not at all with reduced motion.
 - **Haptics:** light on a finished set, success at the end of a workout and when rest ends.
+- **Days:** a check is done, a dot is training, a ring is missed, no mark is rest. Today has a
+  border and the picked day a fill. Never colour alone.
+- **Missed days:** nothing is lost and nobody is told off. The workouts shift to the next day.
 - **Missing video:** show the body figure with the trained muscles lit. Never show a video of a
   different movement.
 

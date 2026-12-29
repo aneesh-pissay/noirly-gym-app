@@ -32,6 +32,11 @@ export type Workout = {
   name: string;
   /** Rest between sets, when the level's usual rest does not suit it. */
   restSec?: number;
+  /** Sets and reps, when they are not the level's usual ones. */
+  sets?: number;
+  reps?: number;
+  /** For days without dumbbells. */
+  noWeights?: true;
   exercises: string[];
 };
 
@@ -577,6 +582,7 @@ export const WORKOUTS: Workout[] = [
     level: 'beginner',
     type: 'full',
     name: 'Full body E, no weights',
+    noWeights: true,
     restSec: 60,
     exercises: [
       'bodyweight-reverse-lunge',
@@ -629,33 +635,49 @@ export function workoutById(id: string): Workout {
   return found;
 }
 
+export const setsFor = (workout: Workout): number => workout.sets ?? levelInfo(workout.level).sets;
+
 export const restFor = (workout: Workout): number =>
   workout.restSec ?? levelInfo(workout.level).restSec;
 
-export const repsFor = (exercise: Exercise, level: Level): number =>
-  exercise.reps ?? levelInfo(level).reps;
+/** The level's usual number, unless the exercise or the workout has its own. */
+type Reps = Pick<Workout, 'level' | 'reps'>;
+
+export const repsFor = (exercise: Exercise, { level, reps }: Reps): number =>
+  exercise.reps ?? reps ?? levelInfo(level).reps;
 
 /** "10 reps", "10 reps each leg" or "30 seconds". */
-export function repsText(exercise: Exercise, level: Level): string {
+export function repsText(exercise: Exercise, workout: Reps): string {
   const reps = exercise.seconds
     ? `${exercise.seconds} seconds`
-    : `${repsFor(exercise, level)} reps`;
+    : `${repsFor(exercise, workout)} reps`;
   return exercise.perSide ? `${reps} each ${exercise.perSide}` : reps;
 }
 
-export const setsText = (exercise: Exercise, level: Level): string =>
-  `${levelInfo(level).sets} sets of ${repsText(exercise, level)}`;
+export const setsText = (exercise: Exercise, workout: Workout): string =>
+  `${setsFor(workout)} sets of ${repsText(exercise, workout)}`;
 
 const SECONDS_PER_REP = 4;
 
-/** Rough length to the nearest 5 minutes: lifting time plus rest. */
-export function minutesFor(workout: Workout): number {
-  const { sets } = levelInfo(workout.level);
-  const restSec = restFor(workout);
-  const seconds = workout.exercises.map(exerciseById).reduce((sum, e) => {
-    const once = e.seconds ?? repsFor(e, workout.level) * SECONDS_PER_REP;
-    const lifting = once * (e.perSide ? 2 : 1);
-    return sum + sets * (lifting + restSec);
-  }, 0);
-  return Math.round(seconds / 300) * 5;
+/** One set of an exercise, both sides included. */
+export function secondsOf(id: string, workout: Reps): number {
+  const e = exerciseById(id);
+  return (e.seconds ?? repsFor(e, workout) * SECONDS_PER_REP) * (e.perSide ? 2 : 1);
 }
+
+/** Lifting time plus rest. */
+export const secondsFor = (workout: Workout): number =>
+  workout.exercises.reduce(
+    (sum, id) => sum + setsFor(workout) * (secondsOf(id, workout) + restFor(workout)),
+    0,
+  );
+
+/** Rough length to the nearest 5 minutes. */
+export const minutesFor = (workout: Workout): number => Math.round(secondsFor(workout) / 300) * 5;
+
+/** The first exercise stands for the whole workout. */
+export const coverFor = (workout: Workout): string => workout.exercises[0];
+
+/** "5 exercises, about 35 min". */
+export const lengthOf = (workout: Workout): string =>
+  `${workout.exercises.length} exercises, about ${minutesFor(workout)} min`;

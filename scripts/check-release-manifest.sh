@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Fails if the release APK asks for any Android permission the app does not need.
-# INTERNET and REQUEST_INSTALL_PACKAGES are there only for updates from the GitHub releases.
+# INTERNET and REQUEST_INSTALL_PACKAGES are there only for updates from the GitHub releases;
+# POST_NOTIFICATIONS and RECEIVE_BOOT_COMPLETED only for the training reminders.
 # Run after `./gradlew assembleRelease` from the repo root, with ANDROID_HOME set.
 set -euo pipefail
 
-allowed='android\.permission\.(INTERNET|REQUEST_INSTALL_PACKAGES|VIBRATE)'
+allowed='android\.permission\.(INTERNET|POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED|REQUEST_INSTALL_PACKAGES|VIBRATE)'
 
 apk=$(find android/app/build/outputs/apk/release -name '*.apk' 2>/dev/null | head -n 1 || true)
 aapt2=$(find "${ANDROID_HOME:-/nonexistent}/build-tools" \( -name aapt2 -o -name aapt2.exe \) -type f 2>/dev/null | sort | tail -n 1 || true)
@@ -22,4 +23,4 @@ if [[ -n "$extra" ]]; then
   echo "$extra" >&2
   exit 1
 fi
-echo "OK: nothing beyond updates and vibration."
+echo "OK: nothing beyond updates, reminders and vibration."
