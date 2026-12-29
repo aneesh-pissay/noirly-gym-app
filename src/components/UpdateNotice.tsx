@@ -1,14 +1,15 @@
 import React, { useEffect } from 'react';
 import { AppState, StyleSheet, View } from 'react-native';
 import { useUpdates } from '@/services/updates';
-import { GUTTER, TOUCH } from '@/theme/tokens';
+import { useTheme } from '@/theme/theme';
+import { GUTTER, RADIUS } from '@/theme/tokens';
 import { Button } from './Button';
-import { Press } from './Press';
 import { Text } from './Text';
 
 /** Shown at the top of Today and Settings while a newer build is waiting on GitHub. */
 export function UpdateNotice() {
   const { update, step, progress, check, start } = useUpdates();
+  const { colors } = useTheme();
 
   useEffect(() => {
     check();
@@ -23,30 +24,37 @@ export function UpdateNotice() {
   if (!update) {
     return null;
   }
+  const downloading = step === 'downloading';
+  const percent = `${Math.floor(progress * 100)}%` as const;
   const detail = {
     available: `Build ${update.build}, ${update.megabytes} MB`,
-    downloading: `Downloading, ${Math.floor(progress * 100)}%`,
-    ready: 'Downloaded. Android asks you to confirm.',
-    failed: 'That did not work. Check your connection and try again.',
+    downloading: `Downloading ${update.megabytes} MB`,
+    ready: 'Downloaded and ready to install',
+    failed: 'It did not work. Check your connection.',
   }[step];
-  const label = { available: 'Update', downloading: '', ready: 'Install', failed: 'Try again' }[
-    step
-  ];
+  const label = {
+    available: 'Update',
+    downloading: percent,
+    ready: 'Install',
+    failed: 'Try again',
+  }[step];
 
   return (
-    <View style={styles.notice}>
-      <View style={styles.row}>
-        <View
-          style={styles.words}
-          accessibilityLiveRegion={step === 'downloading' ? 'none' : 'polite'}
-        >
-          <Text variant="strong">Update available</Text>
-          <Text variant="caption" tone="muted">
-            {detail}
-          </Text>
-        </View>
-        {label ? <Button quiet label={label} onPress={start} testID="update" /> : null}
+    <View style={[styles.notice, { borderColor: colors.line }]}>
+      <View style={styles.words} accessibilityLiveRegion="polite">
+        <Text variant="strong">Update available</Text>
+        <Text variant="caption" tone="muted">
+          {detail}
+        </Text>
       </View>
+      {/* It stays where it is while it downloads, so nothing on the screen moves. */}
+      <Button inRow label={label} disabled={downloading} onPress={start} testID="update" />
+      {downloading ? (
+        <View
+          accessibilityRole="progressbar"
+          style={[styles.bar, { width: percent, backgroundColor: colors.text }]}
+        />
+      ) : null}
     </View>
   );
 }
@@ -58,33 +66,55 @@ export function BuildLine() {
     return null;
   }
   const state = {
-    idle: 'Check for updates',
-    busy: 'Checking for updates',
-    current: update ? `Build ${update.build} is available` : 'Up to date',
-    failed: 'Could not check. Tap to try again',
+    idle: 'Installed',
+    busy: 'Looking for a newer one',
+    current: update ? 'Installed' : 'Up to date',
+    failed: 'Could not check. Are you online?',
   }[checking];
   return (
-    <Press onPress={() => check(true)} style={styles.build} testID="check-updates">
-      <Text tone="muted">
-        Build {build}. {state}.
-      </Text>
-    </Press>
+    <View style={styles.build}>
+      <View style={styles.words} accessibilityLiveRegion="polite">
+        <Text>Build {build}</Text>
+        <Text variant="caption" tone="muted">
+          {state}
+        </Text>
+      </View>
+      <Button
+        inRow
+        quiet
+        label="Check"
+        disabled={checking === 'busy'}
+        onPress={() => check(true)}
+        testID="check-updates"
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  notice: { marginBottom: 12 },
-  row: {
+  notice: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 16,
-    paddingHorizontal: GUTTER,
-    paddingBottom: 12,
+    minHeight: 76,
+    marginHorizontal: GUTTER,
+    marginBottom: 16,
+    paddingLeft: 16,
+    paddingRight: 12,
+    paddingVertical: 12,
+    borderWidth: 1,
+    borderRadius: RADIUS,
+    overflow: 'hidden',
   },
-  words: { flex: 1 },
+  words: { flex: 1, gap: 2 },
+  bar: { position: 'absolute', left: 0, bottom: 0, height: 3 },
   build: {
-    minHeight: TOUCH,
-    justifyContent: 'center',
-    paddingHorizontal: GUTTER,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+    minHeight: 68,
+    // Its button lines up with the one in the notice above it.
+    paddingLeft: GUTTER,
+    paddingRight: GUTTER + 13,
   },
 });

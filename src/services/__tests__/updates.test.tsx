@@ -64,7 +64,18 @@ test('offers a new build, downloads it once, and can install again', async () =>
   expect(screen.getByText('Try again')).toBeTruthy();
   expect(Updater!.install).not.toHaveBeenCalled();
 
+  // The button stays while it downloads, shows how far it is, and cannot be pressed twice.
+  let finish = () => {};
+  jest.mocked(Updater!.download).mockReturnValueOnce(new Promise(done => (finish = done)));
+  // Not waited for: pressing only ends when the download does.
+  await act(async () => {
+    fireEvent.press(screen.getByTestId('update'));
+  });
+  await act(async () => useUpdates.setState({ progress: 0.476 }));
+  expect(screen.getByText('47%')).toBeTruthy();
   await act(async () => fireEvent.press(screen.getByTestId('update')));
+  expect(Updater!.download).toHaveBeenCalledTimes(2);
+  await act(async () => finish());
   expect(Updater!.install).toHaveBeenCalledTimes(1);
   await act(async () => fireEvent.press(screen.getByText('Install')));
   expect(Updater!.download).toHaveBeenCalledTimes(2);
@@ -73,6 +84,7 @@ test('offers a new build, downloads it once, and can install again', async () =>
   answer([release(18)]);
   await act(async () => fireEvent.press(screen.getByTestId('check-updates')));
   expect(screen.queryByText('Update available')).toBeNull();
-  expect(screen.getByText('Build 18. Up to date.')).toBeTruthy();
+  expect(screen.getByText('Build 18')).toBeTruthy();
+  expect(screen.getByText('Up to date')).toBeTruthy();
   expect(useUpdates.getState().update).toBeNull();
 });
