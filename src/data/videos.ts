@@ -505,4 +505,64 @@ export const CLIPS: Record<string, Clip> = {
     light: require('@/assets/exercises/greatest-stretch-light.mp4'),
     still: require('@/assets/exercises/greatest-stretch-still.webp'),
   },
+  'knee-push-up': {
+    dark: require('@/assets/exercises/knee-push-up-dark.mp4'),
+    light: require('@/assets/exercises/knee-push-up-light.mp4'),
+    still: require('@/assets/exercises/knee-push-up-still.webp'),
+  },
+  'bodyweight-reverse-lunge': {
+    dark: require('@/assets/exercises/bodyweight-reverse-lunge-dark.mp4'),
+    light: require('@/assets/exercises/bodyweight-reverse-lunge-light.mp4'),
+    still: require('@/assets/exercises/bodyweight-reverse-lunge-still.webp'),
+  },
+  'bird-dog': {
+    dark: require('@/assets/exercises/bird-dog-dark.mp4'),
+    light: require('@/assets/exercises/bird-dog-light.mp4'),
+    still: require('@/assets/exercises/bird-dog-still.webp'),
+  },
+  'fire-hydrant': {
+    dark: require('@/assets/exercises/fire-hydrant-dark.mp4'),
+    light: require('@/assets/exercises/fire-hydrant-light.mp4'),
+    still: require('@/assets/exercises/fire-hydrant-still.webp'),
+  },
+  'dumbbell-leg-extension': {
+    dark: require('@/assets/exercises/dumbbell-leg-extension-dark.mp4'),
+    light: require('@/assets/exercises/dumbbell-leg-extension-light.mp4'),
+    still: require('@/assets/exercises/dumbbell-leg-extension-still.webp'),
+  },
+  'dumbbell-leg-curl': {
+    dark: require('@/assets/exercises/dumbbell-leg-curl-dark.mp4'),
+    light: require('@/assets/exercises/dumbbell-leg-curl-light.mp4'),
+    still: require('@/assets/exercises/dumbbell-leg-curl-still.webp'),
+  },
+  'pike-push-up': {
+    dark: require('@/assets/exercises/pike-push-up-dark.mp4'),
+    light: require('@/assets/exercises/pike-push-up-light.mp4'),
+    still: require('@/assets/exercises/pike-push-up-still.webp'),
+  },
+  'suitcase-carry': {
+    dark: require('@/assets/exercises/suitcase-carry-dark.mp4'),
+    light: require('@/assets/exercises/suitcase-carry-light.mp4'),
+    still: require('@/assets/exercises/suitcase-carry-still.webp'),
+  },
+  'tibialis-raise': {
+    dark: require('@/assets/exercises/tibialis-raise-dark.mp4'),
+    light: require('@/assets/exercises/tibialis-raise-light.mp4'),
+    still: require('@/assets/exercises/tibialis-raise-still.webp'),
+  },
+  'turkish-get-up': {
+    dark: require('@/assets/exercises/turkish-get-up-dark.mp4'),
+    light: require('@/assets/exercises/turkish-get-up-light.mp4'),
+    still: require('@/assets/exercises/turkish-get-up-still.webp'),
+  },
+  windmill: {
+    dark: require('@/assets/exercises/windmill-dark.mp4'),
+    light: require('@/assets/exercises/windmill-light.mp4'),
+    still: require('@/assets/exercises/windmill-still.webp'),
+  },
+  'man-maker': {
+    dark: require('@/assets/exercises/man-maker-dark.mp4'),
+    light: require('@/assets/exercises/man-maker-light.mp4'),
+    still: require('@/assets/exercises/man-maker-still.webp'),
+  },
 };

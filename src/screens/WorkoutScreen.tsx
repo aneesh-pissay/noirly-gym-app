@@ -13,6 +13,7 @@ import { GUTTER } from '@/theme/tokens';
 export function WorkoutScreen({ navigation, route }: ScreenProps<'Workout'>) {
   const workout = workoutById(route.params.id);
   const moves = warmUpFor(workout);
+  const noWeights = workout.exercises.every(id => exerciseById(id).bodyweight);
   return (
     <View style={styles.screen}>
       <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -21,7 +22,9 @@ export function WorkoutScreen({ navigation, route }: ScreenProps<'Workout'>) {
             About {minutesFor(workout)} minutes, resting {restFor(workout)} seconds between sets.
           </Text>
           <Text tone="muted">
-            Pick a weight that leaves you about 2 reps short of your limit on each set.
+            {noWeights
+              ? 'You only need the floor. Slow down if the reps feel easy.'
+              : 'Pick a weight that leaves you about 2 reps short of your limit on each set.'}
           </Text>
         </View>
         {workout.exercises.map((id, i) => {

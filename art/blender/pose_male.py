@@ -67,7 +67,7 @@ def bench_for(kind):
         c=bpy.data.collections.new('Bench '+kind); sc.collection.children.link(c); e=bench.build_decline(c) if kind=='decline' else bench.build(c,*{'prone':(35,3),'preacher':(55,3),'side':(45,4)}.get(kind,(0,5)))
         if kind in('flat','decline'): e.rotation_euler.z=math.pi/2
         elif kind=='preacher': e.rotation_euler.z=math.pi/2; e.location=(0,PREACH,0)   # he stands behind the raised pad
-        elif kind=='prone': e.rotation_euler.z=-math.pi/2   # head end toward -Y: he leans on it face down
+        elif kind in('prone','prone-flat','end'): e.rotation_euler.z=-math.pi/2; e.location.y=1.172*(kind=='end')   # head end toward -Y: he leans on it face down
         elif kind=='side': e.location=(-.45,0,0)   # raised end toward his left: he lies on that side
         else: e.location=(-.772,ACROSS[kind],0)
         BC[kind]=c; upd()
@@ -150,7 +150,7 @@ def run(MOVES,blend,first,full={}):
         rows=[]
         for nm in [n for n in MOVES if not ONLY or n in ONLY.split(',')]:
             m=MOVES[nm]; show(m[1].split(',')); bench_for(m[3] if len(m)>3 else None); c,z=m[4:6] if len(m)>4 else ((0,0,.97),2.1); r=[]
-            for t in((0,.18,.36,.52,.68,.84) if nm in full else (0,.5,1)): print('REACH MISS mm',nm,t,pose(nm,t)); r+=[shot(m[2],c,z)]+([] if nm in full else [shot((-1,0,.02),c,z)])
+            for t in([float(q) for q in os.environ.get('TIMES','0,.18,.36,.52,.68,.84').split(',')] if nm in full else (0,.5,1)): print('REACH MISS mm',nm,t,pose(nm,t)); r+=[shot(m[2],c,z)]+([] if nm in full else [shot((-1,0,.02),c,z)])
             rows.append(r)
         x=np.concatenate([np.concatenate(r,1) for r in rows[::-1]],0); q=bpy.data.images.new('o',x.shape[1],x.shape[0]); q.pixels[:]=x.ravel(); q.filepath_raw=f'{W}/{os.environ.get("OUT","sheet")}.png'; q.file_format='PNG'; q.save(); return
     if not A.animation_data: A.animation_data_create()

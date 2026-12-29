@@ -16,6 +16,7 @@ export type Muscle =
   | 'quads'
   | 'hamstrings'
   | 'calves'
+  | 'shins'
   | 'adductors';
 
 const MUSCLE_NAMES: Record<Muscle, string> = {
@@ -36,6 +37,7 @@ const MUSCLE_NAMES: Record<Muscle, string> = {
   quads: 'quads',
   hamstrings: 'hamstrings',
   calves: 'calves',
+  shins: 'shins',
   adductors: 'inner thighs',
 };
 

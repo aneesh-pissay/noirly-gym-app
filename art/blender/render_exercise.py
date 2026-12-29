@@ -35,6 +35,9 @@ VIEW={'Biceps Curl':((-.75,-1,.12),.97,2.12),'Shoulder Press':((-.45,-1,.05),1.1
  # warm-up: open male-warm.blend
  'Jumping Jack':((-.3,-1,.06),1.1,2.5,'floor'),'High Knees':((-1,-.6,.10),.97,2,'floor'),'Arm Circles':((-.45,-1,.08),.97,2.1,'floor'),'Hip Circles':((-.45,-1,.10),.97,2,'floor'),
  'Cat-Camel':((-1,-.35,.16),.38,2,'floor'),'Thread the Needle':((.6,-1,.32),.40,2,'floor'),'Hip Flexor Stretch':((-1,-.4,.10),.65,2,'floor'),'Greatest Stretch':((-.55,-1,.25),.55,2.1,'floor'),
+ # twelve more: open male-more.blend
+ 'Knee Push-Up':((-1,-.5,.22),.35,2,'floor'),'Reverse Lunge':((-1,-.5,.10),.97,2,'floor'),'Bird Dog':((-1,-.35,.16),.45,2,'floor'),'Fire Hydrant':((-.55,-1,.35),.38,2,'floor'),'Leg Curl':((-1,-.45,.30),(0,-.25,.55),2,'prone-flat'),'Leg Extension':((-1,-.7,.22),(0,0,.7),2,'end'),
+ 'Pike Push-Up':((-1,-.4,.15),.5,2,'floor'),'Tibialis Raise':((-1,-.7,.22),(0,0,.7),2,'end'),'Suitcase Carry':((-1,-.6,.10),.97,2,'floor'),'Turkish Get-Up':((-.75,-1,.25),1,2.5,'floor'),'Windmill':((-.3,-1,.08),1.1,2.5,'floor'),'Man Maker':((-1,-.5,.18),1,2.6,'floor'),
  'Seated Shoulder Press':((-.8,-1,.22),(0,.22,.86),2.05,'seated'),'Seated Curl':((-.8,-1,.22),(0,.22,.72),1.74,'seated'),'Incline Curl':((-1,-.75,.25),(0,.32,.70),1.72,'recline')}
 frm,mid,scale,*kind=VIEW[nm]; mid=mid if isinstance(mid,tuple) else (0,0,mid)
 for x in bpy.data.collections:
@@ -53,7 +56,7 @@ if kind:   # fit the whole movement, bench and dumbbells into the square with a 
     lo=Vector((min(p.x for p in pts),min(p.y for p in pts))); hi=Vector((max(p.x for p in pts),max(p.y for p in pts))); m=(lo+hi)/2; c.location=c.matrix_world@Vector((m.x,m.y,0)); c.data.ortho_scale=max(hi-lo)*1.07; print('FIT',nm,round(c.data.ortho_scale,2))
 # strong edge lights: his hair and the dumbbells are nearly as dark as the app's card
 edge=.3 if frm[1]>0 else 1   # seen from behind they would wash his skin out
-if kind and (kind[0] in('across','behind','sit','thrust','dip','preacher','side','feet') or nm in('Reverse Wrist Curl','Seated Calf Raise','Bench Leg Pull-In','Decline Crunch')):   # from this side the back lights shine white on the smooth pad
+if kind and (kind[0] in('across','behind','sit','thrust','dip','preacher','side','feet','prone-flat') or nm in('Reverse Wrist Curl','Seated Calf Raise','Leg Extension','Tibialis Raise','Bench Leg Pull-In','Decline Crunch')):   # from this side the back lights shine white on the smooth pad
     for m in bpy.data.materials:
         if m.name.startswith('Vinyl'):
             b=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
@@ -61,6 +64,12 @@ if kind and (kind[0] in('across','behind','sit','thrust','dip','preacher','side'
                 for l in list(b.inputs[k].links): m.node_tree.links.remove(l)
                 b.inputs[k].default_value=v
 area('Edge L',(-3,2.6,2.8),(0,0,1.1),1.6,260*edge); area('Edge R',(3,2.2,2.4),(0,0,1.0),1.6,220*edge)
+p=bpy.context.preferences.addons['cycles'].preferences   # the .blend remembers "GPU", but not which kind: without this it falls back to the processor
+try:
+    p.compute_device_type='OPTIX'; p.get_devices()
+    for d in p.devices: d.use=d.type=='OPTIX'
+    sc.cycles.device='GPU'
+except Exception as e: print('CPU',e)
 sc.render.resolution_x=sc.render.resolution_y=720; sc.render.resolution_percentage=100; sc.cycles.samples=24; sc.render.use_persistent_data=True; sc.render.film_transparent=True
-sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGBA'; sc.frame_start,sc.frame_end,sc.frame_step=1,int(os.environ.get('END',act.get('frames',31))),int(os.environ.get('STEP',1))
+sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGBA'; sc.frame_start,sc.frame_end,sc.frame_step=int(os.environ.get('START',1)),int(os.environ.get('END',act.get('frames',31))),int(os.environ.get('STEP',1))
 sc.render.filepath=os.path.join(out,'f_'); bpy.ops.render.render(animation=True)

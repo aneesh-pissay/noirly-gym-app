@@ -37,6 +37,15 @@ test('a type can be picked, and doing it leaves the plan where it was', async ()
   expect(usePlan.getState().next.beginner).toBeUndefined();
 });
 
+test('a workout without weights does not ask for one', async () => {
+  usePlan.setState({ level: 'beginner' });
+  await render(<App />);
+  await press(screen.getByTestId('type-full'));
+  await press(screen.getByText('Full body E, no weights'));
+  expect(screen.getByText(/only need the floor/)).toBeTruthy();
+  expect(screen.queryByText(/Pick a weight/)).toBeNull();
+});
+
 test('player: rest runs out by itself, leaving asks first, finishing moves the plan on', async () => {
   const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
   usePlan.setState({ level: 'beginner' });

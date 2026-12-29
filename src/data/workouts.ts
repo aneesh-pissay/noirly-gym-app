@@ -386,7 +386,7 @@ export const WORKOUTS: Workout[] = [
     type: 'core',
     name: 'Core',
     restSec: 45,
-    exercises: ['dead-bug', 'crunch', 'reverse-crunch', 'side-bend', 'plank'],
+    exercises: ['dead-bug', 'crunch', 'reverse-crunch', 'bird-dog', 'side-bend', 'plank'],
   },
   {
     id: 'intermediate-core',
@@ -394,7 +394,14 @@ export const WORKOUTS: Workout[] = [
     type: 'core',
     name: 'Core',
     restSec: 45,
-    exercises: ['leg-raise', 'russian-twist', 'bicycle-crunch', 'mountain-climber', 'side-plank'],
+    exercises: [
+      'leg-raise',
+      'russian-twist',
+      'bicycle-crunch',
+      'mountain-climber',
+      'side-plank',
+      'suitcase-carry',
+    ],
   },
   {
     id: 'advanced-core',
@@ -469,7 +476,13 @@ export const WORKOUTS: Workout[] = [
     level: 'intermediate',
     type: 'shoulders',
     name: 'Shoulders B',
-    exercises: ['one-arm-press', 'upright-row', 'supported-rear-raise', 'external-rotation'],
+    exercises: [
+      'one-arm-press',
+      'pike-push-up',
+      'upright-row',
+      'supported-rear-raise',
+      'external-rotation',
+    ],
   },
   {
     id: 'advanced-shoulders-b',
@@ -558,6 +571,41 @@ export const WORKOUTS: Workout[] = [
       'feet-up-push-up',
       'dumbbell-swing',
     ],
+  },
+  {
+    id: 'beginner-e',
+    level: 'beginner',
+    type: 'full',
+    name: 'Full body E, no weights',
+    restSec: 60,
+    exercises: [
+      'bodyweight-reverse-lunge',
+      'knee-push-up',
+      'glute-bridge',
+      'bird-dog',
+      'fire-hydrant',
+      'superman',
+    ],
+  },
+  {
+    id: 'intermediate-legs-c',
+    level: 'intermediate',
+    type: 'legs',
+    name: 'Legs C',
+    exercises: [
+      'dumbbell-leg-extension',
+      'dumbbell-leg-curl',
+      'hip-thrust',
+      'tibialis-raise',
+      'single-leg-calf-raise',
+    ],
+  },
+  {
+    id: 'advanced-whole-c',
+    level: 'advanced',
+    type: 'full',
+    name: 'Full body C',
+    exercises: ['turkish-get-up', 'man-maker', 'windmill', 'suitcase-carry'],
   },
 ];
 
