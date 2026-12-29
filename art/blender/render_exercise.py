@@ -24,6 +24,14 @@ VIEW={'Biceps Curl':((-.75,-1,.12),.97,2.12),'Shoulder Press':((-.45,-1,.05),1.1
  # arms: open male-arms.blend
  'Cross-Body Curl':((-.45,-1,.08),.97,2,'floor'),'Close-Grip Press':(LOW,(0,.36,.62),1.8,'flat'),'Reverse Curl':((-.6,-1,.10),.97,2,'floor'),'Preacher Curl':((-1,-.7,.25),(0,-.2,.85),2,'preacher'),'One-Arm Extension':((-1,.28,.10),1.1,2,'floor'),
  'Bench Dip':((-1,-.6,.22),(0,0,.6),2,'dip'),'Reverse Wrist Curl':((-1,-.8,.40),(0,0,.5),1.7,'wrist'),'Spider Curl':((-1,-.55,.25),.8,2,'prone'),
+ # shoulders: open male-shoulders.blend
+ 'One-Arm Press':((-.6,-1,.08),1.1,2,'floor'),'Upright Row':((-.6,-1,.10),.97,2,'floor'),'External Rotation':((-.35,-1,.35),.3,2,'floor'),'Chest-Supported Rear Raise':((-.9,-1,.35),.8,2,'prone'),'Incline Side Raise':((-.35,-1,.2),(0,0,.7),2,'side'),'Cuban Press':((-.45,-1,.06),1.1,2,'floor'),
+ # chest: open male-chest.blend
+ 'Floor Press':(CO,.35,2,'floor'),'Push-Up':((-1,-.5,.22),.3,2,'floor'),'One-Arm Bench Press':(LOW,(0,.36,.62),1.8,'flat'),'Feet-Up Push-Up':((-1,-.5,.22),(0,.15,.4),2,'feet'),
+ # back: open male-back.blend
+ 'Deadlift':((-1,-.6,.12),.97,2,'floor'),'Superman':((-1,-.6,.28),.3,2,'floor'),'Reverse-Grip Row':((-1,-.6,.14),.8,2,'floor'),'Renegade Row':((-1,-.5,.22),.35,2,'floor'),
+ # whole body: open male-whole.blend
+ "Farmer's Walk":((-1,-.6,.10),.97,2,'floor'),'Thruster':((-.8,-1,.10),1.1,2.5,'floor'),'Dumbbell Swing':((-1,-.6,.12),.97,2,'floor'),'Clean and Press':((-1,-.6,.12),1.1,2.5,'floor'),
  'Seated Shoulder Press':((-.8,-1,.22),(0,.22,.86),2.05,'seated'),'Seated Curl':((-.8,-1,.22),(0,.22,.72),1.74,'seated'),'Incline Curl':((-1,-.75,.25),(0,.32,.70),1.72,'recline')}
 frm,mid,scale,*kind=VIEW[nm]; mid=mid if isinstance(mid,tuple) else (0,0,mid)
 for x in bpy.data.collections:
@@ -42,7 +50,7 @@ if kind:   # fit the whole movement, bench and dumbbells into the square with a 
     lo=Vector((min(p.x for p in pts),min(p.y for p in pts))); hi=Vector((max(p.x for p in pts),max(p.y for p in pts))); m=(lo+hi)/2; c.location=c.matrix_world@Vector((m.x,m.y,0)); c.data.ortho_scale=max(hi-lo)*1.07; print('FIT',nm,round(c.data.ortho_scale,2))
 # strong edge lights: his hair and the dumbbells are nearly as dark as the app's card
 edge=.3 if frm[1]>0 else 1   # seen from behind they would wash his skin out
-if kind and (kind[0] in('across','behind','sit','thrust','dip','preacher') or nm in('Reverse Wrist Curl','Seated Calf Raise','Bench Leg Pull-In','Decline Crunch')):   # from this side the back lights shine white on the smooth pad
+if kind and (kind[0] in('across','behind','sit','thrust','dip','preacher','side','feet') or nm in('Reverse Wrist Curl','Seated Calf Raise','Bench Leg Pull-In','Decline Crunch')):   # from this side the back lights shine white on the smooth pad
     for m in bpy.data.materials:
         if m.name.startswith('Vinyl'):
             b=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')

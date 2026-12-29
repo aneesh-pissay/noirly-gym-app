@@ -61,13 +61,14 @@ def both(c,u,back,side,pole,depth=0):
     return miss
 FRONT=lambda x,z,r=.04:V[(abs(V[:,0]-x)<r)&(abs(V[:,2]-z)<r),1].min()
 # ---- benches: 'flat' has its head end toward +Y; the others lie left to right with their middle at y=ACROSS
-BC={}; PREACH=-.87; ACROSS={'across':-.02,'wrist':-.295,'behind':.90,'sit':.47,'thrust':.55,'dip':.35}
+BC={}; PREACH=-.87; ACROSS={'across':-.02,'wrist':-.295,'behind':.90,'sit':.47,'thrust':.55,'dip':.35,'feet':.90}
 def bench_for(kind):
     if kind and kind not in BC:
-        c=bpy.data.collections.new('Bench '+kind); sc.collection.children.link(c); e=bench.build_decline(c) if kind=='decline' else bench.build(c,*{'prone':(35,3),'preacher':(55,3)}.get(kind,(0,5)))
+        c=bpy.data.collections.new('Bench '+kind); sc.collection.children.link(c); e=bench.build_decline(c) if kind=='decline' else bench.build(c,*{'prone':(35,3),'preacher':(55,3),'side':(45,4)}.get(kind,(0,5)))
         if kind in('flat','decline'): e.rotation_euler.z=math.pi/2
         elif kind=='preacher': e.rotation_euler.z=math.pi/2; e.location=(0,PREACH,0)   # he stands behind the raised pad
         elif kind=='prone': e.rotation_euler.z=-math.pi/2   # head end toward -Y: he leans on it face down
+        elif kind=='side': e.location=(-.45,0,0)   # raised end toward his left: he lies on that side
         else: e.location=(-.772,ACROSS[kind],0)
         BC[kind]=c; upd()
     for k,c in BC.items(): c.hide_render=c.hide_viewport=k!=kind
@@ -125,6 +126,20 @@ def prone():   # chest on the 35 degree pad, feet either side of the seat
         k=np.isin(main,('Spine','Spine1','Spine2'))
         for _ in range(4): C=mesh()[k]; pos=pos+PN*(-.014-((C-np.array(PQ))@np.array(PN)).min()); body(pos)
         PRONE.append(pos); print('PRONE hips',[round(v,3) for v in pos])
+def onhip():   # left hand on his hip
+    w=on('Hips',(.205,-.035,1.045)); m=reach('Left',w,(-.55,-.75,-.25),(-1,.35,-.1),(1,.75,.1),'mc'); fingers('Left',(10,30,45),False); return round(m)
+def bent():
+    for s,L in SIDES: foot(L,(s*.15,-.49,FA[L].z)); knee(L,(s*.17,-.5,1.2))
+def line(sy,sz,al,sag=0):   # face down with his shoulders at (sy, sz)
+    place(N+'Hips',Vector((0,sy,sz+sag))+X(al)@(H0-Vector((0,.05,1.44))),X(al)@HR); turn(N+'Neck',X(-14)); upd()
+def toe(L,by,z=0,th=75,x=.11):
+    s=1 if L=='Left' else -1; tiptoe(L,(s*x,by,BALL[L].z+z),th); setrot(N+L+'ToeBase',a.bones[N+L+'ToeBase'].matrix_local.to_3x3()); knee(L,(s*.13,P[N+'Hips'].matrix.translation.y-.35,-.7))
+def clean(t):
+    h=track(t,(0,0),(.16,0),(.42,1),(.50,1),(.63,0),(1,0)); k=track(t,(0,0),(.62,0),(.74,1),(.90,0),(1,0)); hips(.21*h+.05*k,-.085*h-.10*k,58*h+5*k); turn(N+'Neck',X(-22*h))
+    q=rad(track(t,(0,160),(.10,160),(.28,24),(.42,0),(.58,0),(.67,34),(.77,160),(1,160)))
+    for s,L in SIDES:
+        rack,high,hang=Vector((s*.05,-.207,.052)),Vector((s*.095,-.21,-.30)),Vector((s*.10,-.055,-.545)); low=Vector((s*.075,-.02,-.555)); g=SH(L)+track(t,(0,rack),(.10,rack),(.20,high),(.29,hang),(.42,low),(.50,low),(.60,hang),(.68,high),(.77,rack),(1,rack))
+        pole=track(t,(0,Vector((s*.35,-.25,-1))),(.10,Vector((s*.35,-.25,-1))),(.20,Vector((s,.35,.15))),(.68,Vector((s,.35,.15))),(.77,Vector((s*.35,-.25,-1))),(1,Vector((s*.35,-.25,-1)))); reach(L,g,(0,-math.sin(q),-math.cos(q)),(-s,0,0),pole); grip(L)
 def run(MOVES,blend,first,full={}):
     """full: {name: frames} for loops whose way back differs; there t runs 0 to 1 once and t=0 is the still picture"""
     def pose(nm,t): clear(); return MOVES[nm][0](t)

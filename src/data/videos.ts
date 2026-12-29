@@ -375,4 +375,94 @@ export const CLIPS: Record<string, Clip> = {
     light: require('@/assets/exercises/spider-curl-light.mp4'),
     still: require('@/assets/exercises/spider-curl-still.webp'),
   },
+  'one-arm-press': {
+    dark: require('@/assets/exercises/one-arm-press-dark.mp4'),
+    light: require('@/assets/exercises/one-arm-press-light.mp4'),
+    still: require('@/assets/exercises/one-arm-press-still.webp'),
+  },
+  'upright-row': {
+    dark: require('@/assets/exercises/upright-row-dark.mp4'),
+    light: require('@/assets/exercises/upright-row-light.mp4'),
+    still: require('@/assets/exercises/upright-row-still.webp'),
+  },
+  'external-rotation': {
+    dark: require('@/assets/exercises/external-rotation-dark.mp4'),
+    light: require('@/assets/exercises/external-rotation-light.mp4'),
+    still: require('@/assets/exercises/external-rotation-still.webp'),
+  },
+  'supported-rear-raise': {
+    dark: require('@/assets/exercises/supported-rear-raise-dark.mp4'),
+    light: require('@/assets/exercises/supported-rear-raise-light.mp4'),
+    still: require('@/assets/exercises/supported-rear-raise-still.webp'),
+  },
+  'incline-side-raise': {
+    dark: require('@/assets/exercises/incline-side-raise-dark.mp4'),
+    light: require('@/assets/exercises/incline-side-raise-light.mp4'),
+    still: require('@/assets/exercises/incline-side-raise-still.webp'),
+  },
+  'cuban-press': {
+    dark: require('@/assets/exercises/cuban-press-dark.mp4'),
+    light: require('@/assets/exercises/cuban-press-light.mp4'),
+    still: require('@/assets/exercises/cuban-press-still.webp'),
+  },
+  'floor-press': {
+    dark: require('@/assets/exercises/floor-press-dark.mp4'),
+    light: require('@/assets/exercises/floor-press-light.mp4'),
+    still: require('@/assets/exercises/floor-press-still.webp'),
+  },
+  'push-up': {
+    dark: require('@/assets/exercises/push-up-dark.mp4'),
+    light: require('@/assets/exercises/push-up-light.mp4'),
+    still: require('@/assets/exercises/push-up-still.webp'),
+  },
+  'one-arm-bench-press': {
+    dark: require('@/assets/exercises/one-arm-bench-press-dark.mp4'),
+    light: require('@/assets/exercises/one-arm-bench-press-light.mp4'),
+    still: require('@/assets/exercises/one-arm-bench-press-still.webp'),
+  },
+  'feet-up-push-up': {
+    dark: require('@/assets/exercises/feet-up-push-up-dark.mp4'),
+    light: require('@/assets/exercises/feet-up-push-up-light.mp4'),
+    still: require('@/assets/exercises/feet-up-push-up-still.webp'),
+  },
+  deadlift: {
+    dark: require('@/assets/exercises/deadlift-dark.mp4'),
+    light: require('@/assets/exercises/deadlift-light.mp4'),
+    still: require('@/assets/exercises/deadlift-still.webp'),
+  },
+  superman: {
+    dark: require('@/assets/exercises/superman-dark.mp4'),
+    light: require('@/assets/exercises/superman-light.mp4'),
+    still: require('@/assets/exercises/superman-still.webp'),
+  },
+  'reverse-grip-row': {
+    dark: require('@/assets/exercises/reverse-grip-row-dark.mp4'),
+    light: require('@/assets/exercises/reverse-grip-row-light.mp4'),
+    still: require('@/assets/exercises/reverse-grip-row-still.webp'),
+  },
+  'renegade-row': {
+    dark: require('@/assets/exercises/renegade-row-dark.mp4'),
+    light: require('@/assets/exercises/renegade-row-light.mp4'),
+    still: require('@/assets/exercises/renegade-row-still.webp'),
+  },
+  'farmers-walk': {
+    dark: require('@/assets/exercises/farmers-walk-dark.mp4'),
+    light: require('@/assets/exercises/farmers-walk-light.mp4'),
+    still: require('@/assets/exercises/farmers-walk-still.webp'),
+  },
+  thruster: {
+    dark: require('@/assets/exercises/thruster-dark.mp4'),
+    light: require('@/assets/exercises/thruster-light.mp4'),
+    still: require('@/assets/exercises/thruster-still.webp'),
+  },
+  'dumbbell-swing': {
+    dark: require('@/assets/exercises/dumbbell-swing-dark.mp4'),
+    light: require('@/assets/exercises/dumbbell-swing-light.mp4'),
+    still: require('@/assets/exercises/dumbbell-swing-still.webp'),
+  },
+  'clean-and-press': {
+    dark: require('@/assets/exercises/clean-and-press-dark.mp4'),
+    light: require('@/assets/exercises/clean-and-press-light.mp4'),
+    still: require('@/assets/exercises/clean-and-press-still.webp'),
+  },
 };

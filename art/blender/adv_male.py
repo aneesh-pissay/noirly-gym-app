@@ -26,12 +26,6 @@ def pushpress(t):
 def zottman(t):
     c=track(t,(0,1),(.16,1),(.54,0),(.66,0),(.96,1),(1,1)); w=track(t,(0,0),(.16,math.pi*.94),(.54,math.pi*.94),(.66,0),(1,0)); r=rad(12+108*c)
     sup=Vector((0,-math.cos(r),math.sin(r))); arms((.36-.16*c,-.04-.10*c,-1),(.31-.19*c,-math.sin(r),-math.cos(r)),sup*math.cos(w)+Vector((-1,0,0))*math.sin(w))
-def clean(t):
-    h=track(t,(0,0),(.16,0),(.42,1),(.50,1),(.63,0),(1,0)); k=track(t,(0,0),(.62,0),(.74,1),(.90,0),(1,0)); hips(.21*h+.05*k,-.085*h-.10*k,58*h+5*k); turn(N+'Neck',X(-22*h))
-    q=rad(track(t,(0,160),(.10,160),(.28,24),(.42,0),(.58,0),(.67,34),(.77,160),(1,160)))
-    for s,L in SIDES:
-        rack,high,hang=Vector((s*.05,-.207,.052)),Vector((s*.095,-.21,-.30)),Vector((s*.10,-.055,-.545)); low=Vector((s*.075,-.02,-.555)); g=SH(L)+track(t,(0,rack),(.10,rack),(.20,high),(.29,hang),(.42,low),(.50,low),(.60,hang),(.68,high),(.77,rack),(1,rack))
-        pole=track(t,(0,Vector((s*.35,-.25,-1))),(.10,Vector((s*.35,-.25,-1))),(.20,Vector((s,.35,.15))),(.68,Vector((s,.35,.15))),(.77,Vector((s*.35,-.25,-1))),(1,Vector((s*.35,-.25,-1)))); reach(L,g,(0,-math.sin(q),-math.cos(q)),(-s,0,0),pole); grip(L)
 def snatch(t):
     h=track(t,(0,0),(.24,0),(.50,1),(.58,1),(.74,0),(1,0)); k=track(t,(0,0),(.76,0),(.86,1),(.98,0),(1,0)); hips(.245*h+.04*k,-.49*h-.07*k,70*h+3*k); turn(N+'Spine2',Yr(-7*h)); turn(N+'Neck',X(-26*h))
     point(N+'RightShoulder',Vector((-1,.05,.05+track(t,(0,.42),(.10,.42),(.24,0),(.78,0),(.88,.42),(1,.42))))); point(N+'LeftArm',(.42+.50*h,.10*h,-1)); point(N+'LeftForeArm',(.25+.35*h,-.12-.25*h,-1)); fingers('Left',(14,30,42),False)

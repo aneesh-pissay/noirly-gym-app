@@ -5,8 +5,6 @@ import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pose_male import *
 # t runs 0 to 1 and back; t=1 is the still picture
 def hang(L): arm(L,(.30,-.03,-1),(.16,-.06,-1),(-1,0,0))
-def onhip():   # left hand on his hip
-    w=on('Hips',(.205,-.035,1.045)); m=reach('Left',w,(-.55,-.75,-.25),(-1,.35,-.1),(1,.75,.1),'mc'); fingers('Left',(10,30,45),False); return round(m)
 def stand(target,pitch,y,w,toe=0,only=None):
     """leans him so that his shoulders (or one of them) land on target, feet w to each side at y"""
     hips(0,0,pitch); upd(); c=SH(only) if only else (SH('Left')+SH('Right'))/2; q=P[N+'Hips'].matrix.translation+Vector(target)-c; place(N+'Hips',q,X(pitch)@HR)

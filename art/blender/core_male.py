@@ -7,8 +7,6 @@ def heads():   # fingertips behind the ears, elbows wide
     upd(); q=P[N+'Head'].matrix.to_3x3()@P[N+'Head'].bone.matrix_local.to_3x3().inverted(); c=P[N+'Spine2'].matrix.to_3x3()@P[N+'Spine2'].bone.matrix_local.to_3x3().inverted(); m=[]
     for s,L in SIDES: m.append(reach(L,on('Head',(s*.150,.055,1.69)),q@Vector((-s*.22,.72,.60)),q@Vector((-s,-.12,0)),c@Vector((s,-.10,.12)),'mc')); fingers(L,(6,16,24),False)
     return [round(v) for v in m]
-def bent():
-    for s,L in SIDES: foot(L,(s*.15,-.49,FA[L].z)); knee(L,(s*.17,-.5,1.2))
 def lifted(key,body):   # poses with body(lift) until nothing sinks into the floor
     if key not in REST:
         z=0
@@ -55,10 +53,6 @@ def vup(t):
     def body(z): P[N+'Hips'].matrix=Matrix.Translation(p+Vector((0,0,z)))@(X(-90+42*t)@HR).to_4x4(); upd(); [leg(L,-94-36*t,-94-36*t,26,.02) for _,L in SIDES]
     lifted(k+'z',body)
     for s,L in SIDES: w=rad(-92+t*184); d=Vector((s*.06,-math.sin(w),math.cos(w))); b=d+Vector((s*.10,0,0)); point(N+L+'Arm',b); point(N+L+'ForeArm',d); hand(L,d,(-s,0,0)); fingers(L,(2,6,10),False)
-def line(sy,sz,al,sag=0):   # face down with his shoulders at (sy, sz)
-    place(N+'Hips',Vector((0,sy,sz+sag))+X(al)@(H0-Vector((0,.05,1.44))),X(al)@HR); turn(N+'Neck',X(-14)); upd()
-def toe(L,by,z=0,th=75,x=.11):
-    s=1 if L=='Left' else -1; tiptoe(L,(s*x,by,BALL[L].z+z),th); setrot(N+L+'ToeBase',a.bones[N+L+'ToeBase'].matrix_local.to_3x3()); knee(L,(s*.13,P[N+'Hips'].matrix.translation.y-.35,-.7))
 def plank(t):   # a hold: only his breath moves
     line(-.5,.322,83.5,.009*t); curl(0,2.4*t,-2.4*t,0)
     for s,L in SIDES:
