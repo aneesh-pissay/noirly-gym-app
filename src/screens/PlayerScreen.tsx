@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { usePreventRemove } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -6,38 +6,21 @@ import { Button } from '@/components/Button';
 import { Stage } from '@/components/ExercisePicture';
 import { Footer } from '@/components/Footer';
 import { Icon } from '@/components/Icon';
-import { Press } from '@/components/Press';
+import { PlayerTop } from '@/components/PlayerTop';
 import { Text } from '@/components/Text';
+import { WarmUp } from '@/components/WarmUp';
 import { exerciseById } from '@/data/exercises';
 import { clock, endRest, finishSet, skipExercise, START, type Session } from '@/data/session';
+import { warmUpFor } from '@/data/warmup';
 import { levelInfo, repsText, restFor, workoutById } from '@/data/workouts';
+import { useSecondsLeft } from '@/hooks/useSecondsLeft';
 import type { ScreenProps } from '@/navigation/types';
 import { haptics } from '@/services/haptics';
 import { usePlan } from '@/storage/plan';
 import { useTheme } from '@/theme/theme';
-import { GUTTER, TOUCH } from '@/theme/tokens';
+import { GUTTER } from '@/theme/tokens';
 
 const EXTRA_REST_SEC = 15;
-
-/** Seconds left until `endsAt`. Reads the clock, so it stays right after the app was away. */
-function useSecondsLeft(endsAt: number | null, onEnd: () => void): number {
-  const [now, setNow] = useState(Date.now);
-  useEffect(() => {
-    if (endsAt === null) {
-      return;
-    }
-    setNow(Date.now());
-    const id = setInterval(() => {
-      setNow(Date.now());
-      if (Date.now() >= endsAt) {
-        clearInterval(id);
-        onEnd();
-      }
-    }, 250);
-    return () => clearInterval(id);
-  }, [endsAt, onEnd]);
-  return endsAt === null ? 0 : (endsAt - now) / 1000;
-}
 
 export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
   const workout = workoutById(route.params.id);
@@ -49,6 +32,7 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
   const { width, height } = useWindowDimensions();
   const finish = usePlan(s => s.finish);
 
+  const [warm, setWarm] = useState(false);
   const [session, setSession] = useState<Session>(START);
   const [restEndsAt, setRestEndsAt] = useState<number | null>(null);
   const [startedAt] = useState(Date.now);
@@ -87,6 +71,16 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
     ]);
   });
 
+  if (!warm) {
+    return (
+      <WarmUp
+        moves={warmUpFor(workout)}
+        onDone={() => setWarm(true)}
+        onClose={() => navigation.goBack()}
+      />
+    );
+  }
+
   if (session.phase === 'done') {
     const all = session.setsDone === count * sets;
     return (
@@ -117,19 +111,10 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      <View style={styles.top}>
-        <Press
-          accessibilityLabel="End workout"
-          onPress={() => navigation.goBack()}
-          style={styles.close}
-        >
-          <Icon name="close" color={colors.text} />
-        </Press>
-        <Text tone="muted" maxFontSizeMultiplier={1.3}>
-          Exercise {session.exercise + 1} of {count}
-        </Text>
-        <View style={styles.close} />
-      </View>
+      <PlayerTop
+        place={`Exercise ${session.exercise + 1} of ${count}`}
+        onClose={() => navigation.goBack()}
+      />
       <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
         <Stage exercise={exercise} height={Math.min(width, height * 0.42)} />
         {resting ? (
@@ -199,8 +184,6 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  close: { width: TOUCH + 8, height: TOUCH, alignItems: 'center', justifyContent: 'center' },
   content: { paddingBottom: 16 },
   text: { alignItems: 'center', paddingHorizontal: GUTTER, paddingTop: 16, gap: 4 },
   center: { textAlign: 'center' },

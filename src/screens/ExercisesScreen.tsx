@@ -37,7 +37,7 @@ export function ExercisesScreen({ navigation }: ScreenProps<'Exercises'>) {
         <Row
           picture={item}
           title={item.name}
-          detail={levelInfo(item.level).name}
+          detail={item.area === 'Warm-up' ? 'Every level' : levelInfo(item.level).name}
           onPress={() => navigation.navigate('Exercise', { id: item.id })}
         />
       )}

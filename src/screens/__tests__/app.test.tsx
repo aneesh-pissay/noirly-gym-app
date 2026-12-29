@@ -43,6 +43,12 @@ test('player: rest runs out by itself, leaving asks first, finishing moves the p
   await render(<App />);
   await press(screen.getByTestId('open-next'));
   await press(screen.getByTestId('start'));
+  expect(screen.getByText('Warm-up 1 of 5')).toBeTruthy();
+  await act(async () => {
+    jest.advanceTimersByTime(35_000);
+  });
+  expect(screen.getByText('Warm-up 2 of 5')).toBeTruthy();
+  await press(screen.getByTestId('skip-warm-up'));
   expect(screen.getByText('Set 1 of 3')).toBeTruthy();
 
   await press(screen.getByTestId('set-done'));

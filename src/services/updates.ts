@@ -60,10 +60,11 @@ export const useUpdates = create<Updates>((set, get) => ({
     }
     set({ checking: 'busy' });
     try {
-      // The app's only network call. It sends nothing about the user.
+      // The app's only network call. It sends nothing about the user. The time in the address keeps
+      // GitHub's servers from answering with an older copy of the list.
       // eslint-disable-next-line no-restricted-globals
-      const response = await fetch(RELEASES, {
-        headers: { Accept: 'application/vnd.github+json' },
+      const response = await fetch(`${RELEASES}&at=${Date.now()}`, {
+        headers: { Accept: 'application/vnd.github+json', 'Cache-Control': 'no-cache' },
       });
       if (!response.ok) {
         throw new Error(`GitHub answered ${response.status}`);

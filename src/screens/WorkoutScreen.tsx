@@ -5,12 +5,14 @@ import { Footer } from '@/components/Footer';
 import { Hairline, Row } from '@/components/Row';
 import { Text } from '@/components/Text';
 import { exerciseById } from '@/data/exercises';
-import { minutesFor, restFor, setsText, workoutById } from '@/data/workouts';
+import { minutesFor, repsText, restFor, setsText, workoutById } from '@/data/workouts';
+import { warmUpFor, warmUpMinutes } from '@/data/warmup';
 import type { ScreenProps } from '@/navigation/types';
 import { GUTTER } from '@/theme/tokens';
 
 export function WorkoutScreen({ navigation, route }: ScreenProps<'Workout'>) {
   const workout = workoutById(route.params.id);
+  const moves = warmUpFor(workout);
   return (
     <View style={styles.screen}>
       <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -36,6 +38,28 @@ export function WorkoutScreen({ navigation, route }: ScreenProps<'Workout'>) {
             </React.Fragment>
           );
         })}
+        <View style={styles.section}>
+          <Text variant="title" accessibilityRole="header">
+            Warm-up
+          </Text>
+          <Text variant="caption" tone="muted">
+            Comes first and takes about {warmUpMinutes(moves)} minutes. You can skip it.
+          </Text>
+        </View>
+        {moves.map((id, i) => {
+          const move = exerciseById(id);
+          return (
+            <React.Fragment key={id}>
+              {i > 0 ? <Hairline /> : null}
+              <Row
+                picture={move}
+                title={move.name}
+                detail={repsText(move, workout.level)}
+                onPress={() => navigation.navigate('Exercise', { id })}
+              />
+            </React.Fragment>
+          );
+        })}
       </ScrollView>
       <Footer>
         <Button
@@ -51,5 +75,6 @@ export function WorkoutScreen({ navigation, route }: ScreenProps<'Workout'>) {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { paddingBottom: 16 },
+  section: { paddingHorizontal: GUTTER, paddingTop: 32, paddingBottom: 8, gap: 2 },
   intro: { paddingHorizontal: GUTTER, paddingTop: 8, paddingBottom: 16, gap: 8 },
 });

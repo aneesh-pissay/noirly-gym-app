@@ -4,6 +4,7 @@ import path from 'path';
 import { exerciseById, EXERCISES } from '../exercises';
 import { endRest, clock, finishSet, skipExercise, START, type Session } from '../session';
 import { CLIPS } from '../videos';
+import { warmUpFor, warmUpMinutes, warmUpStage } from '../warmup';
 import { LEVELS, minutesFor, planFor, repsText, TYPES, WORKOUTS, workoutsFor } from '../workouts';
 
 const ids = EXERCISES.map(e => e.id);
@@ -25,7 +26,7 @@ test('every exercise is used at its own level, and none comes too early', () => 
       expect(rank.indexOf(exerciseById(id).level)).toBeLessThanOrEqual(rank.indexOf(w.level)),
     );
   });
-  EXERCISES.forEach(e => {
+  EXERCISES.filter(e => e.area !== 'Warm-up').forEach(e => {
     const used = workoutsFor(e.level).flatMap(w => w.exercises);
     expect(used).toContain(e.id);
   });
@@ -53,6 +54,28 @@ test('every video belongs to an exercise and its file and still exist', () => {
 test('every exercise has a video', () => {
   const missing = EXERCISES.filter(e => !CLIPS[e.id]);
   expect(missing.map(e => e.id)).toEqual([]);
+});
+
+test('every workout has its own short warm-up, and every warm-up move is used', () => {
+  const used = new Set(WORKOUTS.flatMap(warmUpFor));
+  expect([...used].sort()).toEqual(
+    EXERCISES.filter(e => e.area === 'Warm-up')
+      .map(e => e.id)
+      .sort(),
+  );
+  WORKOUTS.forEach(w => {
+    expect(w.exercises.filter(id => used.has(id))).toEqual([]);
+    expect(warmUpMinutes(warmUpFor(w))).toBeLessThanOrEqual(3);
+  });
+});
+
+test('a warm-up move gives time to get ready, and changes side half way', () => {
+  const jack = exerciseById('jumping-jack');
+  const thread = exerciseById('thread-the-needle');
+  expect(warmUpStage(33, jack)).toEqual({ name: 'ready', seconds: 3 });
+  expect(warmUpStage(30, jack)).toEqual({ name: 'move', seconds: 30 });
+  expect(warmUpStage(20, thread)).toEqual({ name: 'first', seconds: 5 });
+  expect(warmUpStage(15, thread)).toEqual({ name: 'second', seconds: 15 });
 });
 
 test('reps and length read well', () => {

@@ -32,6 +32,9 @@ VIEW={'Biceps Curl':((-.75,-1,.12),.97,2.12),'Shoulder Press':((-.45,-1,.05),1.1
  'Deadlift':((-1,-.6,.12),.97,2,'floor'),'Superman':((-1,-.6,.28),.3,2,'floor'),'Reverse-Grip Row':((-1,-.6,.14),.8,2,'floor'),'Renegade Row':((-1,-.5,.22),.35,2,'floor'),
  # whole body: open male-whole.blend
  "Farmer's Walk":((-1,-.6,.10),.97,2,'floor'),'Thruster':((-.8,-1,.10),1.1,2.5,'floor'),'Dumbbell Swing':((-1,-.6,.12),.97,2,'floor'),'Clean and Press':((-1,-.6,.12),1.1,2.5,'floor'),
+ # warm-up: open male-warm.blend
+ 'Jumping Jack':((-.3,-1,.06),1.1,2.5,'floor'),'High Knees':((-1,-.6,.10),.97,2,'floor'),'Arm Circles':((-.45,-1,.08),.97,2.1,'floor'),'Hip Circles':((-.45,-1,.10),.97,2,'floor'),
+ 'Cat-Camel':((-1,-.35,.16),.38,2,'floor'),'Thread the Needle':((.6,-1,.32),.40,2,'floor'),'Hip Flexor Stretch':((-1,-.4,.10),.65,2,'floor'),'Greatest Stretch':((-.55,-1,.25),.55,2.1,'floor'),
  'Seated Shoulder Press':((-.8,-1,.22),(0,.22,.86),2.05,'seated'),'Seated Curl':((-.8,-1,.22),(0,.22,.72),1.74,'seated'),'Incline Curl':((-1,-.75,.25),(0,.32,.70),1.72,'recline')}
 frm,mid,scale,*kind=VIEW[nm]; mid=mid if isinstance(mid,tuple) else (0,0,mid)
 for x in bpy.data.collections:
@@ -59,5 +62,5 @@ if kind and (kind[0] in('across','behind','sit','thrust','dip','preacher','side'
                 b.inputs[k].default_value=v
 area('Edge L',(-3,2.6,2.8),(0,0,1.1),1.6,260*edge); area('Edge R',(3,2.2,2.4),(0,0,1.0),1.6,220*edge)
 sc.render.resolution_x=sc.render.resolution_y=720; sc.render.resolution_percentage=100; sc.cycles.samples=24; sc.render.use_persistent_data=True; sc.render.film_transparent=True
-sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGBA'; sc.frame_start,sc.frame_end,sc.frame_step=1,act.get('frames',31),int(os.environ.get('STEP',1))
+sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGBA'; sc.frame_start,sc.frame_end,sc.frame_step=1,int(os.environ.get('END',act.get('frames',31))),int(os.environ.get('STEP',1))
 sc.render.filepath=os.path.join(out,'f_'); bpy.ops.render.render(animation=True)

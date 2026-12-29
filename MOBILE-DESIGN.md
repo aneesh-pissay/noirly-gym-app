@@ -24,7 +24,7 @@ Level        first run, full screen (which root is shown depends on the saved le
 Home         → push Workout/:id, push Exercises
   Workout    → push Exercise/:id, full-screen Player/:id
   Exercises  → push Exercise/:id
-  Player     full screen, X to close
+  Player     full screen, X to close; a timed warm-up first, with one tap to skip it
 entry points: Exercises ← "All exercises" (Home header)
 sheets: none
 android back: default pop; Player confirms once a set is done

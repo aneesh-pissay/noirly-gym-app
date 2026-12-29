@@ -57,6 +57,7 @@ test('offers a new build, downloads it once, and can install again', async () =>
     </>,
   );
   expect(screen.getByText('Build 19, 88 MB')).toBeTruthy();
+  expect(jest.mocked(globalThis.fetch).mock.calls[0][0]).toMatch(/releases\?per_page=10&at=\d+$/);
 
   jest.mocked(Updater!.download).mockRejectedValueOnce(new Error('offline'));
   await act(async () => fireEvent.press(screen.getByTestId('update')));

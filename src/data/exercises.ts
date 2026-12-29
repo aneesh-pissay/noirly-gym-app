@@ -2,6 +2,7 @@ import type { Muscle } from './muscles';
 
 export type Level = 'beginner' | 'intermediate' | 'advanced';
 export type Area =
+  | 'Warm-up'
   | 'Legs'
   | 'Chest'
   | 'Back'
@@ -13,6 +14,7 @@ export type Area =
   | 'Whole body';
 
 export const AREAS: Area[] = [
+  'Warm-up',
   'Legs',
   'Chest',
   'Back',
@@ -1346,6 +1348,131 @@ export const EXERCISES: Exercise[] = [
       'Press them overhead, then lower them the same way.',
     ],
     cue: 'Keep the dumbbells close to your body on the way up.',
+  },
+
+  // Warm-up
+  {
+    id: 'jumping-jack',
+    name: 'Jumping jack',
+    level: 'beginner',
+    area: 'Warm-up',
+    muscles: ['calves', 'sideDelts', 'quads'],
+    bodyweight: true,
+    seconds: 30,
+    steps: [
+      'Stand tall with your feet together and your arms at your sides.',
+      'Jump your feet apart and swing your arms up over your head.',
+      'Jump back to the start and keep going at a steady pace.',
+    ],
+    cue: 'Land softly with your knees a little bent. Step side to side if jumping is too much.',
+  },
+  {
+    id: 'high-knees',
+    name: 'High knees',
+    level: 'beginner',
+    area: 'Warm-up',
+    muscles: ['quads', 'calves', 'abs'],
+    bodyweight: true,
+    seconds: 30,
+    steps: [
+      'Stand tall with your elbows bent.',
+      'Run on the spot, bringing one knee up to hip height, then the other.',
+      'Swing the opposite arm with each knee.',
+    ],
+    cue: 'Stay tall and light on the balls of your feet. March if running is too much.',
+  },
+  {
+    id: 'arm-circles',
+    name: 'Arm circles',
+    level: 'beginner',
+    area: 'Warm-up',
+    muscles: ['sideDelts', 'rearDelts', 'traps'],
+    bodyweight: true,
+    seconds: 30,
+    steps: [
+      'Stand tall and hold your arms out to your sides.',
+      'Draw slow circles with your hands.',
+      'Change direction half way through.',
+    ],
+    cue: 'Start small and let the circles grow.',
+  },
+  {
+    id: 'hip-circles',
+    name: 'Hip circles',
+    level: 'beginner',
+    area: 'Warm-up',
+    muscles: ['glutes', 'obliques'],
+    bodyweight: true,
+    seconds: 30,
+    steps: [
+      'Stand with your feet a little wider than your hips and your hands on your waist.',
+      'Push your hips out to the side, forward, to the other side and back in one smooth circle.',
+      'Change direction half way through.',
+    ],
+    cue: 'Keep your feet flat and your head nearly still.',
+  },
+  {
+    id: 'cat-camel',
+    name: 'Cat-camel',
+    level: 'beginner',
+    area: 'Warm-up',
+    muscles: ['lowerBack', 'abs', 'upperBack'],
+    bodyweight: true,
+    seconds: 30,
+    steps: [
+      'Kneel on all fours with your hands under your shoulders.',
+      'Round your back up toward the ceiling and let your head hang.',
+      'Slowly let your stomach sink and look forward.',
+    ],
+    cue: 'Move slowly and only as far as feels comfortable.',
+  },
+  {
+    id: 'thread-the-needle',
+    name: 'Thread the needle',
+    level: 'beginner',
+    area: 'Warm-up',
+    muscles: ['upperBack', 'rearDelts', 'obliques'],
+    bodyweight: true,
+    seconds: 15,
+    perSide: 'arm',
+    steps: [
+      'Kneel on all fours and reach one arm up to the ceiling, turning your chest with it.',
+      'Bring it down and slide it along the floor under your chest.',
+      'Let that shoulder sink toward the floor, then open up again.',
+    ],
+    cue: 'Keep your hips over your knees. The turn comes from your upper back.',
+  },
+  {
+    id: 'hip-flexor-stretch',
+    name: 'Hip flexor stretch',
+    level: 'beginner',
+    area: 'Warm-up',
+    muscles: ['quads', 'glutes'],
+    bodyweight: true,
+    seconds: 15,
+    perSide: 'leg',
+    steps: [
+      'Kneel on one knee with the other foot in front and your hands on your waist.',
+      'Move your hips forward until you feel a stretch at the front of the back leg.',
+      'Hold for a second, move back and repeat.',
+    ],
+    cue: 'Stay upright and squeeze the glute of the back leg.',
+  },
+  {
+    id: 'greatest-stretch',
+    name: "World's greatest stretch",
+    level: 'beginner',
+    area: 'Warm-up',
+    muscles: ['glutes', 'quads', 'upperBack'],
+    bodyweight: true,
+    seconds: 15,
+    perSide: 'side',
+    steps: [
+      'Take a long step forward and put both hands on the floor beside your front foot.',
+      'Reach the arm nearest your front leg up to the ceiling and follow it with your chest.',
+      'Bring it back down and repeat.',
+    ],
+    cue: 'Keep your back leg long. Rest its knee on the floor if you need to.',
   },
 ];
 

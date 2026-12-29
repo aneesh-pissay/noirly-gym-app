@@ -465,4 +465,44 @@ export const CLIPS: Record<string, Clip> = {
     light: require('@/assets/exercises/clean-and-press-light.mp4'),
     still: require('@/assets/exercises/clean-and-press-still.webp'),
   },
+  'jumping-jack': {
+    dark: require('@/assets/exercises/jumping-jack-dark.mp4'),
+    light: require('@/assets/exercises/jumping-jack-light.mp4'),
+    still: require('@/assets/exercises/jumping-jack-still.webp'),
+  },
+  'high-knees': {
+    dark: require('@/assets/exercises/high-knees-dark.mp4'),
+    light: require('@/assets/exercises/high-knees-light.mp4'),
+    still: require('@/assets/exercises/high-knees-still.webp'),
+  },
+  'arm-circles': {
+    dark: require('@/assets/exercises/arm-circles-dark.mp4'),
+    light: require('@/assets/exercises/arm-circles-light.mp4'),
+    still: require('@/assets/exercises/arm-circles-still.webp'),
+  },
+  'hip-circles': {
+    dark: require('@/assets/exercises/hip-circles-dark.mp4'),
+    light: require('@/assets/exercises/hip-circles-light.mp4'),
+    still: require('@/assets/exercises/hip-circles-still.webp'),
+  },
+  'cat-camel': {
+    dark: require('@/assets/exercises/cat-camel-dark.mp4'),
+    light: require('@/assets/exercises/cat-camel-light.mp4'),
+    still: require('@/assets/exercises/cat-camel-still.webp'),
+  },
+  'thread-the-needle': {
+    dark: require('@/assets/exercises/thread-the-needle-dark.mp4'),
+    light: require('@/assets/exercises/thread-the-needle-light.mp4'),
+    still: require('@/assets/exercises/thread-the-needle-still.webp'),
+  },
+  'hip-flexor-stretch': {
+    dark: require('@/assets/exercises/hip-flexor-stretch-dark.mp4'),
+    light: require('@/assets/exercises/hip-flexor-stretch-light.mp4'),
+    still: require('@/assets/exercises/hip-flexor-stretch-still.webp'),
+  },
+  'greatest-stretch': {
+    dark: require('@/assets/exercises/greatest-stretch-dark.mp4'),
+    light: require('@/assets/exercises/greatest-stretch-light.mp4'),
+    still: require('@/assets/exercises/greatest-stretch-still.webp'),
+  },
 };
