@@ -49,6 +49,14 @@
     "test-renderer": "^1.3.3",
     "typescript": "^6.0.3"
   },
+  "codegenConfig": {
+    "name": "NoirlyGymSpecs",
+    "type": "modules",
+    "jsSrcsDir": "src/specs",
+    "android": {
+      "javaPackageName": "com.noirly.gym.specs"
+    }
+  },
   "engines": {
     "node": ">= 22.11.0"
   }

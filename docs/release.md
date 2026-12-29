@@ -1,8 +1,21 @@
 # Releasing Noirly Gym (Android)
 
-The app id is `com.noirly.gym`. Release builds ask for no network permission:
-`INTERNET` is only in the debug variant, for the Metro dev server, and the release variant removes
-both network permissions if a library adds them.
+The app id is `com.noirly.gym`. Release builds ask for
+`INTERNET` and `REQUEST_INSTALL_PACKAGES`, only so the app can update itself.
+
+## Updates inside the app
+
+Home checks this repo's GitHub releases when the app opens or comes back to the front (at most every
+10 minutes), and when the build line at the bottom is tapped. The highest `-build.N` above the
+installed `versionCode` is offered as "Update available". The app downloads that APK, compares its
+SHA-256 with the one GitHub lists, and opens Android's installer. The person always confirms there.
+
+- Every push to any branch publishes a release, so every push reaches phones once CI has passed.
+- All builds must be signed with the same key. Changing the key means uninstalling the app once.
+- Debug builds and iOS do not check.
+- The code is in `src/services/updates.ts`, `src/components/UpdateNotice.tsx` and
+  `UpdaterModule.kt`. Google Play does not allow apps to update themselves this way: take it and both
+  permissions out of any build meant for Play.
 
 ## What CI builds
 
@@ -71,11 +84,10 @@ scripts/check-release-manifest.sh
 Outputs land in `android/app/build/outputs/apk/release/` and `.../bundle/release/`. Without the
 variables the build is signed with the debug key, for testing only.
 
-## Offline check
+## Permission check
 
-`scripts/check-release-manifest.sh` reads the merged release manifest and fails if it contains
-`INTERNET` or `ACCESS_NETWORK_STATE`. When `aapt2` is installed it also dumps the permissions from the built APK. CI runs it after every release
-build. To check by hand:
+`scripts/check-release-manifest.sh` reads the permissions of the built APK and fails if there is any
+beyond `INTERNET`, `REQUEST_INSTALL_PACKAGES` and `VIBRATE`. CI runs it after every release build. To check by hand:
 
 ```sh
 $ANDROID_HOME/build-tools/<version>/aapt2 dump permissions android/app/build/outputs/apk/release/app-release.apk

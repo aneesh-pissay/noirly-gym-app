@@ -1,41 +1,25 @@
 #!/usr/bin/env bash
-# Fails if the release build asks for any network permission. The app works fully offline.
-# Run after `./gradlew assembleRelease` (or bundleRelease) from the repo root.
+# Fails if the release APK asks for any Android permission the app does not need.
+# INTERNET and REQUEST_INSTALL_PACKAGES are there only for updates from the GitHub releases.
+# Run after `./gradlew assembleRelease` from the repo root, with ANDROID_HOME set.
 set -euo pipefail
 
-forbidden='android.permission.(ACCESS_NETWORK_STATE|INTERNET)'
-status=0
+allowed='android\.permission\.(INTERNET|REQUEST_INSTALL_PACKAGES|VIBRATE)'
 
-# Prefer the final packaged manifest (merged_manifests), then the main merged one.
-manifest=$(find android/app/build/intermediates/merged_manifests -path '*release*' \
-  -name AndroidManifest.xml 2>/dev/null | head -n 1 || true)
-if [[ -z "$manifest" ]]; then
-  manifest=$(find android/app/build/intermediates/merged_manifest -path '*release*' \
-    -name AndroidManifest.xml 2>/dev/null | head -n 1 || true)
-fi
-if [[ -z "$manifest" ]]; then
-  echo "No merged release manifest found. Build the release variant first." >&2
+apk=$(find android/app/build/outputs/apk/release -name '*.apk' 2>/dev/null | head -n 1 || true)
+aapt2=$(find "${ANDROID_HOME:-/nonexistent}/build-tools" \( -name aapt2 -o -name aapt2.exe \) -type f 2>/dev/null | sort | tail -n 1 || true)
+if [[ -z "$apk" || -z "$aapt2" ]]; then
+  echo "Needs a built release APK and aapt2 from ANDROID_HOME." >&2
   exit 1
 fi
-echo "Merged release manifest: $manifest"
-if grep -Eq "$forbidden" "$manifest"; then
-  echo "FAIL: the merged release manifest requests a network permission it should not:" >&2
-  grep -En "$forbidden" "$manifest" >&2
-  status=1
-else
-  echo "OK: no network permissions in the merged release manifest."
-fi
 
-# Double-check the packaged APK when aapt2 is available.
-apk=$(find android/app/build/outputs/apk/release -name '*.apk' 2>/dev/null | head -n 1 || true)
-aapt2=$(find "${ANDROID_HOME:-/nonexistent}/build-tools" -name aapt2 -type f 2>/dev/null | sort | tail -n 1 || true)
-if [[ -n "$apk" && -n "$aapt2" ]]; then
-  echo "Permissions in $(basename "$apk"):"
-  "$aapt2" dump permissions "$apk" | tee /tmp/apk-permissions.txt
-  if grep -Eq "$forbidden" /tmp/apk-permissions.txt; then
-    echo "FAIL: the release APK requests a network permission it should not." >&2
-    status=1
-  fi
+asked=$("$aapt2" dump permissions "$apk" | tr -d '\r' | sed -n "s/^uses-permission[^:]*: name='\([^']*\)'.*/\1/p")
+echo "Permissions in $(basename "$apk"):"
+echo "$asked"
+extra=$(echo "$asked" | grep '^android\.permission\.' | grep -Evx "$allowed" || true)
+if [[ -n "$extra" ]]; then
+  echo "FAIL: the release APK asks for permissions it should not:" >&2
+  echo "$extra" >&2
+  exit 1
 fi
-
-exit $status
+echo "OK: nothing beyond updates and vibration."

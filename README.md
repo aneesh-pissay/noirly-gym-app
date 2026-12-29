@@ -2,7 +2,8 @@
 
 Home workouts with adjustable dumbbells and one adjustable bench, at three levels: beginner,
 intermediate and advanced. Each exercise is shown by a 3D man as a short video loop. No account, no
-ads, no analytics, no internet.
+ads, no analytics. It works offline and only uses the internet to update itself from this repo's
+releases.
 
 Built with React Native 0.89 (CLI, New Architecture) and TypeScript.
 
@@ -23,8 +24,8 @@ npm test               # Jest: exercise data, workout steps, main flows
 
 ## Release builds
 
-CI builds a release APK and a Play Store bundle on every run. Signing setup, the offline
-permission check and the iOS to-do list are in [docs/release.md](docs/release.md).
+CI builds a release APK and a Play Store bundle on every run. Signing setup, app updates,
+the permission check and the iOS to-do list are in [docs/release.md](docs/release.md).
 
 ## Layout
 

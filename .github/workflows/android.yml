@@ -98,7 +98,7 @@ jobs:
           NOIRLY_GYM_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew assembleRelease bundleRelease --no-daemon
 
-      - name: Check the release build has no network permissions
+      - name: Check the release build asks only for the permissions it needs
         run: scripts/check-release-manifest.sh
 
       - name: Verify the APK signature

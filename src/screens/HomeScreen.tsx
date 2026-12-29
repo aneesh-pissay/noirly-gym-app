@@ -9,6 +9,7 @@ import { Press } from '@/components/Press';
 import { Hairline, Row } from '@/components/Row';
 import { Text } from '@/components/Text';
 import { TypePicker } from '@/components/TypePicker';
+import { BuildLine, UpdateNotice } from '@/components/UpdateNotice';
 import { exerciseById } from '@/data/exercises';
 import { CLIPS } from '@/data/videos';
 import {
@@ -56,6 +57,7 @@ export function HomeScreen({ navigation }: ScreenProps<'Home'>) {
 
   return (
     <ScrollView contentContainerStyle={{ paddingTop: 8, paddingBottom: insets.bottom + 24 }}>
+      <UpdateNotice />
       <LevelSwitch value={level} onChange={setLevel} />
       <View style={styles.types}>
         <TypePicker value={type} onChange={setType} />
@@ -95,6 +97,7 @@ export function HomeScreen({ navigation }: ScreenProps<'Home'>) {
           <Row picture={coverFor(w)} title={w.name} detail={lengthOf(w)} onPress={() => open(w)} />
         </React.Fragment>
       ))}
+      <BuildLine />
     </ScrollView>
   );
 }

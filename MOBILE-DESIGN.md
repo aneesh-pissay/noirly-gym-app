@@ -11,7 +11,8 @@ adjustable bench (upright to decline). Calm, plain language, image led.
 - Stack: bare React Native, React Navigation native stack, `StyleSheet` tokens.
 - Platforms: Android first class, iOS best effort, web none.
 - Posture: unified brand, with native headers and transitions.
-- Offline: N/A. Everything ships inside the app and it makes no network calls.
+- Offline: everything ships inside the app. The only network use is the update check and download
+  from the GitHub releases. A failed automatic check stays silent.
 - Dials: expression 5, motion 3, density 3.
 
 ## Nav Read

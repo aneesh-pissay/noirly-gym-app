@@ -1,6 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- The app works fully offline. Libraries may ask for these, so remove them. -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- A library asks for this and nothing here needs it. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
 </manifest>
