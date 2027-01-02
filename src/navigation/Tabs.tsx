@@ -37,7 +37,7 @@ export function Tabs() {
         headerTitleContainerStyle: styles.titleBox,
         headerTitleStyle: styles.title,
         headerTitleAllowFontScaling: false,
-        tabBarStyle: [styles.bar, { height: BAR + bottom, borderTopColor: colors.line }],
+        tabBarStyle: [styles.bar, { height: BAR + bottom, backgroundColor: colors.surface }],
         tabBarItemStyle: styles.item,
         tabBarIconStyle: styles.icon,
         tabBarButtonTestID: `tab-${route.name}`,
@@ -70,7 +70,7 @@ export function Tabs() {
 const styles = StyleSheet.create({
   titleBox: { marginHorizontal: GUTTER },
   title: { fontFamily: SANS_MEDIUM, fontSize: 24, letterSpacing: -0.4 },
-  bar: { borderTopWidth: StyleSheet.hairlineWidth, elevation: 0 },
+  bar: { borderTopWidth: 0, elevation: 0 },
   item: { paddingTop: 8 },
   icon: {
     width: 56,

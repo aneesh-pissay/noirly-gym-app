@@ -47,7 +47,7 @@ test('the questions make a plan, and its workouts fit the answers', async () => 
   expect(screen.getByText('Monday 28 December')).toBeTruthy();
   expect(screen.getByText(/exercises, about 20 min/)).toBeTruthy();
   await press('open-next');
-  expect(screen.getByText(/resting 120 seconds/)).toBeTruthy();
+  expect(screen.getByLabelText('120 seconds rest')).toBeTruthy();
 });
 
 test('a day can be made a rest day, and a finished workout is checked off', async () => {

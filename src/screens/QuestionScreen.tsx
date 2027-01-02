@@ -66,14 +66,14 @@ function DaysStep({ answers: { days }, set }: StepProps) {
               }
               style={({ pressed }) => [
                 styles.day,
-                { borderColor: on ? colors.text : colors.line },
-                on && { backgroundColor: colors.raised },
+                { backgroundColor: on ? colors.text : colors.surface, boxShadow: colors.shadow },
                 pressed && { opacity: 0.6 },
               ]}
             >
               <Text
                 variant={on ? 'strong' : 'body'}
                 tone={on ? 'text' : 'muted'}
+                style={on && { color: colors.surface }}
                 maxFontSizeMultiplier={1.1}
               >
                 {name.slice(0, 2)}
@@ -301,7 +301,6 @@ const styles = StyleSheet.create({
   day: {
     flex: 1,
     minHeight: 60,
-    borderWidth: 1,
     borderRadius: RADIUS,
     alignItems: 'center',
     justifyContent: 'center',

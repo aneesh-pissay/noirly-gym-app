@@ -2,8 +2,9 @@ import React, { useEffect } from 'react';
 import { AppState, StyleSheet, View } from 'react-native';
 import { useUpdates } from '@/services/updates';
 import { useTheme } from '@/theme/theme';
-import { GUTTER, RADIUS } from '@/theme/tokens';
+import { GUTTER } from '@/theme/tokens';
 import { Button } from './Button';
+import { Card } from './Card';
 import { Text } from './Text';
 
 /** Shown at the top of Today and Settings while a newer build is waiting on GitHub. */
@@ -40,22 +41,24 @@ export function UpdateNotice() {
   }[step];
 
   return (
-    <View style={[styles.notice, { borderColor: colors.line }]}>
-      <View style={styles.words} accessibilityLiveRegion="polite">
-        <Text variant="strong">Update available</Text>
-        <Text variant="caption" tone="muted">
-          {detail}
-        </Text>
+    <Card>
+      <View style={styles.row}>
+        <View style={styles.words} accessibilityLiveRegion="polite">
+          <Text variant="strong">Update available</Text>
+          <Text variant="caption" tone="muted">
+            {detail}
+          </Text>
+        </View>
+        {/* It stays where it is while it downloads, so nothing on the screen moves. */}
+        <Button inRow label={label} disabled={downloading} onPress={start} testID="update" />
+        {downloading ? (
+          <View
+            accessibilityRole="progressbar"
+            style={[styles.bar, { width: percent, backgroundColor: colors.progress }]}
+          />
+        ) : null}
       </View>
-      {/* It stays where it is while it downloads, so nothing on the screen moves. */}
-      <Button inRow label={label} disabled={downloading} onPress={start} testID="update" />
-      {downloading ? (
-        <View
-          accessibilityRole="progressbar"
-          style={[styles.bar, { width: percent, backgroundColor: colors.text }]}
-        />
-      ) : null}
-    </View>
+    </Card>
   );
 }
 
@@ -72,7 +75,7 @@ export function BuildLine() {
     failed: 'Could not check. Are you online?',
   }[checking];
   return (
-    <View style={styles.build}>
+    <View style={styles.row}>
       <View style={styles.words} accessibilityLiveRegion="polite">
         <Text>Build {build}</Text>
         <Text variant="caption" tone="muted">
@@ -92,29 +95,14 @@ export function BuildLine() {
 }
 
 const styles = StyleSheet.create({
-  notice: {
+  row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 16,
     minHeight: 76,
-    marginHorizontal: GUTTER,
-    marginBottom: 16,
-    paddingLeft: 16,
-    paddingRight: 12,
+    paddingHorizontal: GUTTER,
     paddingVertical: 12,
-    borderWidth: 1,
-    borderRadius: RADIUS,
-    overflow: 'hidden',
   },
   words: { flex: 1, gap: 2 },
-  bar: { position: 'absolute', left: 0, bottom: 0, height: 3 },
-  build: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 16,
-    minHeight: 68,
-    // Its button lines up with the one in the notice above it.
-    paddingLeft: GUTTER,
-    paddingRight: GUTTER + 13,
-  },
+  bar: { position: 'absolute', left: 0, bottom: 0, height: 4 },
 });

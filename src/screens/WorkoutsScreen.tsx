@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { Group } from '@/components/Card';
 import { Chips } from '@/components/Chips';
-import { Hairline, Row } from '@/components/Row';
+import { Row } from '@/components/Row';
 import { Segments } from '@/components/Segments';
 import { Text } from '@/components/Text';
 import { exerciseById, type Level } from '@/data/exercises';
 import { coverFor, lengthOf, LEVELS, TYPES, workoutsFor, type WorkoutType } from '@/data/workouts';
 import type { TabProps } from '@/navigation/types';
 import { usePlan } from '@/storage/plan';
-import { GUTTER } from '@/theme/tokens';
+import { GAP, GUTTER } from '@/theme/tokens';
 
 /** Every workout, by level and type. Looking at another level here does not change yours. */
 export function WorkoutsScreen({ navigation }: TabProps<'Workouts'>) {
@@ -19,7 +20,9 @@ export function WorkoutsScreen({ navigation }: TabProps<'Workouts'>) {
   return (
     <View style={styles.screen}>
       <View style={styles.filters}>
-        <Segments options={LEVELS} value={level} onChange={setLooking} />
+        <View style={styles.levels}>
+          <Segments options={LEVELS} value={level} onChange={setLooking} />
+        </View>
         <Chips options={TYPES} value={type} onChange={setType} />
       </View>
       <ScrollView key={`${level} ${type}`} contentContainerStyle={styles.content}>
@@ -28,17 +31,17 @@ export function WorkoutsScreen({ navigation }: TabProps<'Workouts'>) {
             <Text variant="title" accessibilityRole="header" style={styles.header}>
               {t.name}
             </Text>
-            {workoutsFor(level, t.id).map((w, i) => (
-              <React.Fragment key={w.id}>
-                {i > 0 ? <Hairline /> : null}
+            <Group pictures>
+              {workoutsFor(level, t.id).map(w => (
                 <Row
+                  key={w.id}
                   picture={exerciseById(coverFor(w))}
                   title={w.name}
                   detail={lengthOf(w)}
                   onPress={() => navigation.navigate('Workout', { id: w.id })}
                 />
-              </React.Fragment>
-            ))}
+              ))}
+            </Group>
           </View>
         ))}
       </ScrollView>
@@ -48,7 +51,8 @@ export function WorkoutsScreen({ navigation }: TabProps<'Workouts'>) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  filters: { paddingTop: 4, paddingBottom: 8, gap: 12 },
+  filters: { paddingTop: 4, paddingBottom: 8, gap: GAP },
+  levels: { paddingHorizontal: GUTTER },
   content: { paddingBottom: 24 },
   header: { paddingHorizontal: GUTTER, paddingTop: 16, paddingBottom: 8 },
 });

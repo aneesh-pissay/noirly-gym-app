@@ -2,13 +2,13 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { exerciseById } from '@/data/exercises';
-import { clock } from '@/data/session';
 import { GET_READY_SEC, WARM_UP_SEC, warmUpStage } from '@/data/warmup';
 import { useSecondsLeft } from '@/hooks/useSecondsLeft';
 import { haptics } from '@/services/haptics';
 import { useTheme } from '@/theme/theme';
 import { GUTTER } from '@/theme/tokens';
 import { Button } from './Button';
+import { Countdown } from './Countdown';
 import { Stage } from './ExercisePicture';
 import { Footer } from './Footer';
 import { PlayerTop } from './PlayerTop';
@@ -47,6 +47,12 @@ export function WarmUp({ moves, onDone, onClose }: Props) {
       haptics.tick();
     }
   }, [stage.name]);
+  const total = {
+    ready: GET_READY_SEC,
+    move: WARM_UP_SEC,
+    first: WARM_UP_SEC / 2,
+    second: WARM_UP_SEC / 2,
+  }[stage.name];
   const words = {
     ready: 'Get ready',
     move: 'Keep moving',
@@ -55,22 +61,20 @@ export function WarmUp({ moves, onDone, onClose }: Props) {
   }[stage.name];
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      <PlayerTop place={`Warm-up ${index + 1} of ${moves.length}`} onClose={onClose} />
+    <View style={[styles.screen, { backgroundColor: colors.surface, paddingTop: insets.top }]}>
+      <PlayerTop
+        place={`Warm-up ${index + 1} of ${moves.length}`}
+        count={moves.length}
+        at={index}
+        onClose={onClose}
+      />
       <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-        <Stage exercise={move} height={Math.min(width, height * 0.42)} />
+        <Stage exercise={move} height={Math.min(width, height * 0.32)} />
         <View style={styles.text}>
           <Text variant="display" style={styles.center} accessibilityRole="header">
             {move.name}
           </Text>
-          <Text
-            variant="timer"
-            style={styles.digits}
-            maxFontSizeMultiplier={1.2}
-            accessibilityLabel={`${Math.ceil(stage.seconds)} seconds left`}
-          >
-            {clock(stage.seconds)}
-          </Text>
+          <Countdown left={stage.seconds} total={total} label="seconds left" />
           <Text variant="title" style={styles.center} accessibilityLiveRegion="polite">
             {words}
           </Text>
@@ -96,6 +100,5 @@ const styles = StyleSheet.create({
   content: { paddingBottom: 16 },
   text: { alignItems: 'center', paddingHorizontal: GUTTER, paddingTop: 16, gap: 4 },
   center: { textAlign: 'center' },
-  digits: { fontVariant: ['tabular-nums'] },
   cue: { marginTop: 8 },
 });

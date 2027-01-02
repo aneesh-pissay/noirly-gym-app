@@ -2,13 +2,14 @@ import React from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Card, Group } from '@/components/Card';
 import { Stage } from '@/components/ExercisePicture';
 import { Text } from '@/components/Text';
 import { exerciseById, type Exercise } from '@/data/exercises';
 import { muscleList } from '@/data/muscles';
 import type { ScreenProps } from '@/navigation/types';
 import { useTheme } from '@/theme/theme';
-import { GUTTER } from '@/theme/tokens';
+import { GAP, GUTTER, SANS_MEDIUM } from '@/theme/tokens';
 
 const BENCH: Record<NonNullable<Exercise['bench']>, string> = {
   flat: 'Dumbbells and a flat bench',
@@ -37,34 +38,39 @@ export function ExerciseScreen({ route }: ScreenProps<'Exercise'>) {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}>
-      <Stage exercise={exercise} height={Math.min(width, height * 0.46)} active={focused} />
-      <View style={styles.content}>
+    <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}>
+      <Card>
+        <Stage exercise={exercise} height={Math.min(width, height * 0.44)} active={focused} />
+      </Card>
+      <Group>
         <Fact label="You need" value={needs(exercise)} />
         <Fact label="Works" value={muscleList(exercise.muscles)} />
-        <Text variant="title" accessibilityRole="header" style={styles.heading}>
-          How to do it
-        </Text>
-        {exercise.steps.map((step, i) => (
-          <View key={step} style={styles.step} accessible>
-            <Text variant="strong" tone="muted" style={styles.number}>
-              {i + 1}
-            </Text>
-            <Text style={styles.stepText}>{step}</Text>
-          </View>
-        ))}
-        <View style={[styles.cue, { borderTopColor: colors.line }]}>
-          <Text variant="strong">Watch for</Text>
-          <Text>{exercise.cue}</Text>
+        <Fact label="Watch for" value={exercise.cue} />
+      </Group>
+      <Card>
+        <View style={styles.steps}>
+          <Text variant="title" accessibilityRole="header">
+            How to do it
+          </Text>
+          {exercise.steps.map((step, i) => (
+            <View key={step} style={styles.step} accessible>
+              <View style={[styles.number, { backgroundColor: colors.raised }]}>
+                <Text variant="caption" allowFontScaling={false} style={styles.digit}>
+                  {i + 1}
+                </Text>
+              </View>
+              <Text style={styles.stepText}>{step}</Text>
+            </View>
+          ))}
         </View>
-      </View>
+      </Card>
     </ScrollView>
   );
 }
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (
-    <View accessible>
+    <View accessible style={styles.fact}>
       <Text variant="caption" tone="muted">
         {label}
       </Text>
@@ -74,10 +80,17 @@ function Fact({ label, value }: { label: string; value: string }) {
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: GUTTER, paddingTop: 20, gap: 12 },
-  heading: { marginTop: 16 },
-  step: { flexDirection: 'row' },
-  number: { width: 28 },
+  content: { paddingTop: 8, gap: GAP },
+  fact: { padding: GUTTER, paddingVertical: 12, gap: 2 },
+  steps: { padding: GUTTER, gap: 16 },
+  step: { flexDirection: 'row', gap: 12 },
+  number: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  digit: { fontFamily: SANS_MEDIUM },
   stepText: { flex: 1 },
-  cue: { marginTop: 8, paddingTop: 16, borderTopWidth: StyleSheet.hairlineWidth, gap: 2 },
 });

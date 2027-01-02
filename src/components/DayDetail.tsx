@@ -5,6 +5,7 @@ import { daysOf, planWorkout, type Day, type History, type Plan } from '@/data/s
 import { lengthOf, workoutById } from '@/data/workouts';
 import { GUTTER } from '@/theme/tokens';
 import { Button } from './Button';
+import { Card } from './Card';
 import { Text } from './Text';
 
 type Props = {
@@ -14,6 +15,8 @@ type Props = {
   today: DateKey;
   onOpen: (workoutId: string) => void;
   onChange: () => void;
+  /** Him doing the day's first exercise. */
+  picture?: React.ReactNode;
 };
 
 /** "tomorrow", or "on Friday". */
@@ -23,7 +26,7 @@ function when(date: DateKey, today: DateKey): string {
 }
 
 /** What one day of the plan holds, and what can be done with it. */
-export function DayDetail({ day, plan, history, today, onOpen, onChange }: Props) {
+export function DayDetail({ day, plan, history, today, onOpen, onChange, picture }: Props) {
   const { date, kind, workouts } = day;
   const ahead = date >= today && kind !== 'done';
   const names = workouts.map(id => workoutById(id).name).join(', ');
@@ -44,30 +47,33 @@ export function DayDetail({ day, plan, history, today, onOpen, onChange }: Props
   }[kind];
 
   return (
-    <View style={styles.detail}>
-      <Text tone="muted">{dayName(date, today)}</Text>
-      <Text variant="display" accessibilityRole="header">
-        {title}
-      </Text>
-      {text ? (
-        <Text tone="muted" style={styles.words}>
-          {text}
+    <Card>
+      {picture}
+      <View style={styles.detail}>
+        <Text tone="muted">{dayName(date, today)}</Text>
+        <Text variant="display" accessibilityRole="header">
+          {title}
         </Text>
-      ) : null}
-      {ahead ? (
-        <View style={styles.buttons}>
-          {kind === 'training' ? (
-            <Button label="View workout" onPress={() => onOpen(workouts[0])} testID="open-next" />
-          ) : null}
-          <Button quiet label="Change this day" onPress={onChange} testID="change-day" />
-        </View>
-      ) : null}
-    </View>
+        {text ? (
+          <Text tone="muted" style={styles.words}>
+            {text}
+          </Text>
+        ) : null}
+        {ahead ? (
+          <View style={styles.buttons}>
+            {kind === 'training' ? (
+              <Button label="View workout" onPress={() => onOpen(workouts[0])} testID="open-next" />
+            ) : null}
+            <Button quiet label="Change this day" onPress={onChange} testID="change-day" />
+          </View>
+        ) : null}
+      </View>
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  detail: { paddingHorizontal: GUTTER, paddingTop: 16 },
+  detail: { padding: GUTTER },
   words: { marginTop: 4 },
   buttons: { marginTop: 20, gap: 8 },
 });

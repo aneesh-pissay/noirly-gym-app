@@ -23,7 +23,7 @@ export function Press({ children, style, row, ...rest }: Props) {
     <Pressable
       accessibilityRole="button"
       android_ripple={row ? { color: colors.raised } : undefined}
-      onPressIn={still ? undefined : () => to(0.98)}
+      onPressIn={still ? undefined : () => to(0.97)}
       onPressOut={still ? undefined : () => to(1)}
       {...rest}
     >

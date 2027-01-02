@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { Card } from '@/components/Card';
 import { Mark, Week, WeekdayNames } from '@/components/DayCells';
 import { DayDetail } from '@/components/DayDetail';
 import { Icon } from '@/components/Icon';
 import { Press } from '@/components/Press';
 import { PlanPrompt } from '@/components/PlanPrompt';
+import { Stats } from '@/components/Stats';
 import { Text } from '@/components/Text';
 import { addMonths, monthName, monthWeeks } from '@/data/dates';
 import { daysOf, startAnswers, type Plan } from '@/data/schedule';
@@ -12,7 +14,7 @@ import { useToday } from '@/hooks/useToday';
 import type { TabProps } from '@/navigation/types';
 import { useSchedule } from '@/storage/schedule';
 import { useTheme } from '@/theme/theme';
-import { GUTTER, TOUCH } from '@/theme/tokens';
+import { GAP, GUTTER, TOUCH } from '@/theme/tokens';
 
 const MONTHS_AHEAD = 6;
 
@@ -41,6 +43,9 @@ export function CalendarScreen({ navigation }: TabProps<'Calendar'>) {
   }, [plan, history, today, month]);
 
   const day = daysOf(plan, history, today, selected, selected)[0];
+  const inMonth = Object.keys(history)
+    .filter(date => date.startsWith(month))
+    .flatMap(date => history[date]).length;
   const first = [saved?.since ?? today, ...Object.keys(history)].sort()[0].slice(0, 7);
   const turn = (by: number) => {
     const next = addMonths(month, by);
@@ -61,34 +66,38 @@ export function CalendarScreen({ navigation }: TabProps<'Calendar'>) {
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      {saved ? null : (
-        <View style={styles.prompt}>
-          <PlanPrompt main />
+      {saved ? null : <PlanPrompt main />}
+      <Stats
+        items={[
+          { value: inMonth, label: 'done this month' },
+          { value: Object.values(history).flat().length, label: 'done in total' },
+        ]}
+      />
+      <Card>
+        <View style={styles.head}>
+          {arrow('back', 'Previous month', -1, month > first)}
+          <Text variant="title" accessibilityRole="header" accessibilityLiveRegion="polite">
+            {monthName(month)}
+          </Text>
+          {arrow('chevron', 'Next month', 1, month < addMonths(today, MONTHS_AHEAD))}
         </View>
-      )}
-      <View style={styles.head}>
-        {arrow('back', 'Previous month', -1, month > first)}
-        <Text variant="title" accessibilityRole="header" accessibilityLiveRegion="polite">
-          {monthName(month)}
-        </Text>
-        {arrow('chevron', 'Next month', 1, month < addMonths(today, MONTHS_AHEAD))}
-      </View>
-      <View style={styles.month}>
-        <WeekdayNames />
-        {weeks.map((days, i) => (
-          <Week key={i} days={days} today={today} selected={selected} onSelect={setSelected} />
-        ))}
-        <View style={styles.legend} importantForAccessibility="no-hide-descendants">
-          {(['training', 'done', 'missed'] as const).map(kind => (
-            <View key={kind} style={styles.entry}>
-              <Mark kind={kind} />
-              <Text variant="caption" tone="muted">
-                {{ training: 'Training', done: 'Done', missed: 'Missed' }[kind]}
-              </Text>
-            </View>
+        <View style={styles.month}>
+          <WeekdayNames />
+          {weeks.map((days, i) => (
+            <Week key={i} days={days} today={today} selected={selected} onSelect={setSelected} />
           ))}
+          <View style={styles.legend} importantForAccessibility="no-hide-descendants">
+            {(['training', 'done', 'missed'] as const).map(kind => (
+              <View key={kind} style={styles.entry}>
+                <Mark kind={kind} />
+                <Text variant="caption" tone="muted">
+                  {{ training: 'Training', done: 'Done', missed: 'Missed' }[kind]}
+                </Text>
+              </View>
+            ))}
+          </View>
         </View>
-      </View>
+      </Card>
       {saved || day.kind === 'done' ? (
         <DayDetail
           day={day}
@@ -104,16 +113,16 @@ export function CalendarScreen({ navigation }: TabProps<'Calendar'>) {
 }
 
 const styles = StyleSheet.create({
-  content: { paddingBottom: 24 },
-  prompt: { paddingBottom: 16 },
+  content: { paddingTop: 8, paddingBottom: 24, gap: GAP },
   head: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: GUTTER - 8,
+    paddingTop: 4,
+    paddingHorizontal: 4,
   },
   arrow: { width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center' },
-  month: { paddingHorizontal: GUTTER, gap: 4 },
-  legend: { flexDirection: 'row', gap: 20, paddingTop: 8 },
+  month: { paddingHorizontal: GUTTER - 4, paddingBottom: GUTTER, gap: 4 },
+  legend: { flexDirection: 'row', gap: 20, paddingTop: 8, paddingHorizontal: 4 },
   entry: { flexDirection: 'row', alignItems: 'center', gap: 6 },
 });

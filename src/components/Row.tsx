@@ -10,7 +10,7 @@ import { Text } from './Text';
 
 type Props = { picture: Exercise; title: string; detail: string; onPress: () => void };
 
-/** Picture, name and one line of detail. Opens a screen. */
+/** Picture, name and one line of detail, in a Group. Opens a screen. */
 export function Row({ picture, title, detail, onPress }: Props) {
   const { colors } = useTheme();
   return (
@@ -29,19 +29,13 @@ export function Row({ picture, title, detail, onPress }: Props) {
   );
 }
 
-export function Hairline() {
-  const { colors } = useTheme();
-  return <View style={[styles.line, { backgroundColor: colors.line }]} />;
-}
-
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 16,
-    paddingVertical: 8,
+    paddingVertical: 10,
     paddingHorizontal: GUTTER,
   },
   text: { flex: 1, gap: 2 },
-  line: { height: StyleSheet.hairlineWidth, marginLeft: GUTTER + 72 + 16, marginRight: GUTTER },
 });

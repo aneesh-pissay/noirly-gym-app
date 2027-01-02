@@ -38,17 +38,26 @@ max taps to any core screen: 1
 
 ## Design system
 
-- **Signature:** the 3D man stands directly in the screen. Each video comes in a dark and a
-  light version on that mode's page colour, so there is no box around him in either.
-- **Colour:** one graphite ramp, one accent (Noirly gold). Gold marks the one main action and the
-  muscles an exercise trains. Nothing else is gold.
-- **Type:** Hanken Grotesk only. Roles: display, title, body, caption, plus the player's timer.
-- **Shape:** buttons and controls 12, pictures 12. No shadows, gradients or blur.
-- **Grouping:** space and hairlines, not cards.
-- **Spacing:** 4, 8, 12, 16, 20, 24, 32. Side padding is always 20.
+- **Style:** Soft UI Evolution (the phone pick for fitness apps), with small quick feedback as the
+  accent. Noirly's own colours and font stay; the style only sets shape, depth, spacing and motion.
+- **Signature:** the 3D man stands in a card, or fills the player. Each video comes in a dark and a
+  light version on that mode's card colour (`surface`), so there is no box around him in either.
+- **Colour:** one graphite ramp, one accent (Noirly gold). Gold marks the one main action, progress
+  (rings, bars, finished days) and the muscles an exercise trains. Nothing else is gold. As a line in
+  light mode it is darker (`progress`), so it can be seen.
+- **Type:** Hanken Grotesk only. Roles: display, title, body, caption, number for
+  large figures, plus the player's timer.
+- **Shape:** cards 20, buttons, controls and pictures 14. No gradients or blur.
+- **Depth:** page, card, control: three steps of graphite. Light mode adds one soft shadow under
+  cards (0 6 16 at 10%); dark mode has none.
+- **Grouping:** one topic per card (`Card`), rows in a `Group` with hairlines. 12 between cards.
+- **Progress:** `Ring` for a part of a whole and for countdowns, bars for the place in a workout.
+  Large numbers first, small words under them (`Stats`).
+- **Spacing:** 4, 8, 12, 16, 20, 24, 32. Beside and inside cards it is always 16.
 - **Tab bar:** the picked tab has a filled pill behind its icon and brighter words, never gold.
 - **Placement:** big title top left, filters under it, content below, the main action at the bottom.
-- **Touch:** at least 48 dp. Presses scale to 0.98, or not at all with reduced motion.
+- **Touch:** at least 48 dp. Presses scale to 0.97. Rings fill in 0.6 s and
+  beat in the last 3 seconds. With reduced motion nothing scales, fills or beats.
 - **Haptics:** light on a finished set, success at the end of a workout and when rest ends.
 - **Days:** a check is done, a dot is training, a ring is missed, no mark is rest. Today has a
   border and the picked day a fill. Never colour alone.
@@ -59,5 +68,5 @@ max taps to any core screen: 1
 ## Risks taken
 
 - Five tabs, the most a phone bar holds. Another top-level place has to go inside one of them.
-- Page colours tied to the video backgrounds. Gain: no frame around him. Cost: changing a page colour
+- Card colours tied to the video backgrounds. Gain: no frame around him. Cost: changing a card colour
   means running `art/blender/encode_exercise.sh` again for every video.

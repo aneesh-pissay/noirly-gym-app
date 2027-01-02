@@ -1,6 +1,7 @@
 import React from 'react';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { Button } from '@/components/Button';
+import { Card, Group } from '@/components/Card';
 import { Icon } from '@/components/Icon';
 import { PlanPrompt } from '@/components/PlanPrompt';
 import { Press } from '@/components/Press';
@@ -13,7 +14,7 @@ import { usePlan } from '@/storage/plan';
 import { useSchedule } from '@/storage/schedule';
 import { useSettings, type Look } from '@/storage/settings';
 import { useTheme } from '@/theme/theme';
-import { GUTTER } from '@/theme/tokens';
+import { GAP, GUTTER } from '@/theme/tokens';
 import { STEPS } from './QuestionScreen';
 
 const LOOKS: { id: Look; name: string }[] = [
@@ -52,7 +53,7 @@ function Toggle({ title, detail, on, onChange, testID }: ToggleProps) {
       accessibilityState={{ checked: on }}
       accessibilityLabel={`${title}. ${detail}`}
       onPress={() => onChange(!on)}
-      style={[styles.row, { borderColor: colors.line }]}
+      style={styles.row}
     >
       <View style={styles.text}>
         <Text>{title}</Text>
@@ -68,7 +69,7 @@ function Toggle({ title, detail, on, onChange, testID }: ToggleProps) {
             : { borderColor: colors.muted },
         ]}
       >
-        <View style={[styles.knob, { backgroundColor: on ? colors.background : colors.muted }]} />
+        <View style={[styles.knob, { backgroundColor: on ? colors.surface : colors.muted }]} />
       </View>
     </Press>
   );
@@ -92,24 +93,26 @@ export function SettingsScreen({ navigation }: TabProps<'Settings'>) {
     <ScrollView contentContainerStyle={styles.content}>
       {answers ? (
         <Section title="My plan">
-          {STEPS.map((s, step) => (
-            <Press
-              row
-              key={s.id}
-              testID={`setting-${s.id}`}
-              accessibilityLabel={`${s.name}, ${s.value(answers)}`}
-              onPress={() => navigation.navigate('Question', { step, answers, alone: true })}
-              style={[styles.row, { borderColor: colors.line }]}
-            >
-              <View style={styles.text}>
-                <Text variant="caption" tone="muted">
-                  {s.name}
-                </Text>
-                <Text>{s.value(answers)}</Text>
-              </View>
-              <Icon name="chevron" color={colors.muted} size={18} />
-            </Press>
-          ))}
+          <Group>
+            {STEPS.map((s, step) => (
+              <Press
+                row
+                key={s.id}
+                testID={`setting-${s.id}`}
+                accessibilityLabel={`${s.name}, ${s.value(answers)}`}
+                onPress={() => navigation.navigate('Question', { step, answers, alone: true })}
+                style={styles.row}
+              >
+                <View style={styles.text}>
+                  <Text variant="caption" tone="muted">
+                    {s.name}
+                  </Text>
+                  <Text>{s.value(answers)}</Text>
+                </View>
+                <Icon name="chevron" color={colors.muted} size={18} />
+              </Press>
+            ))}
+          </Group>
           <Text variant="caption" tone="muted" style={styles.note}>
             Another level, number of days or focus starts your plan from its first workout.
           </Text>
@@ -120,7 +123,9 @@ export function SettingsScreen({ navigation }: TabProps<'Settings'>) {
       ) : (
         <>
           <Section title="Level">
-            <Segments options={LEVELS} value={level} onChange={setLevel} />
+            <View style={styles.choose}>
+              <Segments options={LEVELS} value={level} onChange={setLevel} />
+            </View>
           </Section>
           <View style={styles.section}>
             <PlanPrompt />
@@ -128,27 +133,33 @@ export function SettingsScreen({ navigation }: TabProps<'Settings'>) {
         </>
       )}
       <Section title="Workouts">
-        <Toggle
-          title="Warm-up first"
-          detail="2 to 3 minutes before each workout"
-          testID="toggle-warm-up"
-          on={warmUp}
-          onChange={on => change({ warmUp: on })}
-        />
-        <Toggle
-          title="Vibration"
-          detail="When a rest ends and a set is done"
-          testID="toggle-vibration"
-          on={vibration}
-          onChange={on => change({ vibration: on })}
-        />
+        <Group>
+          <Toggle
+            title="Warm-up first"
+            detail="2 to 3 minutes before each workout"
+            testID="toggle-warm-up"
+            on={warmUp}
+            onChange={on => change({ warmUp: on })}
+          />
+          <Toggle
+            title="Vibration"
+            detail="When a rest ends and a set is done"
+            testID="toggle-vibration"
+            on={vibration}
+            onChange={on => change({ vibration: on })}
+          />
+        </Group>
       </Section>
       <Section title="Appearance">
-        <Segments options={LOOKS} value={look} onChange={id => change({ look: id })} />
+        <View style={styles.choose}>
+          <Segments options={LOOKS} value={look} onChange={id => change({ look: id })} />
+        </View>
       </Section>
       <Section title="App">
         <UpdateNotice />
-        <BuildLine />
+        <Card>
+          <BuildLine />
+        </Card>
       </Section>
     </ScrollView>
   );
@@ -156,20 +167,20 @@ export function SettingsScreen({ navigation }: TabProps<'Settings'>) {
 
 const styles = StyleSheet.create({
   content: { paddingTop: 8, paddingBottom: 24 },
-  section: { paddingBottom: 28 },
-  title: { paddingHorizontal: GUTTER, paddingBottom: 8 },
+  section: { paddingBottom: 24, gap: GAP },
+  choose: { paddingHorizontal: GUTTER },
+  title: { paddingHorizontal: GUTTER, marginBottom: -4 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 16,
     minHeight: 68,
-    marginHorizontal: GUTTER,
+    paddingHorizontal: GUTTER,
     paddingVertical: 10,
-    borderBottomWidth: StyleSheet.hairlineWidth,
   },
   text: { flex: 1, gap: 2 },
   track: { width: 46, height: 28, borderRadius: 14, borderWidth: 2, padding: 3 },
   knob: { width: 18, height: 18, borderRadius: 9 },
-  note: { paddingHorizontal: GUTTER, paddingTop: 12 },
-  delete: { paddingHorizontal: GUTTER, paddingTop: 16 },
+  note: { paddingHorizontal: GUTTER },
+  delete: { paddingHorizontal: GUTTER },
 });

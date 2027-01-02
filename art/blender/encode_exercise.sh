@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # encode_exercise.sh <frames folder from render_exercise.py> <exercise id>
 # Makes, in src/assets/exercises:
-#   <id>-dark.mp4, <id>-light.mp4   loops of 1.5 to 12.5 s on the app's dark and light page colours
+#   <id>-dark.mp4, <id>-light.mp4   loops of 1.5 to 12.5 s on the app's dark and light card colours
 #   <id>-still.webp                 first picture, transparent
 # Phones cannot play transparent MP4s, and transparent formats are 7 to 10 times larger, so there is
-# one video per mode. src/theme/tokens.ts holds these colours as phones show them (#1D1B1F, #F8F6FA).
+# one video per mode. src/theme/tokens.ts holds these colours (surface) as phones show them (#1D1B1F, #F8F6FA).
 # With 31 frames the loop starts at the end of the movement (frame 31), goes back to frame 1 and returns;
 # with more frames they are a full loop and play in order.
 # Main profile, level 3.1, no B-frames: plays on cheap phones. Every name differs without its

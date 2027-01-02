@@ -14,7 +14,7 @@ const MARK = 14;
 export function Mark({ kind }: { kind: Day['kind'] }) {
   const { colors } = useTheme();
   if (kind === 'done') {
-    return <Icon name="check" color={colors.text} size={MARK} />;
+    return <Icon name="check" color={colors.progress} size={MARK} />;
   }
   if (kind === 'training' || kind === 'missed') {
     return (
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   name: { flex: 1, textAlign: 'center' },
   cell: {
     flex: 1,
-    minHeight: 54,
+    minHeight: 56,
     borderRadius: RADIUS,
     borderWidth: 1,
     borderColor: 'transparent',

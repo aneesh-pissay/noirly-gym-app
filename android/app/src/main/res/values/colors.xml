@@ -1,5 +1,5 @@
 <resources>
     <!-- Noirly graphite, so the window does not flash white before the app draws. -->
-    <color name="noirly_background">#1D1B1F</color>
+    <color name="noirly_background">#121114</color>
     <color name="noirly_dialog_action">#1D1B1F</color>
 </resources>

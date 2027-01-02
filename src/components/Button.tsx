@@ -38,7 +38,7 @@ export function Button({ label, onPress, quiet, inRow, disabled, testID }: Props
         style={[
           styles.label,
           disabled && { color: colors.muted },
-          inRow && !plain && { color: colors.background },
+          inRow && !plain && { color: colors.surface },
         ]}
       >
         {label}
@@ -49,7 +49,7 @@ export function Button({ label, onPress, quiet, inRow, disabled, testID }: Props
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 54,
+    minHeight: 56,
     borderRadius: RADIUS,
     paddingHorizontal: 20,
     alignItems: 'center',

@@ -6,13 +6,15 @@ import { muscleList } from '@/data/muscles';
 import { CLIPS } from '@/data/videos';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { useTheme } from '@/theme/theme';
+import { RADIUS, THUMB } from '@/theme/tokens';
 import { BodyFigure, closeUp, sideFor } from './BodyFigure';
 
 /** Small picture for lists. */
-export function Thumb({ exercise, size = 72 }: { exercise: Exercise; size?: number }) {
+export function Thumb({ exercise, size = THUMB }: { exercise: Exercise; size?: number }) {
+  const { colors } = useTheme();
   const clip = CLIPS[exercise.id];
   return (
-    <View style={[styles.thumb, { width: size, height: size }]}>
+    <View style={[styles.thumb, { width: size, height: size, backgroundColor: colors.raised }]}>
       {clip ? (
         <Image source={clip.still} style={styles.fill} resizeMode="contain" fadeDuration={0} />
       ) : (
@@ -35,7 +37,7 @@ type StageProps = {
 };
 
 /**
- * Him doing the movement, edge to edge with no frame: the video background is the page colour.
+ * Him doing the movement, with no frame: the video background is the colour of the card he stands in.
  * Without a video it shows the muscles, never a video of another movement.
  */
 export function Stage({ exercise, height, active = true }: StageProps) {
@@ -58,7 +60,7 @@ export function Stage({ exercise, height, active = true }: StageProps) {
   }
   const video = dark ? clip.dark : clip.light;
   // The still sits under the video, so there is a picture while it loads or if it cannot play.
-  // A texture view keeps the video's background the same colour as the page.
+  // A texture view keeps the video's background the same colour as the card.
   return (
     <View
       style={[styles.stage, { height }]}
@@ -87,6 +89,8 @@ export function Stage({ exercise, height, active = true }: StageProps) {
 
 const styles = StyleSheet.create({
   thumb: {
+    borderRadius: RADIUS,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -1,51 +1,53 @@
 import React, { useState } from 'react';
-import { SectionList, StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
+import { Group } from '@/components/Card';
 import { Chips } from '@/components/Chips';
-import { Hairline, Row } from '@/components/Row';
+import { Row } from '@/components/Row';
 import { Text } from '@/components/Text';
 import { AREAS, EXERCISES, type Area } from '@/data/exercises';
 import { levelInfo } from '@/data/workouts';
 import type { TabProps } from '@/navigation/types';
-import { useTheme } from '@/theme/theme';
 import { GUTTER } from '@/theme/tokens';
 
 const SECTIONS = AREAS.map(area => ({
-  title: area,
-  data: EXERCISES.filter(e => e.area === area),
+  area,
+  exercises: EXERCISES.filter(e => e.area === area),
 }));
 const OPTIONS = AREAS.map(area => ({ id: area, name: area }));
 
 export function ExercisesScreen({ navigation }: TabProps<'Exercises'>) {
-  const { colors } = useTheme();
-  const [area, setArea] = useState<Area | null>(null);
+  const [only, setOnly] = useState<Area | null>(null);
   return (
     <View style={styles.screen}>
       <View style={styles.filters}>
-        <Chips options={OPTIONS} value={area} onChange={setArea} />
+        <Chips options={OPTIONS} value={only} onChange={setOnly} />
       </View>
-      <SectionList
-        key={area}
-        sections={area ? SECTIONS.filter(s => s.title === area) : SECTIONS}
-        keyExtractor={e => e.id}
+      <FlatList
+        key={only}
+        data={only ? SECTIONS.filter(s => s.area === only) : SECTIONS}
+        keyExtractor={s => s.area}
+        // One item is a whole card, so a few of them already fill several screens.
+        initialNumToRender={1}
+        maxToRenderPerBatch={1}
+        windowSize={5}
         contentContainerStyle={styles.content}
-        ItemSeparatorComponent={Hairline}
-        stickySectionHeadersEnabled
-        renderSectionHeader={({ section }) => (
-          <Text
-            variant="title"
-            accessibilityRole="header"
-            style={[styles.header, { backgroundColor: colors.background }]}
-          >
-            {section.title}
-          </Text>
-        )}
-        renderItem={({ item }) => (
-          <Row
-            picture={item}
-            title={item.name}
-            detail={item.area === 'Warm-up' ? 'Every level' : levelInfo(item.level).name}
-            onPress={() => navigation.navigate('Exercise', { id: item.id })}
-          />
+        renderItem={({ item: { area, exercises } }) => (
+          <View>
+            <Text variant="title" accessibilityRole="header" style={styles.header}>
+              {area}
+            </Text>
+            <Group pictures>
+              {exercises.map(e => (
+                <Row
+                  key={e.id}
+                  picture={e}
+                  title={e.name}
+                  detail={area === 'Warm-up' ? 'Every level' : levelInfo(e.level).name}
+                  onPress={() => navigation.navigate('Exercise', { id: e.id })}
+                />
+              ))}
+            </Group>
+          </View>
         )}
       />
     </View>

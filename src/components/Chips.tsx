@@ -32,7 +32,7 @@ export function Chips<T extends string>({ options, value, onChange }: Props<T>) 
             onPress={() => onChange(id)}
             style={({ pressed }) => [
               styles.item,
-              { borderColor: on ? colors.text : colors.line },
+              { backgroundColor: on ? colors.text : colors.surface },
               pressed && !on && { opacity: 0.6 },
             ]}
           >
@@ -40,7 +40,7 @@ export function Chips<T extends string>({ options, value, onChange }: Props<T>) 
               variant="caption"
               tone={on ? 'text' : 'muted'}
               maxFontSizeMultiplier={1.3}
-              style={styles.label}
+              style={[styles.label, on && { color: colors.surface }]}
             >
               {name}
             </Text>
@@ -56,7 +56,6 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: GUTTER, gap: 8 },
   item: {
     minHeight: TOUCH,
-    borderWidth: 1,
     borderRadius: RADIUS,
     paddingHorizontal: 16,
     alignItems: 'center',

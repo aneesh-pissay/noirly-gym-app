@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@/theme/theme';
-import { GUTTER, RADIUS, SANS_MEDIUM, TOUCH } from '@/theme/tokens';
+import { RADIUS, SANS_MEDIUM, TOUCH } from '@/theme/tokens';
 import { Text } from './Text';
 
 type Props<T extends string> = {
@@ -26,7 +26,7 @@ export function Segments<T extends string>({ options, value, onChange }: Props<T
             onPress={() => onChange(id)}
             style={({ pressed }) => [
               styles.item,
-              on && { backgroundColor: colors.background },
+              on && { backgroundColor: colors.surface },
               pressed && !on && { opacity: 0.6 },
             ]}
           >
@@ -47,11 +47,11 @@ export function Segments<T extends string>({ options, value, onChange }: Props<T
 }
 
 const styles = StyleSheet.create({
-  track: { flexDirection: 'row', borderRadius: RADIUS, padding: 3, marginHorizontal: GUTTER },
+  track: { flexDirection: 'row', borderRadius: RADIUS, padding: 4 },
   item: {
     flex: 1,
-    minHeight: TOUCH - 6,
-    borderRadius: RADIUS - 3,
+    minHeight: TOUCH,
+    borderRadius: RADIUS - 4,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -9,8 +9,10 @@ import { Icon } from '@/components/Icon';
 import { PlayerTop } from '@/components/PlayerTop';
 import { Text } from '@/components/Text';
 import { WarmUp } from '@/components/WarmUp';
+import { Countdown } from '@/components/Countdown';
+import { Ring } from '@/components/Ring';
 import { exerciseById } from '@/data/exercises';
-import { clock, endRest, finishSet, skipExercise, START, type Session } from '@/data/session';
+import { endRest, finishSet, skipExercise, START, type Session } from '@/data/session';
 import { warmUpFor } from '@/data/warmup';
 import { repsText, restFor, setsFor } from '@/data/workouts';
 import { useSecondsLeft } from '@/hooks/useSecondsLeft';
@@ -39,12 +41,14 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
   const warmUp = useSettings(s => s.warmUp);
   const [warm, setWarm] = useState(!warmUp);
   const [session, setSession] = useState<Session>(START);
+  const [restTotal, setRestTotal] = useState(restSec);
   const [restEndsAt, setRestEndsAt] = useState<number | null>(null);
   const [startedAt] = useState(Date.now);
   const [minutes, setMinutes] = useState(0);
 
   const go = (next: Session) => {
     setSession(next);
+    setRestTotal(restSec);
     setRestEndsAt(next.phase === 'rest' ? Date.now() + restSec * 1000 : null);
     if (next.phase === 'done') {
       setMinutes(Math.max(1, Math.round((Date.now() - startedAt) / 60000)));
@@ -90,10 +94,12 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
   if (session.phase === 'done') {
     const all = session.setsDone === count * sets;
     return (
-      <View style={[styles.screen, { backgroundColor: colors.background }]}>
+      <View style={[styles.screen, { backgroundColor: colors.surface }]}>
         <View style={styles.done}>
-          <Icon name="check" color={colors.text} size={56} />
-          <Text variant="display" accessibilityRole="header">
+          <Ring value={session.setsDone / (count * sets)} size={148} stroke={12}>
+            <Icon name="check" color={colors.text} size={60} />
+          </Ring>
+          <Text variant="display" style={styles.ended} accessibilityRole="header">
             {all ? 'Workout done' : 'Workout ended'}
           </Text>
           <Text tone="muted" style={styles.center}>
@@ -112,24 +118,19 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
   const resting = session.phase === 'rest';
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+    <View style={[styles.screen, { backgroundColor: colors.surface, paddingTop: insets.top }]}>
       <PlayerTop
         place={`Exercise ${session.exercise + 1} of ${count}`}
+        count={count}
+        at={session.exercise}
         onClose={() => navigation.goBack()}
       />
       <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-        <Stage exercise={exercise} height={Math.min(width, height * 0.42)} />
+        <Stage exercise={exercise} height={Math.min(width, height * (resting ? 0.32 : 0.42))} />
         {resting ? (
           <View style={styles.text}>
             <Text tone="muted">Rest</Text>
-            <Text
-              variant="timer"
-              style={styles.digits}
-              maxFontSizeMultiplier={1.2}
-              accessibilityLabel={`${Math.ceil(left)} seconds of rest left`}
-            >
-              {clock(left)}
-            </Text>
+            <Countdown left={left} total={restTotal} label="seconds of rest left" />
             <Text style={styles.center}>
               Next: {exercise.name}, set {session.set} of {sets}
             </Text>
@@ -158,7 +159,10 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
             <Button
               quiet
               label={`Add ${EXTRA_REST_SEC} seconds`}
-              onPress={() => setRestEndsAt(t => (t ?? Date.now()) + EXTRA_REST_SEC * 1000)}
+              onPress={() => {
+                setRestTotal(t => t + EXTRA_REST_SEC);
+                setRestEndsAt(t => (t ?? Date.now()) + EXTRA_REST_SEC * 1000);
+              }}
             />
           </>
         ) : (
@@ -190,7 +194,7 @@ const styles = StyleSheet.create({
   text: { alignItems: 'center', paddingHorizontal: GUTTER, paddingTop: 16, gap: 4 },
   center: { textAlign: 'center' },
   cue: { marginTop: 8 },
-  digits: { fontVariant: ['tabular-nums'] },
+  ended: { marginTop: 16 },
   done: {
     flex: 1,
     alignItems: 'center',
