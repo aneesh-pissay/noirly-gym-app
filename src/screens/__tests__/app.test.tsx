@@ -9,7 +9,10 @@ beforeEach(() => {
   jest.useFakeTimers();
   usePlan.setState({ level: null, next: {} });
 });
-afterEach(() => jest.useRealTimers());
+afterEach(async () => {
+  await act(async () => useSettings.getState().change({ look: 'system', warmUp: true }));
+  jest.useRealTimers();
+});
 
 const press = async (el: Parameters<typeof fireEvent.press>[0]) => {
   await fireEvent.press(el);
@@ -70,7 +73,6 @@ test('settings: level, look and no warm-up', async () => {
   expect(screen.queryByText('Warm-up')).toBeNull();
   await press(screen.getByTestId('start'));
   expect(screen.getByText(/^Set 1 of/)).toBeTruthy();
-  useSettings.getState().change({ look: 'system', warmUp: true });
 });
 
 test('a workout without weights does not ask for one', async () => {
