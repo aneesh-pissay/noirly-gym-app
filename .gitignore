@@ -83,6 +83,7 @@ yarn-error.log
 # Large 3D work files. Only the small scripts that make them are kept.
 /art/*
 !/art/blender/
+!/art/icon/
 /art/blender/*
 !/art/blender/*.py
 !/art/blender/*.sh

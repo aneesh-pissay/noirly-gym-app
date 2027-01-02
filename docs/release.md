@@ -101,7 +101,8 @@ $ANDROID_HOME/build-tools/<version>/aapt2 dump permissions android/app/build/out
 - Turn on Play App Signing when you create the app in Play Console, and upload the AAB.
 - R8 code shrinking is off (`enableProguardInReleaseBuilds = false`). Turning it on makes the app
   smaller but needs a full test pass, because some native libraries need keep rules.
-- The launcher icon and splash screen are still the React Native template's (Phase 8 work).
+- The Play Store icon is `art/icon/play-store-512.png`. The launcher icon is built from the three SVG
+  layers beside it: the countdown ring from the player, with a dumbbell in it.
 
 ## iOS (not set up yet)
 
