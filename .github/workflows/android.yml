@@ -131,12 +131,15 @@ jobs:
     env:
       HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
       GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
       TARGET_SHA: ${{ github.sha }}
       BRANCH: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: package.json
+          sparse-checkout: |
+            package.json
+            scripts/publish-release.sh
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
@@ -160,9 +163,8 @@ jobs:
           NOTES
           flags=(--prerelease)
           if [ "$HAS_KEYSTORE" = "true" ] && [ "${{ github.ref }}" = "refs/heads/main" ] && [ "${{ github.event_name }}" = "push" ]; then flags=(--latest); fi
-          gh release create "$tag" \
+          bash scripts/publish-release.sh "$tag" \
             "noirly-gym-${version}-build${build}.apk" \
-            --repo "${{ github.repository }}" \
             --target "$TARGET_SHA" \
             --title "Noirly Gym ${version} (build ${build})" \
             --notes-file notes.md \
