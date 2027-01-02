@@ -12,12 +12,14 @@ import type { ScreenProps } from '@/navigation/types';
 import { askToRemind, canRemind, pickTime } from '@/services/reminders';
 import { usePlan } from '@/storage/plan';
 import { useSchedule } from '@/storage/schedule';
+import type { IconName } from '@/theme/icons';
 import { useTheme } from '@/theme/theme';
 import { GUTTER, RADIUS } from '@/theme/tokens';
 
 type StepProps = { answers: Answers; set: (some: Partial<Answers>) => void };
 type Step = {
   id: string;
+  icon: IconName;
   /** On the settings screen. */
   name: string;
   question: string;
@@ -198,6 +200,7 @@ function ReminderStep({ answers: { remindAt }, set }: StepProps) {
 const ALL: Step[] = [
   {
     id: 'level',
+    icon: 'level',
     name: 'Level',
     question: 'What is your level?',
     hint: () => 'It decides which exercises you get.',
@@ -206,6 +209,7 @@ const ALL: Step[] = [
   },
   {
     id: 'days',
+    icon: 'calendar',
     name: 'Training days',
     question: 'Which days can you train?',
     hint: a => `At your level, ${levelInfo(a.level).week} works well.`,
@@ -214,6 +218,7 @@ const ALL: Step[] = [
   },
   {
     id: 'minutes',
+    icon: 'clock',
     name: 'Time',
     question: 'How long is a workout?',
     hint: () => 'The warm-up of 2 to 3 minutes comes on top.',
@@ -222,6 +227,7 @@ const ALL: Step[] = [
   },
   {
     id: 'goal',
+    icon: 'target',
     name: 'Goal',
     question: 'What is your goal?',
     hint: () => 'It decides the reps and how long you rest.',
@@ -230,6 +236,7 @@ const ALL: Step[] = [
   },
   {
     id: 'focus',
+    icon: 'muscle',
     name: 'Focus',
     question: 'What do you want more of?',
     hint: () => `Pick up to ${MOST_FOCUS}. They come up more often.`,
@@ -238,6 +245,7 @@ const ALL: Step[] = [
   },
   {
     id: 'reminder',
+    icon: 'bell',
     name: 'Reminder',
     question: 'Shall we remind you?',
     hint: () => 'Only on training days. Android may show it a little late.',

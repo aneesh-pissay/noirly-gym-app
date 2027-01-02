@@ -54,7 +54,9 @@ max taps to any core screen: 1
 - **Progress:** `Ring` for a part of a whole and for countdowns, bars for the place in a workout.
   Large numbers first, small words under them (`Stats`).
 - **Spacing:** 4, 8, 12, 16, 20, 24, 32. Beside and inside cards it is always 16.
-- **Tab bar:** the picked tab has a filled pill behind its icon and brighter words, never gold.
+- **Icons:** one set, in `src/theme/icons.ts`: 24 x 24 grid, lines of 2, round ends, like the app icon.
+  Always beside words, except close, back, next and check. Never gold, apart from the done check.
+- **Tab bar:** the picked tab has a filled pill, a filled-in icon and brighter words, never gold.
 - **Placement:** big title top left, filters under it, content below, the main action at the bottom.
 - **Touch:** at least 48 dp. Presses scale to 0.97. Rings fill in 0.6 s and
   beat in the last 3 seconds. With reduced motion nothing scales, fills or beats.

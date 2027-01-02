@@ -85,6 +85,7 @@ export function WarmUp({ moves, onDone, onClose }: Props) {
       </ScrollView>
       <Footer>
         <Button
+          icon={index + 1 < moves.length ? 'skip' : 'play'}
           label={index + 1 < moves.length ? 'Next move' : 'Start first set'}
           testID="next-move"
           onPress={next}

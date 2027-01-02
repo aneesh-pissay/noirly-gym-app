@@ -33,9 +33,9 @@ export function WorkoutScreen({ navigation, route }: ScreenProps<'Workout'>) {
       <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
         <Stats
           items={[
-            { value: minutesFor(workout), label: 'minutes' },
-            { value: workout.exercises.length * setsFor(workout), label: 'sets' },
-            { value: restFor(workout), label: 'seconds rest' },
+            { icon: 'clock', value: minutesFor(workout), label: 'minutes' },
+            { icon: 'repeat', value: workout.exercises.length * setsFor(workout), label: 'sets' },
+            { icon: 'rest', value: restFor(workout), label: 'seconds rest' },
           ]}
         />
         <Text tone="muted" style={styles.advice}>
@@ -62,6 +62,7 @@ export function WorkoutScreen({ navigation, route }: ScreenProps<'Workout'>) {
       </ScrollView>
       <Footer>
         <Button
+          icon="play"
           label="Start workout"
           testID="start"
           onPress={() => navigation.navigate('Player', route.params)}

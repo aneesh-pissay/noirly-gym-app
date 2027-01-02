@@ -69,8 +69,8 @@ export function CalendarScreen({ navigation }: TabProps<'Calendar'>) {
       {saved ? null : <PlanPrompt main />}
       <Stats
         items={[
-          { value: inMonth, label: 'done this month' },
-          { value: Object.values(history).flat().length, label: 'done in total' },
+          { icon: 'calendar', value: inMonth, label: 'done this month' },
+          { icon: 'dumbbell', value: Object.values(history).flat().length, label: 'done in total' },
         ]}
       />
       <Card>

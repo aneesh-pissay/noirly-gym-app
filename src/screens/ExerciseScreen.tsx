@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 import { useIsFocused } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Card, Group } from '@/components/Card';
+import { Icon, type IconName } from '@/components/Icon';
 import { Stage } from '@/components/ExercisePicture';
 import { Text } from '@/components/Text';
 import { exerciseById, type Exercise } from '@/data/exercises';
@@ -31,6 +32,10 @@ function needs({ bench, bodyweight }: Exercise): string {
   return bench ? BENCH[bench] : 'Dumbbells';
 }
 
+function needsIcon({ bench, bodyweight }: Exercise): IconName {
+  return !bodyweight ? 'dumbbell' : bench ? 'bench' : 'mat';
+}
+
 export function ExerciseScreen({ route }: ScreenProps<'Exercise'>) {
   const exercise = exerciseById(route.params.id);
   const { colors } = useTheme();
@@ -43,9 +48,9 @@ export function ExerciseScreen({ route }: ScreenProps<'Exercise'>) {
         <Stage exercise={exercise} height={Math.min(width, height * 0.44)} active={focused} />
       </Card>
       <Group>
-        <Fact label="You need" value={needs(exercise)} />
-        <Fact label="Works" value={muscleList(exercise.muscles)} />
-        <Fact label="Watch for" value={exercise.cue} />
+        <Fact icon={needsIcon(exercise)} label="You need" value={needs(exercise)} />
+        <Fact icon="muscle" label="Works" value={muscleList(exercise.muscles)} />
+        <Fact icon="eye" label="Watch for" value={exercise.cue} />
       </Group>
       <Card>
         <View style={styles.steps}>
@@ -68,20 +73,31 @@ export function ExerciseScreen({ route }: ScreenProps<'Exercise'>) {
   );
 }
 
-function Fact({ label, value }: { label: string; value: string }) {
+function Fact({ icon, label, value }: { icon: IconName; label: string; value: string }) {
+  const { colors } = useTheme();
   return (
     <View accessible style={styles.fact}>
-      <Text variant="caption" tone="muted">
-        {label}
-      </Text>
-      <Text>{value}</Text>
+      <Icon name={icon} color={colors.text} />
+      <View style={styles.factText}>
+        <Text variant="caption" tone="muted">
+          {label}
+        </Text>
+        <Text>{value}</Text>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   content: { paddingTop: 8, gap: GAP },
-  fact: { padding: GUTTER, paddingVertical: 12, gap: 2 },
+  fact: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+    padding: GUTTER,
+    paddingVertical: 12,
+  },
+  factText: { flex: 1, gap: 2 },
   steps: { padding: GUTTER, gap: 16 },
   step: { flexDirection: 'row', gap: 12 },
   number: {

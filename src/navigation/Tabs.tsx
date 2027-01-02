@@ -15,13 +15,13 @@ import type { TabRoutes } from './types';
 
 const Tab = createBottomTabNavigator<TabRoutes>();
 
-const BAR = 64;
+const BAR = 66;
 
 const ICONS: Record<keyof TabRoutes, IconName> = {
   Today: 'today',
   Calendar: 'calendar',
   Workouts: 'dumbbell',
-  Exercises: 'person',
+  Exercises: 'lifter',
   Settings: 'sliders',
 };
 
@@ -43,7 +43,11 @@ export function Tabs() {
         tabBarButtonTestID: `tab-${route.name}`,
         tabBarIcon: ({ focused }) => (
           <View style={[styles.icon, focused && { backgroundColor: colors.raised }]}>
-            <Icon name={ICONS[route.name]} color={focused ? colors.text : colors.muted} />
+            <Icon
+              name={ICONS[route.name]}
+              color={focused ? colors.text : colors.muted}
+              filledOn={focused ? colors.raised : undefined}
+            />
           </View>
         ),
         tabBarLabel: ({ focused, children }) => (
@@ -71,13 +75,13 @@ const styles = StyleSheet.create({
   titleBox: { marginHorizontal: GUTTER },
   title: { fontFamily: SANS_MEDIUM, fontSize: 24, letterSpacing: -0.4 },
   bar: { borderTopWidth: 0, elevation: 0 },
-  item: { paddingTop: 8 },
+  item: { paddingTop: 6 },
   icon: {
     width: 56,
-    height: 28,
-    borderRadius: 14,
+    height: 32,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  label: { fontFamily: SANS_MEDIUM, fontSize: 12, lineHeight: 16, marginTop: 3 },
+  label: { fontFamily: SANS_MEDIUM, fontSize: 12, lineHeight: 16, marginTop: 2 },
 });

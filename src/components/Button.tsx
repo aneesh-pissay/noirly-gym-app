@@ -1,12 +1,14 @@
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@/theme/theme';
 import { RADIUS, TOUCH } from '@/theme/tokens';
+import { Icon, type IconName } from './Icon';
 import { Press } from './Press';
 import { Text } from './Text';
 
 type Props = {
   label: string;
+  icon?: IconName;
   onPress: () => void;
   quiet?: boolean;
   /** Sits at the end of a row. Bright, but not gold, and as wide whatever it says. */
@@ -16,9 +18,16 @@ type Props = {
 };
 
 /** The gold button is the one main action on a screen; `quiet` is for anything beside it. */
-export function Button({ label, onPress, quiet, inRow, disabled, testID }: Props) {
+export function Button({ label, icon, onPress, quiet, inRow, disabled, testID }: Props) {
   const { colors } = useTheme();
   const plain = quiet || disabled;
+  const words = disabled
+    ? colors.muted
+    : plain
+    ? colors.text
+    : inRow
+    ? colors.surface
+    : colors.onAccent;
   return (
     <Press
       onPress={onPress}
@@ -31,18 +40,16 @@ export function Button({ label, onPress, quiet, inRow, disabled, testID }: Props
         { backgroundColor: plain ? colors.raised : inRow ? colors.text : colors.accent },
       ]}
     >
-      <Text
-        variant="strong"
-        tone={plain || inRow ? 'text' : 'onAccent'}
-        maxFontSizeMultiplier={inRow ? 1.2 : 1.4}
-        style={[
-          styles.label,
-          disabled && { color: colors.muted },
-          inRow && !plain && { color: colors.surface },
-        ]}
-      >
-        {label}
-      </Text>
+      <View style={styles.inside}>
+        {icon ? <Icon name={icon} color={words} size={20} /> : null}
+        <Text
+          variant="strong"
+          maxFontSizeMultiplier={inRow ? 1.2 : 1.4}
+          style={[styles.label, { color: words }]}
+        >
+          {label}
+        </Text>
+      </View>
     </Press>
   );
 }
@@ -56,5 +63,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   inRow: { minHeight: TOUCH, minWidth: 112, paddingHorizontal: 12 },
-  label: { fontVariant: ['tabular-nums'] },
+  inside: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  label: { fontVariant: ['tabular-nums'], flexShrink: 1, textAlign: 'center' },
 });

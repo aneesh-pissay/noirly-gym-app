@@ -2,7 +2,7 @@ import React from 'react';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { Card, Group } from '@/components/Card';
-import { Icon } from '@/components/Icon';
+import { Icon, type IconName } from '@/components/Icon';
 import { PlanPrompt } from '@/components/PlanPrompt';
 import { Press } from '@/components/Press';
 import { Segments } from '@/components/Segments';
@@ -35,6 +35,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 type ToggleProps = {
+  icon: IconName;
   title: string;
   detail: string;
   on: boolean;
@@ -43,7 +44,7 @@ type ToggleProps = {
 };
 
 /** The whole row turns it on or off, not only the small switch. */
-function Toggle({ title, detail, on, onChange, testID }: ToggleProps) {
+function Toggle({ icon, title, detail, on, onChange, testID }: ToggleProps) {
   const { colors } = useTheme();
   return (
     <Press
@@ -55,6 +56,7 @@ function Toggle({ title, detail, on, onChange, testID }: ToggleProps) {
       onPress={() => onChange(!on)}
       style={styles.row}
     >
+      <Icon name={icon} color={colors.text} />
       <View style={styles.text}>
         <Text>{title}</Text>
         <Text variant="caption" tone="muted">
@@ -103,6 +105,7 @@ export function SettingsScreen({ navigation }: TabProps<'Settings'>) {
                 onPress={() => navigation.navigate('Question', { step, answers, alone: true })}
                 style={styles.row}
               >
+                <Icon name={s.icon} color={colors.text} />
                 <View style={styles.text}>
                   <Text variant="caption" tone="muted">
                     {s.name}
@@ -117,7 +120,13 @@ export function SettingsScreen({ navigation }: TabProps<'Settings'>) {
             Another level, number of days or focus starts your plan from its first workout.
           </Text>
           <View style={styles.delete}>
-            <Button quiet label="Delete plan" onPress={askToRemove} testID="delete-plan" />
+            <Button
+              quiet
+              icon="trash"
+              label="Delete plan"
+              onPress={askToRemove}
+              testID="delete-plan"
+            />
           </View>
         </Section>
       ) : (
@@ -135,6 +144,7 @@ export function SettingsScreen({ navigation }: TabProps<'Settings'>) {
       <Section title="Workouts">
         <Group>
           <Toggle
+            icon="flame"
             title="Warm-up first"
             detail="2 to 3 minutes before each workout"
             testID="toggle-warm-up"
@@ -142,6 +152,7 @@ export function SettingsScreen({ navigation }: TabProps<'Settings'>) {
             onChange={on => change({ warmUp: on })}
           />
           <Toggle
+            icon="buzz"
             title="Vibration"
             detail="When a rest ends and a set is done"
             testID="toggle-vibration"

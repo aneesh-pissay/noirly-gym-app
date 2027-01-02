@@ -85,6 +85,7 @@ export function BuildLine() {
       <Button
         inRow
         quiet
+        icon="refresh"
         label="Check"
         disabled={checking === 'busy'}
         onPress={() => check(true)}

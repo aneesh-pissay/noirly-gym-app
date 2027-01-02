@@ -155,9 +155,10 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
       <Footer>
         {resting ? (
           <>
-            <Button label="Start next set" onPress={lift} testID="skip-rest" />
+            <Button icon="play" label="Start next set" onPress={lift} testID="skip-rest" />
             <Button
               quiet
+              icon="plus"
               label={`Add ${EXTRA_REST_SEC} seconds`}
               onPress={() => {
                 setRestTotal(t => t + EXTRA_REST_SEC);
@@ -168,6 +169,7 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
         ) : (
           <>
             <Button
+              icon="check"
               label="Set done"
               testID="set-done"
               onPress={() => {
@@ -177,6 +179,7 @@ export function PlayerScreen({ navigation, route }: ScreenProps<'Player'>) {
             />
             <Button
               quiet
+              icon="skip"
               label={session.exercise + 1 < count ? 'Skip exercise' : 'Finish early'}
               testID="skip"
               onPress={() => go(skipExercise(session, count))}

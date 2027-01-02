@@ -25,6 +25,7 @@ export function PlanPrompt({ main }: { main?: boolean }) {
         </View>
         <Button
           quiet={!main}
+          icon="calendar"
           label="Make my plan"
           testID="make-plan"
           onPress={() => navigation.navigate('Question', { step: 0, answers: startAnswers(level) })}
